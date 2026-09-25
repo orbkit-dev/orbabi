@@ -11,7 +11,7 @@
  * image         libSceIme.sprx from /system/common/lib/libSceIme.sprx
  * firmware      11.00
  * sha256        8f98f2cf5e95bc21e645348cd102a8fff2f4a874644c074246466eb1bc40c5b3
- * measured by   ps4-abi sha256:517553c9434008139d2d0393f666e613e0805e1c50151ae0a3439a760261dfa1
+ * measured by   ps4-abi sha256:3a6a429758dd64a1aed49721868a0a1ca03a5e59e04eeebd7d693b95d866adce
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.
@@ -40,10 +40,12 @@ struct SceImeParam;
  * image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95…. ABI-1.
  * ⚠ Every field name and every type below is a choice from names/libSceIme.yaml, not a measurement. A field
  * spelled uint8_t[N] is a run of bytes nobody has measured a type for.
+ * source of the structure: argument-flow the layout is what sceImeParamInit (NID WmYDzdC4EHI, the name
+ * verified by its hash) writes through its first argument; the name is the function's, less Init
  */
 struct SceImeParam {
-	uint32_t size;  /* +0x00: ⚠ UNSURE: this type is a guess and may be wrong */
-	uint8_t unmeasured4[92];  /* +0x04: no measured type; filler */
+	uint32_t field0;  /* +0x00: source of the name and type: measurement one 4-byte non-zero store at offset 0 */
+	uint8_t unmeasured4[92];  /* +0x04: no measured type; filler; source of the name and type: measurement bytes 4 to 96 reached only by the unrolled clear */
 };
 typedef struct SceImeParam SceImeParam;
 
@@ -52,8 +54,8 @@ typedef struct SceImeParam SceImeParam;
 _Static_assert(sizeof(SceImeParam) == 96,
                "SceImeParam is 96 bytes. write extent of the accesses above: the highest offset written plus the width "
                "of that write. An extent, not a sizeof. ABI-1.");
-_Static_assert(offsetof(SceImeParam, size) == 0,
-               "SceImeParam.size is at offset 0, where an access of 4 byte(s) was seen. sigprobe: one access through "
+_Static_assert(offsetof(SceImeParam, field0) == 0,
+               "SceImeParam.field0 is at offset 0, where an access of 4 byte(s) was seen. sigprobe: one access through "
                "this pointer argument, aimed at a trapped region (reproduce). ABI-1.");
 _Static_assert(offsetof(SceImeParam, unmeasured4) == 4,
                "SceImeParam.unmeasured4 is at offset 4: no access established a type there, so it is filler, and its "
@@ -89,6 +91,8 @@ _Static_assert(offsetof(SceImeParam, unmeasured4) == 4,
  * image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95…. ABI-6.
  * ⚠ No parameter is declared, and that is deliberate: this prototype has UNSPECIFIED arguments and claims
  * nothing about them. It is not (void), which would claim there are none.
+ * source of the returns: measurement returns: a 32-bit write to eax before the ret (ABI-18); the signedness
+ * is a choice
  */
 #ifdef __cplusplus
 int32_t sceImeClose(...);  /* unspecified: in C++, sceImeClose() would mean (void) */
@@ -112,8 +116,15 @@ int32_t sceImeClose();     /* unspecified arguments: NOT (void), which would cla
  * image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95…. ABI-1, ABI-6.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libSceIme.yaml.
  * Nothing here measures a name or a return type.
+ * source of the returns: measurement returns: a 32-bit write to eax before the ret (ABI-18); the signedness
+ * is a choice
+ * param 0 (unnamed): source of the type: measurement classes[0]: used as an address
+ * param 1 (unnamed): source of the type: measurement classes[1]: used as an address; 4 bytes written
+ * through it
+ * param 2 (unnamed): source of the type: measurement classes[2]: used as an address; 4 bytes written
+ * through it
  */
-int32_t sceImeGetPanelSize(const void *param, uint32_t *width, uint32_t *height);
+int32_t sceImeGetPanelSize(void *, uint32_t *, uint32_t *);
 
 /* sceImeOpen — NID RPydv-Jr1bc.
  * arity floor 1 — the callee itself at 0x5b0.
@@ -131,34 +142,24 @@ int32_t sceImeGetPanelSize(const void *param, uint32_t *width, uint32_t *height)
  * image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95…. ABI-1, ABI-6.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libSceIme.yaml.
  * Nothing here measures a name or a return type.
- * param 0 (param): ⚠ UNSURE: this type is a guess and may be wrong
+ * source of the returns: measurement returns: a 32-bit write to eax before the ret (ABI-18); the signedness
+ * is a choice
+ * param 0 (unnamed): source of the type: measurement classes[0]: used as an address; widths[0]: 64 bits
  */
-int32_t sceImeOpen(const SceImeParam *param);
-
-/* sceImeParamInit — NID WmYDzdC4EHI.
- * arity floor 1 — the callee itself at 0x590.
- * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
- * (see reproduce[])
- * floor assumes: the run followed one path through the function, so a register it never reached is silence
- * and not absence. Nothing about a kernel or a caller is assumed
- * variadic: no.
- * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
- * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 8 instruction(s) / 30 byte(s) of the
- * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
- * this rule
- * not established — ceiling: no call site in the caller corpus (system modules, /system/common/lib,
- * firmware 11.00): nothing bounds the arity from above
- * image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95…. ABI-1, ABI-6.
- * ⚠ Every parameter name and type below, and the return type, are choices from names/libSceIme.yaml.
- * Nothing here measures a name or a return type.
- */
-int32_t sceImeParamInit(SceImeParam *param);
+int32_t sceImeOpen(void *);
 
 #if defined(__clang__)
 #pragma clang diagnostic pop
 #elif defined(__GNUC__)
 #pragma GCC diagnostic pop
 #endif
+
+/* --- functions declared from measurement alone (decision-14) ------------------ */
+
+/* 0 function(s) with a known name and no names entry are declared below from their measurement alone.
+ * The rest are not declared, for the first condition of decision-14 each fails: 49 no arity ceiling. 2
+ * more have no sce prefix: libc declares them, and they are only linked and checked here (decision-17).
+ */
 
 #ifdef __cplusplus
 }

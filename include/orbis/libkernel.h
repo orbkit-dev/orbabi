@@ -11,8 +11,12 @@
  * image         libkernel.sprx from /system/common/lib/libkernel.sprx
  * firmware      11.00
  * sha256        b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f
- * measured by   ps4-abi sha256:517553c9434008139d2d0393f666e613e0805e1c50151ae0a3439a760261dfa1
+ * measured by   ps4-abi sha256:3a6a429758dd64a1aed49721868a0a1ca03a5e59e04eeebd7d693b95d866adce
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
+ *
+ * Descriptions marked FreeBSD are the one-line descriptions (.Nd) of FreeBSD's manual pages, under the
+ * BSD licence, at the pinned commit each names (pins.toml; transposed into external/freebsd-man,
+ * decision-24).
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.
  * A wrong regeneration fails the build here rather than corrupting memory in a consumer.
@@ -40,13 +44,14 @@ struct stat;
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
- * arity ceiling 2 — 18 call site(s) in 17 caller image(s) of system modules, /system/common/lib, firmware
- * 11.00, from 18 call site(s): libSceAbstractLocal.sprx:fn_98f0:0x9934,
+ * arity ceiling 2 — 20 call site(s) in 19 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00, from 20 call site(s): libSceAbstractLocal.sprx:fn_98f0:0x9934,
  * libSceAbstractTwitter.sprx:fn_12b10:0x12b54, libSceAsyncStorageInternal.sprx:fn_5b60:0x5bac,
- * libSceCompanionHttpd.sprx:fn_4930:0x4989, libSceContentSearch.sprx:fn_116690:0x1166d4,
- * libSceGLSlimServerVSH.sprx:fn_7c60:0x7ca5, libSceGvMp4Parser.sprx:fn_70e90:0x70ed4,
- * libSceHttpCache.sprx:fn_fc80:0xfcff, libSceIme.sprx:fn_82a0:0x82f8, libSceImeBackend.sprx:fn_4970:0x49c1,
- * libSceImeDialog.sprx:fn_3d70:0x3dc8, libSceOrbisCompat.sprx:fn_120d0:0x12190,
+ * libSceCompanionHttpd.sprx:fn_4930:0x4989, libSceContentExport.sprx:fn_b90:0xbf2,
+ * libSceContentSearch.sprx:fn_116690:0x1166d4, libSceGLSlimServerVSH.sprx:fn_7c60:0x7ca5,
+ * libSceGvMp4Parser.sprx:fn_70e90:0x70ed4, libSceHttpCache.sprx:fn_fc80:0xfcff,
+ * libSceIme.sprx:fn_82a0:0x82f8, libSceImeBackend.sprx:fn_4970:0x49c1, libSceImeDialog.sprx:fn_3d70:0x3dc8,
+ * libSceNpCommon.sprx:fn_8f30:0x8f9d, libSceOrbisCompat.sprx:fn_120d0:0x12190,
  * libSceOrbisCompat.sprx:fn_30770:0x307e1, libSceOrbisCompatForVideoService.sprx:fn_1a1b0:0x1a1f3,
  * libSceSaveData.sprx:fn_30320:0x30364, libSceSsl2.sprx:fn_1eed0:0x1ef55,
  * libSceSystemService.sprx:fn_127b0:0x127f5, libSceVideoRecording.sprx:fn_c50:0xc91.
@@ -78,6 +83,19 @@ struct stat;
  * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
+ * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:367
+ * param 0 (fd): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:367
+ * param 1 (sb): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:367
+ */
+/**
+ * @brief get file status
+ *
+ * FreeBSD fstat(2) at 5ed7eb0d97ba (lib/libc/sys/stat.2), matched by the errno-wrapper template: every
+ * argument goes to _fstat (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
  */
 int sceKernelFstat(int fd, struct stat *sb);
 
@@ -89,8 +107,21 @@ int sceKernelFstat(int fd, struct stat *sb);
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
- * arity ceiling 2 — 2 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
- * 11.00, from 2 call site(s): libSceHttp.sprx:fn_19e30:0x19e89, libSceSsl.sprx:fn_44f0:0x4549.
+ * arity ceiling 2 — 26 call site(s) in 26 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00, from 26 call site(s): libSceAbstractLocal.sprx:fn_c100:0xc144,
+ * libSceAbstractTwitter.sprx:fn_15320:0x15364, libSceContentSearch.sprx:fn_118ea0:0x118ee4,
+ * libSceGifParser.sprx:fn_8ce0:0x8d24, libSceGvMp4Parser.sprx:fn_73980:0x739c4,
+ * libSceHttp.sprx:fn_19e30:0x19e89, libSceImageUtil.sprx:fn_72d30:0x72d74,
+ * libSceJpegParser.sprx:fn_13da0:0x13de4, libSceNpCommon.sprx:fn_65d0:0x65f3,
+ * libSceNpManager.sprx:fn_3b40:0x3baf, libSceNpWebApi.sprx:fn_6720:0x678d,
+ * libSceNpWebApi2.sprx:fn_eac0:0xeb2d, libScePngParser.sprx:fn_7d50:0x7d94,
+ * libSceProfileCacheExternal.sprx:fn_3620:0x3664, libScePsmUtil.sprx:fn_f5e0:0xf624,
+ * libSceSaveData.sprx:fn_2f6c0:0x2f704, libSceSaveDataDialog.sprx:fn_d340:0xd384,
+ * libSceScreenShot.sprx:fn_1320:0x1375, libSceShareUtility.sprx:fn_25c0:0x2640,
+ * libSceSsl.sprx:fn_44f0:0x4549, libSceTextToSpeech.sprx:fn_133a0:0x133e4,
+ * libSceTtsCoreEnUs.sprx:fn_76c10:0x76c54, libSceTtsCoreJp.sprx:fn_1232d0:0x123314,
+ * libSceUpdateService.sprx:fn_4ac0:0x4b04, libSceVideoCoreServerInterface.sprx:fn_2620:0x26c8,
+ * libSceVideoDecoderArbitration.sprx:fn_740:0x7e8.
  * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
  * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
  * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
@@ -119,6 +150,19 @@ int sceKernelFstat(int fd, struct stat *sb);
  * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
+ * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:177
+ * param 0 (addr): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:177
+ * param 1 (len): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:177
+ */
+/**
+ * @brief remove a mapping
+ *
+ * FreeBSD munmap(2) at 5ed7eb0d97ba (lib/libc/sys/munmap.2), matched by the errno-wrapper template: every
+ * argument goes to munmap (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
  */
 int sceKernelMunmap(void *addr, size_t len);
 
@@ -130,6 +174,16 @@ int sceKernelMunmap(void *addr, size_t len);
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
+ * arity ceiling 3 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00, from 1 call site(s): libSceCompanionHttpd.sprx:fn_32f40:0x32fc6.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * variadic: no.
  * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
  * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 14 instruction(s) / 35 byte(s) of the
@@ -147,12 +201,22 @@ int sceKernelMunmap(void *addr, size_t len);
  * floor-equals-arity catches a function that reads more or fewer registers than the syscall, and is not
  * independent evidence of the arity: a caller's ceiling is (ABI-7). And an agreeing arity is evidence about
  * shape, not behaviour: whether Sony changed what the syscall does behind the same number is not measured
- * not established — ceiling: 3 call site(s) counted and none bounds the register arguments below 6: at a
- * first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence
- * against one (decision-7)
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
+ * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:270
+ * param 0 (from): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:270
+ * param 1 (to): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:270
+ */
+/**
+ * @brief change the name of a file
+ *
+ * FreeBSD rename(2) at 5ed7eb0d97ba (lib/libc/sys/rename.2), matched by the errno-wrapper template: every
+ * argument goes to rename (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
  */
 int sceKernelRename(char *from, char *to);
 
@@ -194,6 +258,17 @@ int sceKernelRename(char *from, char *to);
  * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
+ * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:281
+ * param 0 (path): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:281
+ */
+/**
+ * @brief remove a directory file
+ *
+ * FreeBSD rmdir(2) at 5ed7eb0d97ba (lib/libc/sys/rmdir.2), matched by the errno-wrapper template: every
+ * argument goes to rmdir (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
  */
 int sceKernelRmdir(char *path);
 
@@ -237,6 +312,19 @@ int sceKernelRmdir(char *path);
  * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
+ * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:366
+ * param 0 (path): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:366
+ * param 1 (ub): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:366
+ */
+/**
+ * @brief get file status
+ *
+ * FreeBSD stat(2) at 5ed7eb0d97ba (lib/libc/sys/stat.2), matched by the errno-wrapper template: every
+ * argument goes to stat (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
  */
 int sceKernelStat(char *path, struct stat *ub);
 
@@ -278,8 +366,1393 @@ int sceKernelStat(char *path, struct stat *ub);
  * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
+ * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:78
+ * param 0 (path): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
+ * sys/kern/syscalls.master:78
+ */
+/**
+ * @brief remove directory entry
+ *
+ * FreeBSD unlink(2) at 5ed7eb0d97ba (lib/libc/sys/unlink.2), matched by the errno-wrapper template: every
+ * argument goes to unlink (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
  */
 int sceKernelUnlink(char *path);
+
+/* --- functions declared from measurement alone (decision-14) ------------------ */
+
+/* 51 function(s) with a known name and no names entry are declared below from their measurement alone.
+ * The rest are not declared, for the first condition of decision-14 each fails: 5 a parameter whose
+ * class no use showed; 3 float arguments not bounded at 0; 35 floor below ceiling; 385 no arity ceiling;
+ * 40 no arity floor; 2 return width not established; 5 stack arguments not bounded at 0. 472 more have
+ * no sce prefix: libc declares them, and they are only linked and checked here (decision-17).
+ */
+
+/* sceKernelAvailableFlexibleMemorySize — NID aNz11fnnzi4. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x19070.
+ * arity ceiling 1 — 3 call site(s) in 1 caller image(s) of retail title CUSA05952, decrypted, eboot.bin and
+ * sce_module (measured/callers/cusa-05952/libkernel.json).
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 3 call site(s) in 1 caller image(s) of retail title CUSA05952,
+ * decrypted, eboot.bin and sce_module (measured/callers/cusa-05952/libkernel.json).
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 3 call site(s) in 1 caller image(s) of retail title CUSA05952,
+ * decrypted, eboot.bin and sce_module (measured/callers/cusa-05952/libkernel.json).
+ * returns int32_t: no caller read rax, and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelAvailableFlexibleMemorySize(void *);
+
+/* sceKernelCheckReachability — NID uWyW3v98sU4. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x16640.
+ * arity ceiling 1 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (1 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelCheckReachability(void *);
+
+/* sceKernelClockGettime — NID QBi7HCK03hw. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x14cb0.
+ * arity ceiling 2 — 5 call site(s) in 5 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, the errno-wrapper template at 0x14cb0.
+ * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
+ * | errno (ABI-43; every argument goes to the function at 0x1090).
+ * the class of parameter(s) 0, 1 is what callers passed, not a use in the function (41 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief get/set/calibrate date and time
+ *
+ * FreeBSD clock_gettime(2) at 5ed7eb0d97ba (lib/libc/sys/clock_gettime.2), matched by the errno-wrapper
+ * template: every argument goes to clock_gettime (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t sceKernelClockGettime(int64_t, void *);
+
+/* sceKernelCreateEqueue — NID D0OdFMjp46I. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x1ac00.
+ * arity ceiling 2 — 9 call site(s) in 6 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 11 call site(s) in 7 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 11 call site(s) in 7 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (15 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * the class of parameter(s) 1 is what callers passed, not a use in the function (14 call site(s) of system
+ * modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelCreateEqueue(void *, void *);
+
+/* sceKernelDeleteEqueue — NID jpFjmgAC5AE. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x1ac90.
+ * arity ceiling 1 — 12 call site(s) in 7 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 12 call site(s) in 7 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 12 call site(s) in 7 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (19 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelDeleteEqueue(int64_t);
+
+/* sceKernelFsync — NID fTx66l5iWIA. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0xdc60.
+ * arity ceiling 1 — 3 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of Sony's applications,
+ * /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json).
+ * variadic: no.
+ * stack arguments: none — ceiling 0, the errno-wrapper template at 0x15a60.
+ * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
+ * | errno (ABI-43; every argument goes to the function at 0xdc60).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-38, ABI-43, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief synchronise changes to a file
+ *
+ * FreeBSD fsync(2) at 5ed7eb0d97ba (lib/libc/sys/fsync.2), matched by the errno-wrapper template: every
+ * argument goes to fsync (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t sceKernelFsync(int64_t);
+
+/* sceKernelFtruncate — NID VW3TVZiM4-E. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x16610.
+ * arity ceiling 2 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, the errno-wrapper template at 0x16610.
+ * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
+ * | errno (ABI-43; every argument goes to the function at 0x12580).
+ * the class of parameter(s) 0, 1 is what callers passed, not a use in the function (2 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief truncate or extend a file to a specified length
+ *
+ * FreeBSD ftruncate(2) at 5ed7eb0d97ba (lib/libc/sys/truncate.2), matched by the errno-wrapper template:
+ * every argument goes to ftruncate (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t sceKernelFtruncate(int64_t, int64_t);
+
+/* sceKernelGetAppInfo — NID G-MYv5erXaU. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x1e060.
+ * arity ceiling 2 — 23 call site(s) in 15 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 22 call site(s) in 14 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 22 call site(s) in 14 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (33 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * the class of parameter(s) 0, 1 is what callers passed, not a use in the function (28 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelGetAppInfo(int64_t, void *);
+
+/* sceKernelGetBasicProductShape — NID wSxRrFKzKXk. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x1d220.
+ * arity ceiling 1 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (1 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * the class of parameter(s) 0 is what callers passed, not a use in the function (1 call site(s) of system
+ * modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelGetBasicProductShape(void *);
+
+/* sceKernelGetEventFilter — NID 23CPPI1tyBY. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x1aba0.
+ * arity ceiling 1 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (1 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelGetEventFilter(void *);
+
+/* sceKernelGetEventId — NID mJ7aghmgvfc. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x1abb0.
+ * arity ceiling 1 — 4 call site(s) in 2 caller image(s) of Sony's applications, /system_ex/app, firmware
+ * 11.00 (measured/callers/npxs/libkernel.json).
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 4 call site(s) in 2 caller image(s) of Sony's applications,
+ * /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json).
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 4 call site(s) in 2 caller image(s) of Sony's applications,
+ * /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json).
+ * returns int64_t: most callers read rax at 64 bits (5 call site(s) of Sony's applications, /system_ex/app,
+ * firmware 11.00 (measured/callers/npxs/libkernel.json), ABI-28), and every ret the run reached follows a
+ * 64-bit write by the function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelGetEventId(void *);
+
+/* sceKernelGetEventUserData — NID vz+pg2zdopI. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x1abf0.
+ * arity ceiling 1 — 4 call site(s) in 2 caller image(s) of Sony's applications, /system_ex/app, firmware
+ * 11.00 (measured/callers/npxs/libkernel.json).
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 4 call site(s) in 2 caller image(s) of Sony's applications,
+ * /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json).
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of Sony's applications,
+ * /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json).
+ * returns int64_t: most callers read rax at 64 bits (5 call site(s) of Sony's applications, /system_ex/app,
+ * firmware 11.00 (measured/callers/npxs/libkernel.json), ABI-28), and every ret the run reached follows a
+ * 64-bit write by the function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelGetEventUserData(void *);
+
+/* sceKernelGetFsSandboxRandomWord — NID JGfTMBOdUJo. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 6 call site(s) in 6 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 6 call site(s) in 6 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 6 call site(s) in 6 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (38 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 64-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelGetFsSandboxRandomWord(void);
+
+/* sceKernelGetProcessTime — NID 4J2sUJmuHZQ. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 96 call site(s) in 13 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 98 call site(s) in 13 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 54 call site(s) in 14 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (285 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 64-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelGetProcessTime(void);
+
+/* sceKernelGetProcessTimeCounter — NID fgxnMeTNUtY. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 8 call site(s) in 3 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 9 call site(s) in 4 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 12 call site(s) in 5 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (21 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 64-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelGetProcessTimeCounter(void);
+
+/* sceKernelGetProcessTimeCounterFrequency — NID BNowx2l588E. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 11 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 11 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 11 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (21 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 64-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelGetProcessTimeCounterFrequency(void);
+
+/* sceKernelGetTscFrequency — NID 1j3S3n-tTW4. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 2 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 3 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 3 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (7 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 64-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelGetTscFrequency(void);
+
+/* sceKernelGetVrCaptureSize — NID heiOpxS1Zio. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x2a7b0.
+ * arity ceiling 2 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (1 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelGetVrCaptureSize(void *, void *);
+
+/* sceKernelGettimeofday — NID ejekcaNQNq0. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x14ce0.
+ * arity ceiling 1 — 3 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 3 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 5 call site(s) in 3 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (12 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28).
+ * the class of parameter(s) 0 is what callers passed, not a use in the function (12 call site(s) of system
+ * modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelGettimeofday(void *);
+
+/* sceKernelHasNeoMode — NID rNRtm1uioyY. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 2 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 3 call site(s) in 3 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 3 call site(s) in 3 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (7 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelHasNeoMode(void);
+
+/* sceKernelIsAddressSanitizerEnabled — NID jh+8XiK4LeE. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (3 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelIsAddressSanitizerEnabled(void);
+
+/* sceKernelIsNeoMode — NID WslcK1FQcGI. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (52 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelIsNeoMode(void);
+
+/* sceKernelLseek — NID oib76F-12fk. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 3 — the callee itself at 0x165b0.
+ * arity ceiling 3 — 15 call site(s) in 4 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 17 call site(s) in 5 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 15 call site(s) in 4 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (34 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28).
+ * the class of parameter(s) 0, 1, 2 is what callers passed, not a use in the function (14 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief reposition read/write file offset
+ *
+ * FreeBSD lseek(2) at 5ed7eb0d97ba (lib/libc/sys/lseek.2), matched by Sony's export name sceKernelLseek →
+ * lseek (the rule sceKernelXxx → xxx, ABI-75). Sony's behaviour is not measured.
+ */
+int64_t sceKernelLseek(int64_t, int64_t, int64_t);
+
+/* sceKernelMkdir — NID 1-LFLmRFxxM. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x16340.
+ * arity ceiling 2 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, the errno-wrapper template at 0x16340.
+ * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
+ * | errno (ABI-43; every argument goes to the function at 0xe30).
+ * the class of parameter(s) 0, 1 is what callers passed, not a use in the function (9 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief make a directory file
+ *
+ * FreeBSD mkdir(2) at 5ed7eb0d97ba (lib/libc/sys/mkdir.2), matched by the errno-wrapper template: every
+ * argument goes to mkdir (ABI-43). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t sceKernelMkdir(void *, int64_t);
+
+/* sceKernelOpenSema — NID MwhHNKdBXq8. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x23580.
+ * arity ceiling 2 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (5 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * the class of parameter(s) 1 is what callers passed, not a use in the function (2 call site(s) of system
+ * modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelOpenSema(void *, void *);
+
+/* sceKernelRead — NID Cg4srZ6TKbU. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 3 — the callee itself at 0x15930.
+ * arity ceiling 3 — 4 call site(s) in 3 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 4 call site(s) in 3 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (29 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28).
+ * the class of parameter(s) 0, 1, 2 is what callers passed, not a use in the function (6 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief read input
+ *
+ * FreeBSD read(2) at 5ed7eb0d97ba (lib/libc/sys/read.2), matched by Sony's export name sceKernelRead → read
+ * (the rule sceKernelXxx → xxx, ABI-75). Sony's behaviour is not measured.
+ */
+int64_t sceKernelRead(int64_t, void *, int64_t);
+
+/* sceKernelReadTsc — NID -2IRUCO--PM. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 14 call site(s) in 8 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 18 call site(s) in 10 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 18 call site(s) in 11 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (27 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 64-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int64_t sceKernelReadTsc(void);
+
+/* sceKernelSleep — NID -ZR+hG7aDHw. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x14aa0.
+ * arity ceiling 1 — 32 call site(s) in 4 caller image(s) of Sony's applications, /system_ex/app, firmware
+ * 11.00 (measured/callers/npxs/libkernel.json).
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 32 call site(s) in 4 caller image(s) of Sony's applications,
+ * /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json).
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 32 call site(s) in 4 caller image(s) of Sony's applications,
+ * /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json).
+ * returns int32_t: no caller read rax, and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief suspend thread execution for an interval measured in seconds
+ *
+ * FreeBSD sleep(3) at 5ed7eb0d97ba (lib/libc/gen/sleep.3), matched by Sony's export name sceKernelSleep →
+ * sleep (the rule sceKernelXxx → xxx, ABI-75). Sony's behaviour is not measured.
+ */
+int32_t sceKernelSleep(int64_t);
+
+/* sceKernelTitleWorkdaroundIsEnabled — NID GST42pfUfMc. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 3 — the callee itself at 0x1e2a0, on the path its planted values select.
+ * arity ceiling 3 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (2 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * the class of parameter(s) 0, 1, 2 is what callers passed, not a use in the function (2 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelTitleWorkdaroundIsEnabled(void *, int64_t, void *);
+
+/* sceKernelWaitEqueue — NID fzyMKs9kim0. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 5 — the callee itself at 0x1acf0, on the path its planted values select.
+ * arity ceiling 5 — 3 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 2 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 2 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (16 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * the class of parameter(s) 0, 1, 2, 4 is what callers passed, not a use in the function (3 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t sceKernelWaitEqueue(void *, void *, int64_t, void *, void *);
+
+/* scePthreadAttrDestroy — NID 62KCwEMmzcM. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x133e0.
+ * arity ceiling 1 — 94 call site(s) in 17 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 94 call site(s) in 17 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 94 call site(s) in 17 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (124 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief thread attribute operations
+ *
+ * FreeBSD pthread_attr_destroy(3) at 5ed7eb0d97ba (share/man/man3/pthread_attr.3), matched by a forwarder:
+ * every argument goes to pthread_attr_destroy (ABI-71). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadAttrDestroy(void *);
+
+/* scePthreadCondBroadcast — NID JGgj7Uvrl+A. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13780.
+ * arity ceiling 1 — 9 call site(s) in 4 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 10 call site(s) in 5 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 10 call site(s) in 5 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (22 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief unblock all threads waiting for a condition variable
+ *
+ * FreeBSD pthread_cond_broadcast(3) at 5ed7eb0d97ba (share/man/man3/pthread_cond_broadcast.3), matched by
+ * Sony's export name scePthreadCondBroadcast → pthread_cond_broadcast (the rule scePthreadXxxYyy →
+ * pthread_xxx_yyy, ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadCondBroadcast(void *);
+
+/* scePthreadCondDestroy — NID g+PZd2hiacg. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13840.
+ * arity ceiling 1 — 150 call site(s) in 10 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 154 call site(s) in 13 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 154 call site(s) in 13 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (289 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief destroy a condition variable
+ *
+ * FreeBSD pthread_cond_destroy(3) at 5ed7eb0d97ba (share/man/man3/pthread_cond_destroy.3), matched by
+ * Sony's export name scePthreadCondDestroy → pthread_cond_destroy (the rule scePthreadXxxYyy →
+ * pthread_xxx_yyy, ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadCondDestroy(void *);
+
+/* scePthreadCondInit — NID 2Tb92quprl0. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 3 — the callee itself at 0x137a0.
+ * arity ceiling 3 — 43 call site(s) in 19 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 46 call site(s) in 19 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 50 call site(s) in 21 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (103 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * the class of parameter(s) 2 is what callers passed, not a use in the function (64 call site(s) of system
+ * modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t scePthreadCondInit(void *, void *, void *);
+
+/* scePthreadCondSignal — NID kDh-NfxgMtE. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13860.
+ * arity ceiling 1 — 17 call site(s) in 11 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 28 call site(s) in 15 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 30 call site(s) in 16 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (42 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief unblock a thread waiting for a condition variable
+ *
+ * FreeBSD pthread_cond_signal(3) at 5ed7eb0d97ba (share/man/man3/pthread_cond_signal.3), matched by Sony's
+ * export name scePthreadCondSignal → pthread_cond_signal (the rule scePthreadXxxYyy → pthread_xxx_yyy,
+ * ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadCondSignal(void *);
+
+/* scePthreadCondTimedwait — NID BmMjYxmew1w. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 3 — the callee itself at 0x57d0.
+ * arity ceiling 3 — 7 call site(s) in 7 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 15 call site(s) in 12 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 15 call site(s) in 12 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (26 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7, ABI-71.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t scePthreadCondTimedwait(void *, void *, int64_t);
+
+/* scePthreadCondWait — NID WKAXJ4XBPQ4. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x138c0.
+ * arity ceiling 2 — 54 call site(s) in 5 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 58 call site(s) in 9 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 58 call site(s) in 9 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (74 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief wait on a condition variable
+ *
+ * FreeBSD pthread_cond_wait(3) at 5ed7eb0d97ba (share/man/man3/pthread_cond_wait.3), matched by Sony's
+ * export name scePthreadCondWait → pthread_cond_wait (the rule scePthreadXxxYyy → pthread_xxx_yyy, ABI-75).
+ * Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadCondWait(void *, void *);
+
+/* scePthreadCondattrDestroy — NID waPcxYiR3WA. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x136c0.
+ * arity ceiling 1 — 28 call site(s) in 8 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 28 call site(s) in 8 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 28 call site(s) in 8 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (32 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief condition attribute operations
+ *
+ * FreeBSD pthread_condattr_destroy(3) at 5ed7eb0d97ba (share/man/man3/pthread_condattr.3), matched by a
+ * forwarder: every argument goes to pthread_condattr_destroy (ABI-71). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadCondattrDestroy(void *);
+
+/* scePthreadCondattrInit — NID m5-2bsNfv7s. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13720.
+ * arity ceiling 1 — 23 call site(s) in 5 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 23 call site(s) in 5 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 23 call site(s) in 5 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (32 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief condition attribute operations
+ *
+ * FreeBSD pthread_condattr_init(3) at 5ed7eb0d97ba (share/man/man3/pthread_condattr.3), matched by a
+ * forwarder: every argument goes to pthread_condattr_init (ABI-71). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadCondattrInit(void *);
+
+/* scePthreadGetthreadid — NID EI-5-jlq2dE. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 2 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 3 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (56 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief get the calling thread's integral ID
+ *
+ * FreeBSD pthread_getthreadid_np(3) at 5ed7eb0d97ba (share/man/man3/pthread_getthreadid_np.3), matched by a
+ * forwarder: every argument goes to pthread_getthreadid_np (ABI-71). Sony's behaviour is not measured.
+ */
+int32_t scePthreadGetthreadid(void);
+
+/* scePthreadMutexDestroy — NID 2Of0f+3mhhE. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13c50.
+ * arity ceiling 1 — 258 call site(s) in 35 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 273 call site(s) in 35 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 280 call site(s) in 37 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (383 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief free resources allocated for a mutex
+ *
+ * FreeBSD pthread_mutex_destroy(3) at 5ed7eb0d97ba (share/man/man3/pthread_mutex_destroy.3), matched by
+ * Sony's export name scePthreadMutexDestroy → pthread_mutex_destroy (the rule scePthreadXxxYyy →
+ * pthread_xxx_yyy, ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadMutexDestroy(void *);
+
+/* scePthreadMutexInit — NID cmo1RIYva9o. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 3 — the callee itself at 0x13aa0.
+ * arity ceiling 3 — 161 call site(s) in 87 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 163 call site(s) in 87 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 169 call site(s) in 91 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (338 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * the class of parameter(s) 2 is what callers passed, not a use in the function (251 call site(s) of system
+ * modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t scePthreadMutexInit(void *, void *, void *);
+
+/* scePthreadMutexUnlock — NID tn3VlD0hG60. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13cd0.
+ * arity ceiling 1 — 791 call site(s) in 80 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1010 call site(s) in 86 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1005 call site(s) in 86 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (1250 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief unlock a mutex
+ *
+ * FreeBSD pthread_mutex_unlock(3) at 5ed7eb0d97ba (share/man/man3/pthread_mutex_unlock.3), matched by
+ * Sony's export name scePthreadMutexUnlock → pthread_mutex_unlock (the rule scePthreadXxxYyy →
+ * pthread_xxx_yyy, ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadMutexUnlock(void *);
+
+/* scePthreadMutexattrDestroy — NID smWEktiyyG0. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13a00.
+ * arity ceiling 1 — 102 call site(s) in 67 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 103 call site(s) in 67 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 103 call site(s) in 67 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (183 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief mutex attribute operations
+ *
+ * FreeBSD pthread_mutexattr_destroy(3) at 5ed7eb0d97ba (share/man/man3/pthread_mutexattr.3), matched by a
+ * forwarder: every argument goes to pthread_mutexattr_destroy (ABI-71). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadMutexattrDestroy(void *);
+
+/* scePthreadMutexattrInit — NID F8bUHwAG284. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x139e0.
+ * arity ceiling 1 — 28 call site(s) in 19 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 28 call site(s) in 19 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 30 call site(s) in 16 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (194 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief mutex attribute operations
+ *
+ * FreeBSD pthread_mutexattr_init(3) at 5ed7eb0d97ba (share/man/man3/pthread_mutexattr.3), matched by a
+ * forwarder: every argument goes to pthread_mutexattr_init (ABI-71). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadMutexattrInit(void *);
+
+/* scePthreadRwlockDestroy — NID BB+kb08Tl9A. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13db0.
+ * arity ceiling 1 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (9 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief destroy a read/write lock
+ *
+ * FreeBSD pthread_rwlock_destroy(3) at 5ed7eb0d97ba (share/man/man3/pthread_rwlock_destroy.3), matched by
+ * Sony's export name scePthreadRwlockDestroy → pthread_rwlock_destroy (the rule scePthreadXxxYyy →
+ * pthread_xxx_yyy, ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadRwlockDestroy(void *);
+
+/* scePthreadRwlockInit — NID 6ULAa0fq4jA. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 3 — the callee itself at 0x13d10.
+ * arity ceiling 3 — 2 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (8 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * the class of parameter(s) 1, 2 is what callers passed, not a use in the function (6 call site(s) of
+ * system modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t scePthreadRwlockInit(void *, void *, void *);
+
+/* scePthreadRwlockUnlock — NID +L98PIbGttk. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13e70.
+ * arity ceiling 1 — 107 call site(s) in 4 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 110 call site(s) in 4 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 110 call site(s) in 4 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (115 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief release a read/write lock
+ *
+ * FreeBSD pthread_rwlock_unlock(3) at 5ed7eb0d97ba (share/man/man3/pthread_rwlock_unlock.3), matched by
+ * Sony's export name scePthreadRwlockUnlock → pthread_rwlock_unlock (the rule scePthreadXxxYyy →
+ * pthread_xxx_yyy, ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadRwlockUnlock(void *);
+
+/* scePthreadRwlockWrlock — NID mqdNorrB+gI. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13e90.
+ * arity ceiling 1 — 3 call site(s) in 3 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 3 call site(s) in 3 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 3 call site(s) in 3 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: most callers read rax at 32 bits (25 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief acquire a read/write lock for writing
+ *
+ * FreeBSD pthread_rwlock_wrlock(3) at 5ed7eb0d97ba (share/man/man3/pthread_rwlock_wrlock.3), matched by
+ * Sony's export name scePthreadRwlockWrlock → pthread_rwlock_wrlock (the rule scePthreadXxxYyy →
+ * pthread_xxx_yyy, ABI-75). Sony's behaviour is not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadRwlockWrlock(void *);
+
+/* scePthreadRwlockattrDestroy — NID i2ifZ3fS2fo. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 1 — the callee itself at 0x13eb0.
+ * arity ceiling 1 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int32_t: no caller read rax, and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief destroy a read/write lock
+ *
+ * FreeBSD pthread_rwlockattr_destroy(3) at 5ed7eb0d97ba (share/man/man3/pthread_rwlockattr_destroy.3),
+ * matched by a forwarder: every argument goes to pthread_rwlockattr_destroy (ABI-71). Sony's behaviour is
+ * not measured.
+ *
+ * Errors return as 0x80020000 | errno (SCE).
+ */
+int32_t scePthreadRwlockattrDestroy(void *);
+
+/* scePthreadSelf — NID aI+OeCz8xrQ. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity ceiling 0 — 73 call site(s) in 5 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 74 call site(s) in 5 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * variadic: no.
+ * stack arguments: none — ceiling 0, 78 call site(s) in 8 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * returns int64_t: most callers read rax at 64 bits (121 call site(s) of system modules,
+ * /system/common/lib, firmware 11.00, ABI-28).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-31, ABI-38, ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+/**
+ * @brief get the calling thread's ID
+ *
+ * FreeBSD pthread_self(3) at 5ed7eb0d97ba (share/man/man3/pthread_self.3), matched by a forwarder: every
+ * argument goes to pthread_self (ABI-71). Sony's behaviour is not measured.
+ */
+int64_t scePthreadSelf(void);
 
 #ifdef __cplusplus
 }
