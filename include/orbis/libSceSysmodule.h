@@ -11,7 +11,7 @@
  * image         libSceSysmodule.sprx from /system/common/lib/libSceSysmodule.sprx
  * firmware      11.00
  * sha256        43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23
- * measured by   ps4-abi sha256:ae4db94d7374178bfe3a4fb61c6f09254e23ba37ce7db1861af3c85ad7e15e81
+ * measured by   ps4-abi sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.

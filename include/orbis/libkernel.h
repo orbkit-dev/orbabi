@@ -11,7 +11,7 @@
  * image         libkernel.sprx from /system/common/lib/libkernel.sprx
  * firmware      11.00
  * sha256        b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f
- * measured by   ps4-abi sha256:ae4db94d7374178bfe3a4fb61c6f09254e23ba37ce7db1861af3c85ad7e15e81
+ * measured by   ps4-abi sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * Descriptions marked FreeBSD are the one-line descriptions (.Nd) of FreeBSD's manual pages, under the
@@ -44,6 +44,9 @@ struct stat;
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 189
+ * (FreeBSD's fstat, arity 2), corroborated by export mqQMh1zPPT8, which issues it and no other
+ * (decision-28).
  * arity ceiling 2 — 20 call site(s) in 19 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00, from 20 call site(s): libSceAbstractLocal.sprx:fn_98f0:0x9934,
  * libSceAbstractTwitter.sprx:fn_12b10:0x12b54, libSceAsyncStorageInternal.sprx:fn_5b60:0x5bac,
@@ -80,7 +83,7 @@ struct stat;
  * floor-equals-arity catches a function that reads more or fewer registers than the syscall, and is not
  * independent evidence of the arity: a caller's ceiling is (ABI-7). And an agreeing arity is evidence about
  * shape, not behaviour: whether Sony changed what the syscall does behind the same number is not measured
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7, ABI-89.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
  * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:367
@@ -107,6 +110,9 @@ int sceKernelFstat(int fd, struct stat *sb);
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 73
+ * (FreeBSD's munmap, arity 2), corroborated by export UqDGjXA5yUM, which issues it and no other
+ * (decision-28).
  * arity ceiling 2 — 26 call site(s) in 26 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00, from 26 call site(s): libSceAbstractLocal.sprx:fn_c100:0xc144,
  * libSceAbstractTwitter.sprx:fn_15320:0x15364, libSceContentSearch.sprx:fn_118ea0:0x118ee4,
@@ -147,7 +153,7 @@ int sceKernelFstat(int fd, struct stat *sb);
  * floor-equals-arity catches a function that reads more or fewer registers than the syscall, and is not
  * independent evidence of the arity: a caller's ceiling is (ABI-7). And an agreeing arity is evidence about
  * shape, not behaviour: whether Sony changed what the syscall does behind the same number is not measured
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7, ABI-89.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
  * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:177
@@ -174,6 +180,9 @@ int sceKernelMunmap(void *addr, size_t len);
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 128
+ * (FreeBSD's rename, arity 2), corroborated by export NN01qLRhiqU, which issues it and no other
+ * (decision-28).
  * arity ceiling 3 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00, from 1 call site(s): libSceCompanionHttpd.sprx:fn_32f40:0x32fc6.
  * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
@@ -201,7 +210,7 @@ int sceKernelMunmap(void *addr, size_t len);
  * floor-equals-arity catches a function that reads more or fewer registers than the syscall, and is not
  * independent evidence of the arity: a caller's ceiling is (ABI-7). And an agreeing arity is evidence about
  * shape, not behaviour: whether Sony changed what the syscall does behind the same number is not measured
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7, ABI-89.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
  * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:270
@@ -228,6 +237,9 @@ int sceKernelRename(char *from, char *to);
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 137
+ * (FreeBSD's rmdir, arity 1), corroborated by export c7ZnT7V1B98, which issues it and no other
+ * (decision-28).
  * arity ceiling 1 — 2 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00, from 2 call site(s): libSceHttpCache.sprx:fn_fc80:0xff9c, libSceOrbisCompat.sprx:fn_30770:0x3098e.
  * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
@@ -255,7 +267,7 @@ int sceKernelRename(char *from, char *to);
  * floor-equals-arity catches a function that reads more or fewer registers than the syscall, and is not
  * independent evidence of the arity: a caller's ceiling is (ABI-7). And an agreeing arity is evidence about
  * shape, not behaviour: whether Sony changed what the syscall does behind the same number is not measured
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7, ABI-89.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
  * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:281
@@ -280,6 +292,9 @@ int sceKernelRmdir(char *path);
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 188
+ * (FreeBSD's stat, arity 2), corroborated by export E6ao34wPw+U, which issues it and no other
+ * (decision-28).
  * arity ceiling 2 — 7 call site(s) in 6 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00, from 7 call site(s): libSceFios2.sprx:fn_38f20:0x38f72, libSceGLSlimClientVSH.sprx:fn_2370:0x2468,
  * libSceNpCommon.sprx:fn_a6a0:0xa937, libSceNpCommon.sprx:fn_a6a0:0xa967,
@@ -309,7 +324,7 @@ int sceKernelRmdir(char *path);
  * floor-equals-arity catches a function that reads more or fewer registers than the syscall, and is not
  * independent evidence of the arity: a caller's ceiling is (ABI-7). And an agreeing arity is evidence about
  * shape, not behaviour: whether Sony changed what the syscall does behind the same number is not measured
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7, ABI-89.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
  * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:366
@@ -336,6 +351,9 @@ int sceKernelStat(char *path, struct stat *ub);
  * and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads
  * as many arguments for that syscall number as FreeBSD's sys/kern/syscalls.master says at the pinned commit
  * (pins[], decision-4)
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 10
+ * (FreeBSD's unlink, arity 1), corroborated by export VAzswvTOCzI, which issues it and no other
+ * (decision-28).
  * arity ceiling 1 — 2 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00, from 2 call site(s): libSceNpGriefReport.sprx:fn_13b0:0x13f2, libScePsm.sprx:fn_2cba0:0x2cbdb.
  * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
@@ -363,7 +381,7 @@ int sceKernelStat(char *path, struct stat *ub);
  * floor-equals-arity catches a function that reads more or fewer registers than the syscall, and is not
  * independent evidence of the arity: a caller's ceiling is (ABI-7). And an agreeing arity is evidence about
  * shape, not behaviour: whether Sony changed what the syscall does behind the same number is not measured
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-5, ABI-6, ABI-7, ABI-89.
  * ⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml.
  * Nothing here measures a name or a return type.
  * source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:78
@@ -383,10 +401,11 @@ int sceKernelUnlink(char *path);
 /* --- functions declared from measurement alone (decision-14) ------------------ */
 
 /* 51 function(s) with a known name and no names entry are declared below from their measurement alone.
- * The rest are not declared, for the first condition of decision-14 each fails: 5 a parameter whose
- * class no use showed; 3 float arguments not bounded at 0; 35 floor below ceiling; 385 no arity ceiling;
- * 40 no arity floor; 2 return width not established; 5 stack arguments not bounded at 0. 472 more have
- * no sce prefix: libc declares them, and they are only linked and checked here (decision-17).
+ * The rest are not declared, for the first condition of decision-14 each fails: 1 a floor only FreeBSD's
+ * syscall table gives, uncorroborated; 5 a parameter whose class no use showed; 3 float arguments not
+ * bounded at 0; 35 floor below ceiling; 385 no arity ceiling; 40 no arity floor; 2 return width not
+ * established; 4 stack arguments not bounded at 0. 472 more have no sce prefix: libc declares them, and
+ * they are only linked and checked here (decision-17).
  */
 
 /* sceKernelAvailableFlexibleMemorySize — NID aNz11fnnzi4. DECLARED FROM MEASUREMENT ALONE (decision-14).
@@ -436,6 +455,9 @@ int32_t sceKernelCheckReachability(void *);
 
 /* sceKernelClockGettime — NID QBi7HCK03hw. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 2 — the callee itself at 0x14cb0.
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 232
+ * (FreeBSD's clock_gettime, arity 2), corroborated by export lLMT9vJAck0, which issues it and no other
+ * (decision-28).
  * arity ceiling 2 — 5 call site(s) in 5 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
@@ -447,10 +469,12 @@ int32_t sceKernelCheckReachability(void *);
  * variadic: no.
  * stack arguments: none — ceiling 0, the errno-wrapper template at 0x14cb0.
  * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
- * | errno (ABI-43; every argument goes to the function at 0x1090).
+ * | errno read through __error, NID 9BcDykPmo1I (ABI-43, ABI-92; every argument goes to the function at
+ * 0x1090).
  * the class of parameter(s) 0, 1 is what callers passed, not a use in the function (41 call site(s) of
  * system modules, /system/common/lib, firmware 11.00).
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7,
+ * ABI-89.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
  * whole register whatever width the function reads. The return type's signedness is not measured.
@@ -526,7 +550,8 @@ int32_t sceKernelDeleteEqueue(int64_t);
  * variadic: no.
  * stack arguments: none — ceiling 0, the errno-wrapper template at 0x15a60.
  * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
- * | errno (ABI-43; every argument goes to the function at 0xdc60).
+ * | errno read through __error, NID 9BcDykPmo1I (ABI-43, ABI-92; every argument goes to the function at
+ * 0xdc60).
  * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-38, ABI-43, ABI-6, ABI-7.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
@@ -544,6 +569,9 @@ int32_t sceKernelFsync(int64_t);
 
 /* sceKernelFtruncate — NID VW3TVZiM4-E. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 2 — the callee itself at 0x16610.
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 480
+ * (FreeBSD's ftruncate, arity 2), corroborated by export ih4CD9-gghM, which issues it and no other
+ * (decision-28).
  * arity ceiling 2 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
@@ -555,10 +583,12 @@ int32_t sceKernelFsync(int64_t);
  * variadic: no.
  * stack arguments: none — ceiling 0, the errno-wrapper template at 0x16610.
  * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
- * | errno (ABI-43; every argument goes to the function at 0x12580).
+ * | errno read through __error, NID 9BcDykPmo1I (ABI-43, ABI-92; every argument goes to the function at
+ * 0x12580).
  * the class of parameter(s) 0, 1 is what callers passed, not a use in the function (2 call site(s) of
  * system modules, /system/common/lib, firmware 11.00).
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7,
+ * ABI-89.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
  * whole register whatever width the function reads. The return type's signedness is not measured.
@@ -827,6 +857,9 @@ int32_t sceKernelGetVrCaptureSize(void *, void *);
 
 /* sceKernelGettimeofday — NID ejekcaNQNq0. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x14ce0.
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 116
+ * (FreeBSD's gettimeofday, arity 2), corroborated by export n88vx3C5nW8, which issues it and no other
+ * (decision-28).
  * arity ceiling 1 — 3 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
@@ -842,7 +875,8 @@ int32_t sceKernelGetVrCaptureSize(void *, void *);
  * firmware 11.00, ABI-28).
  * the class of parameter(s) 0 is what callers passed, not a use in the function (12 call site(s) of system
  * modules, /system/common/lib, firmware 11.00).
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7,
+ * ABI-89.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
  * whole register whatever width the function reads. The return type's signedness is not measured.
@@ -917,6 +951,9 @@ int32_t sceKernelIsNeoMode(void);
 
 /* sceKernelLseek — NID oib76F-12fk. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 3 — the callee itself at 0x165b0.
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 478
+ * (FreeBSD's lseek, arity 3), corroborated by export Oy6IpwgtYOk, which issues it and no other
+ * (decision-28).
  * arity ceiling 3 — 15 call site(s) in 4 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
@@ -932,7 +969,8 @@ int32_t sceKernelIsNeoMode(void);
  * firmware 11.00, ABI-28).
  * the class of parameter(s) 0, 1, 2 is what callers passed, not a use in the function (14 call site(s) of
  * system modules, /system/common/lib, firmware 11.00).
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7,
+ * ABI-89.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
  * whole register whatever width the function reads. The return type's signedness is not measured.
@@ -947,6 +985,9 @@ int64_t sceKernelLseek(int64_t, int64_t, int64_t);
 
 /* sceKernelMkdir — NID 1-LFLmRFxxM. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 2 — the callee itself at 0x16340.
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 136
+ * (FreeBSD's mkdir, arity 2), corroborated by export JGMio+21L4c, which issues it and no other
+ * (decision-28).
  * arity ceiling 2 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
@@ -958,10 +999,12 @@ int64_t sceKernelLseek(int64_t, int64_t, int64_t);
  * variadic: no.
  * stack arguments: none — ceiling 0, the errno-wrapper template at 0x16340.
  * returns int32_t: the errno-wrapper template returns eax: on success the callee's result, else 0x80020000
- * | errno (ABI-43; every argument goes to the function at 0xe30).
+ * | errno read through __error, NID 9BcDykPmo1I (ABI-43, ABI-92; every argument goes to the function at
+ * 0xe30).
  * the class of parameter(s) 0, 1 is what callers passed, not a use in the function (9 call site(s) of
  * system modules, /system/common/lib, firmware 11.00).
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-38, ABI-41, ABI-43, ABI-6, ABI-7,
+ * ABI-89.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
  * whole register whatever width the function reads. The return type's signedness is not measured.
@@ -1003,6 +1046,8 @@ int32_t sceKernelOpenSema(void *, void *);
 
 /* sceKernelRead — NID Cg4srZ6TKbU. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 3 — the callee itself at 0x15930.
+ * of that floor the function's own code gives 0, and FreeBSD's syscall table the rest: syscall 3 (FreeBSD's
+ * read, arity 3), corroborated by export AqBioC2vF3I, which issues it and no other (decision-28).
  * arity ceiling 3 — 4 call site(s) in 3 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
@@ -1018,7 +1063,8 @@ int32_t sceKernelOpenSema(void *, void *);
  * firmware 11.00, ABI-28).
  * the class of parameter(s) 0, 1, 2 is what callers passed, not a use in the function (6 call site(s) of
  * system modules, /system/common/lib, firmware 11.00).
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7,
+ * ABI-89.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
  * whole register whatever width the function reads. The return type's signedness is not measured.
