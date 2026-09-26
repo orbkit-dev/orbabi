@@ -774,7 +774,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `fcntl`
 
-- NID `8nY19bKoiZk`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 1 parameter class(es) shown by a use
+- NID `8nY19bKoiZk`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int fcntl(int fd, int cmd, ...)` (lib/libc/sys/fcntl.2:42) DISAGREES:
   - 2 integer parameter(s), below the measured floor of 3
   - the page is variadic and the measurement says it is not
@@ -796,7 +796,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `fstat`
 
-- NID `mqQMh1zPPT8`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 1 parameter class(es) shown by a use
+- NID `mqQMh1zPPT8`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int fstat(int fd, struct stat *sb)` (lib/libc/sys/stat.2:49) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int fstat(int fd, struct stat *sb)` (lib/libc/sys/stat.2:50) agrees with every fact measured
 
@@ -982,13 +982,13 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `getsockname`
 
-- NID `RenI1lL1WFk`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
+- NID `RenI1lL1WFk`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int getsockname(int s, struct sockaddr * restrict name, socklen_t * restrict namelen)` (lib/libc/sys/getsockname.2:43) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int getsockname(int s, struct sockaddr * restrict name, socklen_t * restrict namelen)` (lib/libc/sys/getsockname.2:43) agrees with every fact measured
 
 ### `getsockopt`
 
-- NID `6O8EwYOgH9Y`; measured: integer floor 5, ceiling 5; float ceiling 0; not variadic; 4 parameter class(es) shown by a use
+- NID `6O8EwYOgH9Y`; measured: integer floor 5, ceiling 5; float ceiling 0; not variadic; 5 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int getsockopt(int s, int level, int optname, void * restrict optval, socklen_t * restrict optlen)` (lib/libc/sys/getsockopt.2:44) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int getsockopt(int s, int level, int optname, void * restrict optval, socklen_t * restrict optlen)` (lib/libc/sys/getsockopt.2:44) agrees with every fact measured
 
@@ -1030,7 +1030,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `ioctl`
 
-- NID `PfccT7qURYE`; measured: integer floor 3, ceiling -; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
+- NID `PfccT7qURYE`; measured: integer floor 3, ceiling -; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int ioctl(int fd, unsigned long request, ...)` (lib/libc/sys/ioctl.2:43) DISAGREES:
   - 2 integer parameter(s), below the measured floor of 3
   - the page is variadic and the measurement says it is not
@@ -1184,7 +1184,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `madvise`
 
-- NID `Jahsnh4KKkg`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
+- NID `Jahsnh4KKkg`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int madvise(void *addr, size_t len, int behav)` (lib/libc/sys/madvise.2:42) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int madvise(void *addr, size_t len, int behav)` (lib/libc/sys/madvise.2:42) agrees with every fact measured
 
@@ -1256,7 +1256,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `nanosleep`
 
-- NID `yS8U2TGCe1A`; measured: integer floor 2, ceiling 4; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
+- NID `yS8U2TGCe1A`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int nanosleep(const struct timespec *rqtp, struct timespec *rmtp)` (lib/libc/sys/nanosleep.2:51) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int nanosleep(const struct timespec *rqtp, struct timespec *rmtp)` (lib/libc/sys/nanosleep.2:45) agrees with every fact measured
 
@@ -2200,7 +2200,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `pthread_suspend_user_context_np`
 
-- NID `cfjAjVTFG6A`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- NID `cfjAjVTFG6A`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: no manual page
 - FreeBSD 9 @ 4e26149e5c0c: no manual page
 
@@ -2266,13 +2266,13 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `recv`
 
-- NID `Ez8xjo9UF4E`; measured: integer floor 4, ceiling 4; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
+- NID `Ez8xjo9UF4E`; measured: integer floor 4, ceiling 4; float ceiling 0; not variadic; 4 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `ssize_t recv(int s, void *buf, size_t len, int flags)` (lib/libc/sys/recv.2:46) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `ssize_t recv(int s, void *buf, size_t len, int flags)` (lib/libc/sys/recv.2:45) agrees with every fact measured
 
 ### `recvfrom`
 
-- NID `lUk6wrGXyMw`; measured: integer floor 6, ceiling -; float ceiling 0; not variadic; 5 parameter class(es) shown by a use
+- NID `lUk6wrGXyMw`; measured: integer floor 6, ceiling -; not variadic; 5 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `ssize_t recvfrom(int s, void *buf, size_t len, int flags, struct sockaddr * restrict from, socklen_t * restrict fromlen)` (lib/libc/sys/recv.2:48) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `ssize_t recvfrom(int s, void * restrict buf, size_t len, int flags, struct sockaddr * restrict from, socklen_t * restrict fromlen)` (lib/libc/sys/recv.2:47) agrees with every fact measured
 
@@ -2362,7 +2362,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `select`
 
-- NID `T8fER+tIGgk`; measured: integer floor 5, ceiling 5; float ceiling 0; not variadic; 5 parameter class(es) shown by a use
+- NID `T8fER+tIGgk`; measured: integer floor 5, ceiling 5; float ceiling 0; not variadic; 6 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int select(int nfds, fd_set *readfds, fd_set *writefds, fd_set *exceptfds, struct timeval *timeout)` (lib/libc/sys/select.2:42) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int select(int nfds, fd_set *readfds, fd_set *writefds, fd_set *exceptfds, struct timeval *timeout)` (lib/libc/sys/select.2:42) agrees with every fact measured
 
@@ -2470,7 +2470,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `setcontext`
 
-- NID `2VRU7xiqLO8`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- NID `2VRU7xiqLO8`; measured: integer floor 1, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int setcontext(const ucontext_t *ucp)` (lib/libc/gen/getcontext.3:53) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int setcontext(const ucontext_t *ucp)` (lib/libc/gen/getcontext.3:51) agrees with every fact measured
 
@@ -2524,7 +2524,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `setsockopt`
 
-- NID `fFxGkxF2bVo`; measured: integer floor 5, ceiling 5; float ceiling 0; not variadic; 4 parameter class(es) shown by a use
+- NID `fFxGkxF2bVo`; measured: integer floor 5, ceiling 5; float ceiling 0; not variadic; 5 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int setsockopt(int s, int level, int optname, const void *optval, socklen_t optlen)` (lib/libc/sys/getsockopt.2:46) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int setsockopt(int s, int level, int optname, const void *optval, socklen_t optlen)` (lib/libc/sys/getsockopt.2:46) agrees with every fact measured
 
@@ -2554,13 +2554,13 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `shutdown`
 
-- NID `TUuiYS2kE8s`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 1 parameter class(es) shown by a use
+- NID `TUuiYS2kE8s`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int shutdown(int s, int how)` (lib/libc/sys/shutdown.2:44) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int shutdown(int s, int how)` (lib/libc/sys/shutdown.2:44) agrees with every fact measured
 
 ### `sigaction`
 
-- NID `KiJEPEWRyUY`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
+- NID `KiJEPEWRyUY`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int sigaction(int sig, const struct sigaction * restrict act, struct sigaction * restrict oact)` (lib/libc/sys/sigaction.2:50) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int sigaction(int sig, const struct sigaction * restrict act, struct sigaction * restrict oact)` (lib/libc/sys/sigaction.2:50) agrees with every fact measured
 
@@ -2878,7 +2878,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `write`
 
-- NID `FN4gaPmuFV8`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
+- NID `FN4gaPmuFV8`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 4 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `ssize_t write(int fd, const void *buf, size_t nbytes)` (lib/libc/sys/write.2:45) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `ssize_t write(int d, const void *buf, size_t nbytes)` (lib/libc/sys/write.2:47) agrees with every fact measured
 

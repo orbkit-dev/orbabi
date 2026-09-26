@@ -6,12 +6,12 @@
  *
  *     ps4-abi generate --library libSceSysmodule
  *
- * measurements  measured/libSceSysmodule.json, schema ps4-abi/3
+ * measurements  measured/libSceSysmodule.json, schema ps4-abi/4
  * names         names/libSceSysmodule.yaml (none: nothing in this library is named by hand), schema ps4-abi-names/1
  * image         libSceSysmodule.sprx from /system/common/lib/libSceSysmodule.sprx
  * firmware      11.00
  * sha256        43c456e00b59b2bd1303023cbcb463f50c0647854b4837468f8fc6c290b55c23
- * measured by   ps4-abi sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96
+ * measured by   ps4-abi sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.
@@ -36,20 +36,44 @@ extern "C" {
 
 /* sceSysmoduleIsLoaded — NID fMP5NHUOaMk. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x580, on the path its planted values select.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 26 instruction(s) / 74 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (3 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
  * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * the class of parameter(s) 0 is what callers passed, not a use in the function (3 call site(s) of system
  * modules, /system/common/lib, firmware 11.00).
  * image libSceSysmodule.sprx, firmware 11.00, sha256 43c456e00b59…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6,
@@ -62,20 +86,44 @@ int32_t sceSysmoduleIsLoaded(int64_t);
 
 /* sceSysmoduleIsLoadedInternal — NID ynFKQ5bfGks. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x6c0, on the path its planted values select.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 2 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 11 call site(s) in 4 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 26 instruction(s) / 78 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 14 call site(s) in 4 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (25 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
  * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * the class of parameter(s) 0 is what callers passed, not a use in the function (25 call site(s) of system
  * modules, /system/common/lib, firmware 11.00).
  * image libSceSysmodule.sprx, firmware 11.00, sha256 43c456e00b59…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6,
@@ -88,20 +136,44 @@ int32_t sceSysmoduleIsLoadedInternal(int64_t);
 
 /* sceSysmoduleLoadModule — NID g8cM39EUZ6o. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x410, on the path its planted values select.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 5 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 5 call site(s) in 2 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 32 instruction(s) / 101 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 10 call site(s) in 4 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (16 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
  * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * the class of parameter(s) 0 is what callers passed, not a use in the function (16 call site(s) of system
  * modules, /system/common/lib, firmware 11.00).
  * image libSceSysmodule.sprx, firmware 11.00, sha256 43c456e00b59…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6,
@@ -114,20 +186,44 @@ int32_t sceSysmoduleLoadModule(int64_t);
 
 /* sceSysmoduleLoadModuleInternal — NID 39iV5E1HoCk. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x5d0, on the path its planted values select.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 36 call site(s) in 8 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 35 call site(s) in 7 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 38 instruction(s) / 108 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 40 call site(s) in 11 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (81 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
  * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * the class of parameter(s) 0 is what callers passed, not a use in the function (81 call site(s) of system
  * modules, /system/common/lib, firmware 11.00).
  * image libSceSysmodule.sprx, firmware 11.00, sha256 43c456e00b59…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6,
@@ -140,20 +236,44 @@ int32_t sceSysmoduleLoadModuleInternal(int64_t);
 
 /* sceSysmoduleUnloadModule — NID eR2bZFAAU0Q. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x520, on the path its planted values select.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 8 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 7 call site(s) in 2 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 29 instruction(s) / 81 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 9 call site(s) in 3 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (10 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
  * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * the class of parameter(s) 0 is what callers passed, not a use in the function (10 call site(s) of system
  * modules, /system/common/lib, firmware 11.00).
  * image libSceSysmodule.sprx, firmware 11.00, sha256 43c456e00b59…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6,
@@ -166,20 +286,44 @@ int32_t sceSysmoduleUnloadModule(int64_t);
 
 /* sceSysmoduleUnloadModuleInternal — NID vXZhrtJxkGc. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x640, on the path its planted values select.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 27 call site(s) in 7 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 27 call site(s) in 7 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 40 instruction(s) / 124 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 29 call site(s) in 7 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (43 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
  * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * the class of parameter(s) 0 is what callers passed, not a use in the function (45 call site(s) of system
  * modules, /system/common/lib, firmware 11.00).
  * image libSceSysmodule.sprx, firmware 11.00, sha256 43c456e00b59…. ABI-30, ABI-31, ABI-38, ABI-41, ABI-6,

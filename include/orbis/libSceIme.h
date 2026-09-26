@@ -6,12 +6,12 @@
  *
  *     ps4-abi generate --library libSceIme
  *
- * measurements  measured/libSceIme.json, schema ps4-abi/3
+ * measurements  measured/libSceIme.json, schema ps4-abi/4
  * names         names/libSceIme.yaml, schema ps4-abi-names/1
  * image         libSceIme.sprx from /system/common/lib/libSceIme.sprx
  * firmware      11.00
  * sha256        8f98f2cf5e95bc21e645348cd102a8fff2f4a874644c074246466eb1bc40c5b3
- * measured by   ps4-abi sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96
+ * measured by   ps4-abi sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.
@@ -55,8 +55,8 @@ _Static_assert(sizeof(SceImeParam) == 96,
                "SceImeParam is 96 bytes. write extent of the accesses above: the highest offset written plus the width "
                "of that write. An extent, not a sizeof. ABI-1.");
 _Static_assert(offsetof(SceImeParam, field0) == 0,
-               "SceImeParam.field0 is at offset 0, where an access of 4 byte(s) was seen. sigprobe: one access through "
-               "this pointer argument, aimed at a trapped region (reproduce). ABI-1.");
+               "SceImeParam.field0 is at offset 0, where an access of 4 byte(s) began. sigprobe: one access through this "
+               "pointer argument, aimed at a trapped region (reproduce). ABI-1.");
 _Static_assert(offsetof(SceImeParam, unmeasured4) == 4,
                "SceImeParam.unmeasured4 is at offset 4: no access established a type there, so it is filler, and its "
                "place follows the fields declared before it. The 96-byte extent it lies inside was measured: write "
@@ -84,6 +84,8 @@ _Static_assert(offsetof(SceImeParam, unmeasured4) == 4,
  * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 36 instruction(s) / 133 byte(s) of the
  * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
  * this rule
+ * return width held to: no caller read rax, and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
  * not established — arity: the run returned without a use of any integer argument register, so nothing was
  * established in either direction: arity unknown, which is a result, and not arity zero
  * not established — ceiling: no call site in the caller corpus (system modules, /system/common/lib,
@@ -111,6 +113,8 @@ int32_t sceImeClose();     /* unspecified arguments: NOT (void), which would cla
  * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 340 byte(s) of the
  * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
  * this rule
+ * return width held to: no caller read rax, and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
  * not established — ceiling: no call site in the caller corpus (system modules, /system/common/lib,
  * firmware 11.00): nothing bounds the arity from above
  * image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95…. ABI-1, ABI-6.
@@ -123,8 +127,16 @@ int32_t sceImeClose();     /* unspecified arguments: NOT (void), which would cla
  * through it
  * param 2 (unnamed): source of the type: measurement classes[2]: used as an address; 4 bytes written
  * through it
+ * ⚠ PENDING, waiting for exact arity: names/libSceIme.yaml proposes sceImeGetPanelSize(void *, uint32_t *,
+ * uint32_t *), and the declaration below has UNSPECIFIED arguments until the measurement fixes that list.
+ * Missing: no integer ceiling; no float ceiling; no stack ceiling. Once measured, it is declared exactly
+ * with no edit to names/libSceIme.yaml.
  */
-int32_t sceImeGetPanelSize(void *, uint32_t *, uint32_t *);
+#ifdef __cplusplus
+int32_t sceImeGetPanelSize(...);  /* unspecified: in C++, sceImeGetPanelSize() would mean (void) */
+#else
+int32_t sceImeGetPanelSize();     /* unspecified arguments: NOT (void), which would claim none */
+#endif
 
 /* sceImeOpen — NID RPydv-Jr1bc.
  * arity floor 1 — the callee itself at 0x5b0.
@@ -137,6 +149,8 @@ int32_t sceImeGetPanelSize(void *, uint32_t *, uint32_t *);
  * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 2529 byte(s) of the
  * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
  * this rule
+ * return width held to: no caller read rax, and every ret the run reached follows a 32-bit write by the
+ * function's own code (ABI-18).
  * not established — ceiling: no call site in the caller corpus (system modules, /system/common/lib,
  * firmware 11.00): nothing bounds the arity from above
  * image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95…. ABI-1, ABI-6.
@@ -145,8 +159,16 @@ int32_t sceImeGetPanelSize(void *, uint32_t *, uint32_t *);
  * source of the returns: measurement returns: a 32-bit write to eax before the ret (ABI-18); the signedness
  * is a choice
  * param 0 (unnamed): source of the type: measurement classes[0]: used as an address; widths[0]: 64 bits
+ * ⚠ PENDING, waiting for exact arity: names/libSceIme.yaml proposes sceImeOpen(void *), and the declaration
+ * below has UNSPECIFIED arguments until the measurement fixes that list. Missing: no integer ceiling; no
+ * float ceiling; no stack ceiling. Once measured, it is declared exactly with no edit to
+ * names/libSceIme.yaml.
  */
-int32_t sceImeOpen(void *);
+#ifdef __cplusplus
+int32_t sceImeOpen(...);  /* unspecified: in C++, sceImeOpen() would mean (void) */
+#else
+int32_t sceImeOpen();     /* unspecified arguments: NOT (void), which would claim none */
+#endif
 
 #if defined(__clang__)
 #pragma clang diagnostic pop

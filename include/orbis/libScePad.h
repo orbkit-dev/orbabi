@@ -6,12 +6,12 @@
  *
  *     ps4-abi generate --library libScePad
  *
- * measurements  measured/libScePad.json, schema ps4-abi/3
+ * measurements  measured/libScePad.json, schema ps4-abi/4
  * names         names/libScePad.yaml (none: nothing in this library is named by hand), schema ps4-abi-names/1
  * image         libScePad.sprx from /system/common/lib/libScePad.sprx
  * firmware      11.00
  * sha256        5e6ec9d7d3748d442dda6a1afed8fcce2f1c8fc55c90a767e954da03de2e1915
- * measured by   ps4-abi sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96
+ * measured by   ps4-abi sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.
@@ -37,17 +37,39 @@ extern "C" {
 /* scePadInit — NID hv1luiJrqQM. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity ceiling 0 — 2 call site(s) in 2 caller image(s) of Sony's applications, /system_ex/app, firmware
  * 11.00 (measured/callers/npxs/libScePad.json).
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of Sony's applications,
  * /system_ex/app, firmware 11.00 (measured/callers/npxs/libScePad.json).
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 343 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 2 call site(s) in 2 caller image(s) of Sony's applications,
  * /system_ex/app, firmware 11.00 (measured/callers/npxs/libScePad.json).
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (1 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * image libScePad.sprx, firmware 11.00, sha256 5e6ec9d7d374…. ABI-31, ABI-38, ABI-6, ABI-7.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
@@ -58,17 +80,39 @@ int32_t scePadInit(void);
 /* scePadResetLightBarAll — NID +4c9xRLmiXQ. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity ceiling 0 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 7 instruction(s) / 78 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: no caller read rax, and every ret the run reached follows a 32-bit write by the
  * function's own code (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * image libScePad.sprx, firmware 11.00, sha256 5e6ec9d7d374…. ABI-31, ABI-38, ABI-6, ABI-7.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the

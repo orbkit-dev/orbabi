@@ -6,12 +6,12 @@
  *
  *     ps4-abi generate --library libSceVideoOut
  *
- * measurements  measured/libSceVideoOut.json, schema ps4-abi/3
+ * measurements  measured/libSceVideoOut.json, schema ps4-abi/4
  * names         names/libSceVideoOut.yaml (none: nothing in this library is named by hand), schema ps4-abi-names/1
  * image         libSceVideoOut.sprx from /system/common/lib/libSceVideoOut.sprx
  * firmware      11.00
  * sha256        33a6f16349f07637e168db0d6338f0b2ae8aea626b86bc3d28325ecb5155e2c1
- * measured by   ps4-abi sha256:998bf7cb0fa1aed3cb089f59b0efb164310cc023afad2e476dde8cec21c4de96
+ * measured by   ps4-abi sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.
@@ -30,26 +30,50 @@ extern "C" {
 
 /* 2 function(s) with a known name and no names entry are declared below from their measurement alone.
  * The rest are not declared, for the first condition of decision-14 each fails: 1 a parameter whose
- * class no use showed; 3 floor below ceiling; 111 no arity ceiling; 13 no arity floor; 1 return width
+ * class no use showed; 4 floor below ceiling; 110 no arity ceiling; 13 no arity floor; 1 return width
  * not established. 0 more have no sce prefix: libc declares them, and they are only linked and checked
  * here (decision-17).
  */
 
 /* sceVideoOutClose — NID uquVH4-Du78. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0xc0e0.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 2 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 2 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 1067 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 2 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: no caller read rax, and every ret the run reached follows a 32-bit write by the
  * function's own code (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * image libSceVideoOut.sprx, firmware 11.00, sha256 33a6f16349f0…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
@@ -59,20 +83,44 @@ int32_t sceVideoOutClose(int64_t);
 
 /* sceVideoOutGetEventId — NID U2JJtSqNKZI. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0xc530.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
  * arity ceiling 1 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware
  * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
  * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
  * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
  * register arguments only: a seventh argument would go on the stack, which nothing here reads
  * float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
  * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 34 instruction(s) / 105 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
  * stack arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules,
  * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
  * returns int32_t: most callers read rax at 32 bits (2 call site(s) of system modules, /system/common/lib,
  * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
  * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
  * image libSceVideoOut.sprx, firmware 11.00, sha256 33a6f16349f0…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
