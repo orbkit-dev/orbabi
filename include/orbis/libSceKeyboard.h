@@ -11,7 +11,7 @@
  * image         libSceKeyboard.sprx from /system/common/lib/libSceKeyboard.sprx
  * firmware      11.00
  * sha256        a9cea7d71d2f2f43fb4dfa136fef9fec4372d010f8eccd2169986045469dd0bf
- * measured by   ps4-abi sha256:4851b9fe294c3c81ac00d9cfbad665bacd7e9238d28bcecfdc296e1d2c5f5138
+ * measured by   ps4-abi sha256:ae4db94d7374178bfe3a4fb61c6f09254e23ba37ce7db1861af3c85ad7e15e81
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * ⚠ Every _Static_assert below compares the compiler's own layout against a measured number.
