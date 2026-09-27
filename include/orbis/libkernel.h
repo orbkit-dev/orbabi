@@ -11,7 +11,7 @@
  * image         libkernel.sprx from /system/common/lib/libkernel.sprx
  * firmware      11.00
  * sha256        b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f
- * measured by   ps4-abi sha256:fca2fee880757d335531d3170555f178dea93a5b0ce269af04f5706a0d230c58
+ * measured by   ps4-abi sha256:a1daf7e9991458e169127086ced8feb79a4a21580221d48e3aff538fe55e1b23
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * Descriptions marked FreeBSD are the one-line descriptions (.Nd) of FreeBSD's manual pages, under the

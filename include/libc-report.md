@@ -8,7 +8,7 @@ The headers in `include/orbis/` declare only Sony's own API, the names with the 
 
 Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
-474 exports: 336 agree with every tree that has a page, 7 disagree with at least one, 131 have no page in any tree.
+474 exports: 335 agree with every tree that has a page, 8 disagree with at least one, 131 have no page in any tree.
 
 ## libSceIme
 
@@ -2627,8 +2627,10 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 ### `sigqueue`
 
 - NID `TJG6tf+yJlY`; measured: integer floor 3, ceiling -; not variadic; 0 parameter class(es) shown by a use
-- FreeBSD 11 @ 5ed7eb0d97ba: `int sigqueue(pid_t pid, int signo, const union sigval value)` (lib/libc/sys/sigqueue.2:41) agrees with every fact measured
-- FreeBSD 9 @ 4e26149e5c0c: `int sigqueue(pid_t pid, int signo, const union sigval value)` (lib/libc/sys/sigqueue.2:41) agrees with every fact measured
+- FreeBSD 11 @ 5ed7eb0d97ba: `int sigqueue(pid_t pid, int signo, const union sigval value)` (lib/libc/sys/sigqueue.2:41) DISAGREES:
+  - parameter `const union sigval` is a structure or a union passed by value, or a long double: which registers the page's parameters take is not worked out here
+- FreeBSD 9 @ 4e26149e5c0c: `int sigqueue(pid_t pid, int signo, const union sigval value)` (lib/libc/sys/sigqueue.2:41) DISAGREES:
+  - parameter `const union sigval` is a structure or a union passed by value, or a long double: which registers the page's parameters take is not worked out here
 
 ### `sigreturn`
 
