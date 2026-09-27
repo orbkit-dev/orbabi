@@ -11,7 +11,7 @@
  * image         libkernel.sprx from /system/common/lib/libkernel.sprx
  * firmware      11.00
  * sha256        b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f
- * measured by   ps4-abi sha256:a1daf7e9991458e169127086ced8feb79a4a21580221d48e3aff538fe55e1b23
+ * measured by   ps4-abi sha256:0813199f1169dad9d124e5cbb2f559386c239e33448ba24836a12b5012b723d3
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * Descriptions marked FreeBSD are the one-line descriptions (.Nd) of FreeBSD's manual pages, under the
@@ -516,13 +516,18 @@ int sceKernelUnlink(char *path);
 #pragma GCC diagnostic pop
 #endif
 
+/* 1 function(s) of names/libkernel.yaml without the sce prefix are declared in
+ * <orbis/libkernel.unprefixed.h>, each after a console run, and a port includes it explicitly
+ * (decision-19).
+ */
+
 /* --- functions declared from measurement alone (decision-14) ------------------ */
 
-/* 50 function(s) with a known name and no names entry are declared below from their measurement alone.
+/* 51 function(s) with a known name and no names entry are declared below from their measurement alone.
  * The rest are not declared, for the first condition of decision-14 each fails: 1 a floor only FreeBSD's
- * syscall table gives, uncorroborated; 6 a parameter whose class no use showed; 3 float arguments not
- * bounded at 0; 35 floor below ceiling; 385 no arity ceiling; 40 no arity floor; 2 return width not
- * established; 4 stack arguments not bounded at 0. 472 more have no sce prefix: libc declares them, and
+ * syscall table gives, uncorroborated; 11 a parameter whose class no use showed; 3 float arguments not
+ * bounded at 0; 30 floor below ceiling; 385 no arity ceiling; 39 no arity floor; 2 return width not
+ * established; 4 stack arguments not bounded at 0. 471 more have no sce prefix: libc declares them, and
  * they are only linked and checked here (decision-17).
  */
 
@@ -1843,6 +1848,9 @@ int64_t sceKernelReadTsc(void);
  * arity floor 1 — the callee itself at 0x14aa0.
  * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
  * (see reproduce[])
+ * of that floor the uses in registers give 0, and stores passed on by address the rest: argument 0: 32 bits
+ * at offset 0 of what argument 0 of the call at 0x14af3 points at, 32 bits at offset 0 of what argument 0
+ * of syscall 240 points at.
  * arity ceiling 1 — 32 call site(s) in 4 caller image(s) of Sony's applications, /system_ex/app, firmware
  * 11.00 (measured/callers/npxs/libkernel.json).
  * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
@@ -1878,7 +1886,14 @@ int64_t sceKernelReadTsc(void);
  * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
  * or al on the path the run took — an instruction of the function's own code and the width of the register
  * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
- * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-31, ABI-38, ABI-6, ABI-7.
+ * the class of parameter(s) 0 is what callers passed, not a use in the function (35 call site(s) of Sony's
+ * applications, /system_ex/app, firmware 11.00 (measured/callers/npxs/libkernel.json)).
+ * SDK GATE: the code branches on the SDK the calling process was built with, read from
+ * sceKernelGetCompiledSdkVersion (jbe 0x07ffffff at 0x14ac8 in 0x14aa0). The facts above are the declared
+ * arm's, SDK 0x08000000 and above, run with that value planted.
+ * Every arm's run has the same floor, syscalls, stub calls and end.
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-112, ABI-125, ABI-31, ABI-38,
+ * ABI-41, ABI-6, ABI-7.
  * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
  * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
  * whole register whatever width the function reads. The return type's signedness is not measured.
@@ -1994,6 +2009,58 @@ int32_t sceKernelTitleWorkdaroundIsEnabled(void *, int64_t, void *);
  * Errors return as 0x80020000 | errno (SCE).
  */
 int32_t scePthreadAttrDestroy(void *);
+
+/* scePthreadAttrSetaffinity — NID 3qxgM4ezETA. DECLARED FROM MEASUREMENT ALONE (decision-14).
+ * arity floor 2 — the callee itself at 0x14500.
+ * floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one
+ * (see reproduce[])
+ * of that floor the uses in registers give 1, and stores passed on by address the rest: argument 1: 64 bits
+ * at offset 0 of what argument 2 of the call at 0x1452c points at.
+ * arity ceiling 2 — 9 call site(s) in 7 caller image(s) of system modules, /system/common/lib, firmware
+ * 11.00.
+ * ceiling method: the caller run to each call site in both import-return modes, and the argument registers
+ * read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left
+ * (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
+ * ceiling assumes: each caller was compiled against Sony's prototype and type-checked against it, so a
+ * register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves
+ * only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer
+ * register arguments only: a seventh argument would go on the stack, which nothing here reads
+ * float arguments: none — ceiling 0, 9 call site(s) in 7 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at
+ * the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there
+ * (decision-7, applied to the vector registers). A later call counts only when both modes reach it and
+ * agree; the ceiling is the lowest such site's
+ * variadic: no.
+ * variadic method: prologue read with probe-core's disassembler: `test al,al` present AND all eight of
+ * xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 25 instruction(s) / 85 byte(s) of the
+ * function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not
+ * this rule
+ * stack arguments: none — ceiling 0, 9 call site(s) in 7 caller image(s) of system modules,
+ * /system/common/lib, firmware 11.00.
+ * stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes
+ * above rsp at the call that the caller's own code wrote since its previous call, pushes included: 1 + the
+ * highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such
+ * site's
+ * returns int32_t: most callers read rax at 32 bits (23 call site(s) of system modules, /system/common/lib,
+ * firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function's own code
+ * (ABI-18).
+ * return method: each caller run to its call site, the call emulated, and the caller's own code followed to
+ * its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write
+ * before any read, a return with it unread, or another call first. Counted over the call sites reached
+ * return method: sigprobe run of the callee: at the ret that left the function, who last wrote rax, eax, ax
+ * or al on the path the run took — an instruction of the function's own code and the width of the register
+ * it wrote, or nothing since entry, or a call or syscall whose value was passed through (see reproduce[])
+ * the class of parameter(s) 1 is what callers passed, not a use in the function (23 call site(s) of system
+ * modules, /system/common/lib, firmware 11.00).
+ * image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-1, ABI-125, ABI-31, ABI-38, ABI-41,
+ * ABI-6, ABI-7.
+ * ⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not
+ * Sony's. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the
+ * whole register whatever width the function reads. The return type's signedness is not measured.
+ */
+int32_t scePthreadAttrSetaffinity(void *, int64_t);
 
 /* scePthreadCondBroadcast — NID JGgj7Uvrl+A. DECLARED FROM MEASUREMENT ALONE (decision-14).
  * arity floor 1 — the callee itself at 0x13780.

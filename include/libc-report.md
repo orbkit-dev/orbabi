@@ -8,7 +8,7 @@ The headers in `include/orbis/` declare only Sony's own API, the names with the 
 
 Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
-474 exports: 335 agree with every tree that has a page, 8 disagree with at least one, 131 have no page in any tree.
+474 exports: 334 agree with every tree that has a page, 9 disagree with at least one, 131 have no page in any tree.
 
 ## libSceIme
 
@@ -594,7 +594,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `amd64_set_fsbase`
 
-- NID `3SVaehJvYFk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- NID `3SVaehJvYFk`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: no manual page
 - FreeBSD 9 @ 4e26149e5c0c: no manual page
 
@@ -2608,8 +2608,9 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `signal`
 
-- NID `VADc3MNQ3cM`; measured: integer floor 1, ceiling 2; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
-- FreeBSD 11 @ 5ed7eb0d97ba: `sig_t signal(int sig, sig_t func)` (lib/libc/gen/signal.3:52) agrees with every fact measured
+- NID `VADc3MNQ3cM`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: `sig_t signal(int sig, sig_t func)` (lib/libc/gen/signal.3:52) DISAGREES:
+  - parameter 1 is `sig_t`, and a use showed a pointer
 - FreeBSD 9 @ 4e26149e5c0c: `void \*(lp* Ns signal(int sig, void \*(lp*func\*(rp\*(lpint\*( rp)` (lib/libc/gen/signal.3:47) agrees with every fact measured
 
 ### `sigpending`
@@ -2820,7 +2821,7 @@ Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
 ### `tcsetpgrp`
 
-- NID `YMuesZTyTl4`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- NID `YMuesZTyTl4`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int tcsetpgrp(int fd, pid_t pgrp_id)` (lib/libc/gen/tcsetpgrp.3:43) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int tcsetpgrp(int fd, pid_t pgrp_id)` (lib/libc/gen/tcsetpgrp.3:43) agrees with every fact measured
 
