@@ -11,7 +11,7 @@
  * image         libSceIme.sprx from /system/common/lib/libSceIme.sprx
  * firmware      11.00
  * sha256        8f98f2cf5e95bc21e645348cd102a8fff2f4a874644c074246466eb1bc40c5b3
- * measured by   ps4-abi sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc
+ * measured by   ps4-abi sha256:559afa7d3f0883c9d8c701d68ab98fb873e3a3332aacc5b243cfc9f7fc0a9159
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * WARNING: Every _Static_assert below compares the compiler's own layout against a measured number.

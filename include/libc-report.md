@@ -1176,7 +1176,7 @@ None.
 
 ### `getlogin_r`
 
-- NID `78FiHequa9U`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- NID `78FiHequa9U`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int getlogin_r(char *name, int len)` (lib/libc/sys/getlogin.2:47) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int getlogin_r(char *name, int len)` (lib/libc/sys/getlogin.2:47) agrees with every fact measured
 - against FreeBSD 11 @ 5ed7eb0d97ba: as FreeBSD 11 @ 5ed7eb0d97ba (decided by: the prototype); constants: not measured
@@ -2133,7 +2133,7 @@ None.
 
 ### `pthread_key_create`
 
-- NID `mqULNdimTn0`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- NID `mqULNdimTn0`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int pthread_key_create(pthread_key_t *key, void (*)(void *) destructor)` (share/man/man3/pthread_key_create.3:44) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int pthread_key_create(pthread_key_t *key, void (*)(void *) destructor)` (share/man/man3/pthread_key_create.3:44) agrees with every fact measured
 - against FreeBSD 11 @ 5ed7eb0d97ba: as FreeBSD 11 @ 5ed7eb0d97ba (decided by: the prototype); constants: not measured
@@ -2212,14 +2212,14 @@ None.
 
 ### `pthread_mutex_lock`
 
-- NID `7H0iTOciTLo`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- NID `7H0iTOciTLo`; measured: integer floor 1, ceiling 1; float ceiling 0; not variadic; 1 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int pthread_mutex_lock(pthread_mutex_t *mutex)` (share/man/man3/pthread_mutex_lock.3:41) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int pthread_mutex_lock(pthread_mutex_t *mutex)` (share/man/man3/pthread_mutex_lock.3:41) agrees with every fact measured
 - against FreeBSD 11 @ 5ed7eb0d97ba: as FreeBSD 11 @ 5ed7eb0d97ba (decided by: the prototype); constants: not measured
 
 ### `pthread_mutex_reltimedlock_np`
 
-- NID `nbQ0bXMRlhk`; measured: integer floor -, ceiling 4; not variadic; 0 parameter class(es) shown by a use
+- NID `nbQ0bXMRlhk`; measured: integer floor 2, ceiling 4; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: no manual page
 - FreeBSD 9 @ 4e26149e5c0c: no manual page
 
@@ -2249,7 +2249,7 @@ None.
 
 ### `pthread_mutex_timedlock`
 
-- NID `Io9+nTKXZtA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- NID `Io9+nTKXZtA`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int pthread_mutex_timedlock(pthread_mutex_t *restrict mutex, const struct timespec *restrict abs_timeout)` (share/man/man3/pthread_mutex_timedlock.3:39) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int pthread_mutex_timedlock(pthread_mutex_t *mutex, const struct timespec *abs_timeout)` (share/man/man3/pthread_mutex_timedlock.3:39) agrees with every fact measured
 - against FreeBSD 11 @ 5ed7eb0d97ba: as FreeBSD 11 @ 5ed7eb0d97ba (decided by: the prototype); constants: not measured
@@ -2354,7 +2354,7 @@ None.
 
 ### `pthread_once`
 
-- NID `Z4QosVuAsA0`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- NID `Z4QosVuAsA0`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int pthread_once(pthread_once_t *once_control, void (*)(void) init_routine)` (share/man/man3/pthread_once.3:48) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int pthread_once(pthread_once_t *once_control, void (*)(void) init_routine)` (share/man/man3/pthread_once.3:48) agrees with every fact measured
 - against FreeBSD 11 @ 5ed7eb0d97ba: as FreeBSD 11 @ 5ed7eb0d97ba (decided by: the prototype); constants: not measured

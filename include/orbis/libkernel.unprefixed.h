@@ -14,7 +14,7 @@
  * firmware      11.00
  * sha256        b3e13917da667d01a353ccf49025d6b1308a32cf86f3f351f96b3a13cd5c7c2f
  * console runs  2026-09-27-nonsce1
- * measured by   ps4-abi sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc
+ * measured by   ps4-abi sha256:559afa7d3f0883c9d8c701d68ab98fb873e3a3332aacc5b243cfc9f7fc0a9159
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  */
 #ifndef ORBIS_LIBKERNEL_UNPREFIXED_H

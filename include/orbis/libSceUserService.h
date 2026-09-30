@@ -11,7 +11,7 @@
  * image         libSceUserService.sprx from /system/common/lib/libSceUserService.sprx
  * firmware      11.00
  * sha256        b1d01f207b402ec5fb5fbff5a69be51385f7e5136a1b6499281760da52432143
- * measured by   ps4-abi sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc
+ * measured by   ps4-abi sha256:559afa7d3f0883c9d8c701d68ab98fb873e3a3332aacc5b243cfc9f7fc0a9159
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * WARNING: Every _Static_assert below compares the compiler's own layout against a measured number.

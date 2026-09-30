@@ -11,7 +11,7 @@
  * image         libSceAppInstUtil.sprx from /system/common/lib/libSceAppInstUtil.sprx
  * firmware      11.00
  * sha256        1a805da4de0fb7ed1fb5f75adac2c0b0d3aad48c268e3e0c37ea3c919958fc25
- * measured by   ps4-abi sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc
+ * measured by   ps4-abi sha256:559afa7d3f0883c9d8c701d68ab98fb873e3a3332aacc5b243cfc9f7fc0a9159
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  *
  * WARNING: Every _Static_assert below compares the compiler's own layout against a measured number.

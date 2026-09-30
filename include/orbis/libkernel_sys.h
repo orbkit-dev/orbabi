@@ -15,7 +15,7 @@
  * image         libkernel_sys.sprx from /system/common/lib/libkernel_sys.sprx
  * firmware      11.00
  * sha256        34aa4adaeaa38dea94369d1b110cae069ded4b8749d3080f8850942a743e40d5
- * measured by   ps4-abi sha256:45a6c2dfd105a84789786c78e069e9145506f8437590506b5778c4f8ee43fddc
+ * measured by   ps4-abi sha256:559afa7d3f0883c9d8c701d68ab98fb873e3a3332aacc5b243cfc9f7fc0a9159
  * measured by   x86jit 96fd5c6d53ad401eaecfc94c8748378d52bcbd1d
  */
 #ifndef ORBIS_LIBKERNEL_SYS_H
