@@ -1,6 +1,6 @@
 {
   "declared": "11.00",
-  "generated_by": "ps4-abi generate (ABI-118): do not edit",
+  "generated_by": "atlas-cli generate (ABI-118): do not edit",
   "libraries": {
     "libSceAppContent": {
       "exports": {
@@ -2995,5 +2995,5 @@
   "lowest_measured": "11.00",
   "platform": "ps4",
   "roots": [{"firmware":"11.00","root":"measured","sdk":null}],
-  "schema": "ps4-abi-availability/1"
+  "schema": "orbatlas-availability/1"
 }

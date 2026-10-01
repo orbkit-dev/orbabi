@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scePthreadOnce · orbatlas</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"></rect><path d="M5 7l2.5 2L5 11M9 12h4"></path></svg><span>orbatlas</span><span class="dim">docs</span></a>
+<span class="badge" title="Built only from the manual pages, the headers and the measured facts: no code of Sony's">READ-ONLY</span>
+<span class="grow"></span>
+<label class="search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.2"></circle><path d="M9.2 9.2L12.5 12.5"></path></svg><input id="search" type="search" aria-label="Search the docs" placeholder="Search functions, structures, NIDs" autocomplete="off"><kbd>/</kbd></label>
+<a class="button" href="../include/orbis/libkernel.h" download>↓ libkernel.h</a><a class="button" href="../man/man3/scePthreadOnce.3" download>↓ scePthreadOnce.3</a>
+</header>
+<div id="results" class="results" hidden></div>
+<div class="layout">
+<nav class="side" aria-label="Libraries and functions">
+<div class="head">Libraries</div>
+<ul>
+<li><a href="../libSceAppContent/index.html"><i class="dot"></i><span class="n">libSceAppContent</span><span class="faint">20%</span></a></li>
+<li><a href="../libSceAppInstUtil/index.html"><i class="dot"></i><span class="n">libSceAppInstUtil</span><span class="faint">18%</span></a></li>
+<li><a href="../libSceAudioOut/index.html"><i class="dot"></i><span class="n">libSceAudioOut</span><span class="faint">24%</span></a></li>
+<li><a href="../libSceBgft/index.html"><i class="dot"></i><span class="n">libSceBgft</span><span class="faint">25%</span></a></li>
+<li><a href="../libSceCamera/index.html"><i class="dot"></i><span class="n">libSceCamera</span><span class="faint">25%</span></a></li>
+<li><a href="../libSceCommonDialog/index.html"><i class="dot"></i><span class="n">libSceCommonDialog</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceGnmDriver/index.html"><i class="dot"></i><span class="n">libSceGnmDriver</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceIme/index.html"><i class="dot"></i><span class="n">libSceIme</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceImeDialog/index.html"><i class="dot"></i><span class="n">libSceImeDialog</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceKeyboard/index.html"><i class="dot"></i><span class="n">libSceKeyboard</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceMsgDialog/index.html"><i class="dot"></i><span class="n">libSceMsgDialog</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceNetCtl/index.html"><i class="dot"></i><span class="n">libSceNetCtl</span><span class="faint">30%</span></a></li>
+<li><a href="../libScePad/index.html"><i class="dot"></i><span class="n">libScePad</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceRandom/index.html"><i class="dot"></i><span class="n">libSceRandom</span><span class="faint">42%</span></a></li>
+<li><a href="../libSceSaveData/index.html"><i class="dot"></i><span class="n">libSceSaveData</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceSysmodule/index.html"><i class="dot"></i><span class="n">libSceSysmodule</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceSystemService/index.html"><i class="dot"></i><span class="n">libSceSystemService</span><span class="faint">28%</span></a></li>
+<li><a href="../libSceUsbd/index.html"><i class="dot"></i><span class="n">libSceUsbd</span><span class="faint">17%</span></a></li>
+<li><a href="../libSceUserService/index.html"><i class="dot"></i><span class="n">libSceUserService</span><span class="faint">25%</span></a></li>
+<li><a href="../libSceVideoOut/index.html"><i class="dot"></i><span class="n">libSceVideoOut</span><span class="faint">27%</span></a></li>
+<li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">24%</span></a></li>
+<li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
+</ul>
+<div class="head">libkernel · manual pages</div>
+<ul class="functions">
+<li><a href="../libkernel/getargc.html"><i class="dot g-in-progress"></i><span class="n">getargc</span></a></li>
+<li><a href="../libkernel/sceKernelAvailableFlexibleMemorySize.html"><i class="dot g-untouched"></i><span class="n">sceKernelAvailableFlexibleMemorySize</span></a></li>
+<li><a href="../libkernel/sceKernelBatchMap.html"><i class="dot g-untouched"></i><span class="n">sceKernelBatchMap</span></a></li>
+<li><a href="../libkernel/sceKernelCheckReachability.html"><i class="dot g-untouched"></i><span class="n">sceKernelCheckReachability</span></a></li>
+<li><a href="../libkernel/sceKernelClockGettime.html"><i class="dot g-untouched"></i><span class="n">sceKernelClockGettime</span></a></li>
+<li><a href="../libkernel/sceKernelCreateEqueue.html"><i class="dot g-untouched"></i><span class="n">sceKernelCreateEqueue</span></a></li>
+<li><a href="../libkernel/sceKernelDeleteEqueue.html"><i class="dot g-exhausted"></i><span class="n">sceKernelDeleteEqueue</span></a></li>
+<li><a href="../libkernel/sceKernelError.html"><i class="dot g-exhausted"></i><span class="n">sceKernelError</span></a></li>
+<li><a href="../libkernel/sceKernelFstat.html"><i class="dot g-in-progress"></i><span class="n">sceKernelFstat</span></a></li>
+<li><a href="../libkernel/sceKernelFsync.html"><i class="dot g-untouched"></i><span class="n">sceKernelFsync</span></a></li>
+<li><a href="../libkernel/sceKernelFtruncate.html"><i class="dot g-untouched"></i><span class="n">sceKernelFtruncate</span></a></li>
+<li><a href="../libkernel/sceKernelGetAppInfo.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetAppInfo</span></a></li>
+<li><a href="../libkernel/sceKernelGetBasicProductShape.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetBasicProductShape</span></a></li>
+<li><a href="../libkernel/sceKernelGetCompiledSdkVersion.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetCompiledSdkVersion</span></a></li>
+<li><a href="../libkernel/sceKernelGetEventFilter.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetEventFilter</span></a></li>
+<li><a href="../libkernel/sceKernelGetEventId.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetEventId</span></a></li>
+<li><a href="../libkernel/sceKernelGetEventUserData.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetEventUserData</span></a></li>
+<li><a href="../libkernel/sceKernelGetFsSandboxRandomWord.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetFsSandboxRandomWord</span></a></li>
+<li><a href="../libkernel/sceKernelGetProcessTime.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetProcessTime</span></a></li>
+<li><a href="../libkernel/sceKernelGetProcessTimeCounter.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetProcessTimeCounter</span></a></li>
+<li><a href="../libkernel/sceKernelGetProcessTimeCounterFrequency.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetProcessTimeCounterFrequency</span></a></li>
+<li><a href="../libkernel/sceKernelGetTscFrequency.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetTscFrequency</span></a></li>
+<li><a href="../libkernel/sceKernelGetVrCaptureSize.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetVrCaptureSize</span></a></li>
+<li><a href="../libkernel/sceKernelGettimeofday.html"><i class="dot g-untouched"></i><span class="n">sceKernelGettimeofday</span></a></li>
+<li><a href="../libkernel/sceKernelHasNeoMode.html"><i class="dot g-exhausted"></i><span class="n">sceKernelHasNeoMode</span></a></li>
+<li><a href="../libkernel/sceKernelIsAddressSanitizerEnabled.html"><i class="dot g-exhausted"></i><span class="n">sceKernelIsAddressSanitizerEnabled</span></a></li>
+<li><a href="../libkernel/sceKernelIsNeoMode.html"><i class="dot g-exhausted"></i><span class="n">sceKernelIsNeoMode</span></a></li>
+<li><a href="../libkernel/sceKernelLseek.html"><i class="dot g-untouched"></i><span class="n">sceKernelLseek</span></a></li>
+<li><a href="../libkernel/sceKernelMkdir.html"><i class="dot g-untouched"></i><span class="n">sceKernelMkdir</span></a></li>
+<li><a href="../libkernel/sceKernelMunmap.html"><i class="dot g-ready"></i><span class="n">sceKernelMunmap</span></a></li>
+<li><a href="../libkernel/sceKernelOpenSema.html"><i class="dot g-untouched"></i><span class="n">sceKernelOpenSema</span></a></li>
+<li><a href="../libkernel/sceKernelRead.html"><i class="dot g-untouched"></i><span class="n">sceKernelRead</span></a></li>
+<li><a href="../libkernel/sceKernelReadTsc.html"><i class="dot g-exhausted"></i><span class="n">sceKernelReadTsc</span></a></li>
+<li><a href="../libkernel/sceKernelReleaseFlexibleMemory.html"><i class="dot g-exhausted"></i><span class="n">sceKernelReleaseFlexibleMemory</span></a></li>
+<li><a href="../libkernel/sceKernelRename.html"><i class="dot g-exhausted"></i><span class="n">sceKernelRename</span></a></li>
+<li><a href="../libkernel/sceKernelRmdir.html"><i class="dot g-exhausted"></i><span class="n">sceKernelRmdir</span></a></li>
+<li><a href="../libkernel/sceKernelSleep.html"><i class="dot g-untouched"></i><span class="n">sceKernelSleep</span></a></li>
+<li><a href="../libkernel/sceKernelStat.html"><i class="dot g-in-progress"></i><span class="n">sceKernelStat</span></a></li>
+<li><a href="../libkernel/sceKernelTitleWorkdaroundIsEnabled.html"><i class="dot g-untouched"></i><span class="n">sceKernelTitleWorkdaroundIsEnabled</span></a></li>
+<li><a href="../libkernel/sceKernelUnlink.html"><i class="dot g-ready"></i><span class="n">sceKernelUnlink</span></a></li>
+<li><a href="../libkernel/sceKernelUsleep.html"><i class="dot g-untouched"></i><span class="n">sceKernelUsleep</span></a></li>
+<li><a href="../libkernel/scePthreadAttrDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrDestroy</span></a></li>
+<li><a href="../libkernel/scePthreadAttrGetschedparam.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrGetschedparam</span></a></li>
+<li><a href="../libkernel/scePthreadAttrGetstack.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrGetstack</span></a></li>
+<li><a href="../libkernel/scePthreadAttrGetstackaddr.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrGetstackaddr</span></a></li>
+<li><a href="../libkernel/scePthreadAttrSetaffinity.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrSetaffinity</span></a></li>
+<li><a href="../libkernel/scePthreadAttrSetdetachstate.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrSetdetachstate</span></a></li>
+<li><a href="../libkernel/scePthreadAttrSetstacksize.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrSetstacksize</span></a></li>
+<li><a href="../libkernel/scePthreadCondBroadcast.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondBroadcast</span></a></li>
+<li><a href="../libkernel/scePthreadCondDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondDestroy</span></a></li>
+<li><a href="../libkernel/scePthreadCondInit.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondInit</span></a></li>
+<li><a href="../libkernel/scePthreadCondSignal.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondSignal</span></a></li>
+<li><a href="../libkernel/scePthreadCondTimedwait.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondTimedwait</span></a></li>
+<li><a href="../libkernel/scePthreadCondWait.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondWait</span></a></li>
+<li><a href="../libkernel/scePthreadCondattrDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondattrDestroy</span></a></li>
+<li><a href="../libkernel/scePthreadCondattrInit.html"><i class="dot g-untouched"></i><span class="n">scePthreadCondattrInit</span></a></li>
+<li><a href="../libkernel/scePthreadGetthreadid.html"><i class="dot g-untouched"></i><span class="n">scePthreadGetthreadid</span></a></li>
+<li><a href="../libkernel/scePthreadMutexDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadMutexDestroy</span></a></li>
+<li><a href="../libkernel/scePthreadMutexInit.html"><i class="dot g-untouched"></i><span class="n">scePthreadMutexInit</span></a></li>
+<li><a href="../libkernel/scePthreadMutexUnlock.html"><i class="dot g-untouched"></i><span class="n">scePthreadMutexUnlock</span></a></li>
+<li><a href="../libkernel/scePthreadMutexattrDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadMutexattrDestroy</span></a></li>
+<li><a href="../libkernel/scePthreadMutexattrInit.html"><i class="dot g-untouched"></i><span class="n">scePthreadMutexattrInit</span></a></li>
+<li><a href="../libkernel/scePthreadMutexattrSetprotocol.html"><i class="dot g-untouched"></i><span class="n">scePthreadMutexattrSetprotocol</span></a></li>
+<li><a href="../libkernel/scePthreadMutexattrSettype.html"><i class="dot g-untouched"></i><span class="n">scePthreadMutexattrSettype</span></a></li>
+<li><a class="here" href="../libkernel/scePthreadOnce.html"><i class="dot g-untouched"></i><span class="n">scePthreadOnce</span></a></li>
+<li><a href="../libkernel/scePthreadRwlockDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadRwlockDestroy</span></a></li>
+<li><a href="../libkernel/scePthreadRwlockInit.html"><i class="dot g-untouched"></i><span class="n">scePthreadRwlockInit</span></a></li>
+<li><a href="../libkernel/scePthreadRwlockUnlock.html"><i class="dot g-untouched"></i><span class="n">scePthreadRwlockUnlock</span></a></li>
+<li><a href="../libkernel/scePthreadRwlockWrlock.html"><i class="dot g-untouched"></i><span class="n">scePthreadRwlockWrlock</span></a></li>
+<li><a href="../libkernel/scePthreadRwlockattrDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadRwlockattrDestroy</span></a></li>
+<li><a href="../libkernel/scePthreadSelf.html"><i class="dot g-untouched"></i><span class="n">scePthreadSelf</span></a></li>
+</ul>
+
+</nav>
+<main>
+<div class="crumbs"><a href="../index.html">libraries</a><span class="sep">/</span><a href="index.html">libkernel</a><span class="sep">/</span>manual<span class="sep">/</span>scePthreadOnce(3)</div>
+<h1>scePthreadOnce<span class="section">(3)</span></h1>
+<div class="chips"><span class="chip g-untouched">59% established · untouched</span><span class="chip">NID 14bOACANTBo</span><a class="chip" href="../include/orbis/libkernel.h">#include &lt;orbis/libkernel.h&gt;</a><span class="chip">measured since firmware 11.00</span></div>
+<div class="note">Rendered from <code>man/man3/scePthreadOnce.3</code> by the pinned mandoc (<code>-T html</code>): the page <code>man scePthreadOnce</code> shows. Every fact on it is a measurement of the image or a person's choice from <code>names/</code>; Evidence, below it, says where each came from.</div>
+<div class="manual">
+<table class="head">
+  <tr>
+    <td class="head-ltitle">SCEPTHREADONCE(3)</td>
+    <td class="head-vol">Library Functions Manual</td>
+    <td class="head-rtitle">SCEPTHREADONCE(3)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp"><code class="Nm">scePthreadOnce</code> &#x2014;
+    <span class="Nd">not described</span></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LIBRARY"><a class="permalink" href="#LIBRARY">LIBRARY</a></h1>
+<p class="Pp">Library
+    <a class="permalink" href="#libkernel"><b class="Sy" id="libkernel">libkernel</b></a>,
+    module <span class="Pa">/system/common/lib/libkernel.sprx</span>, NID
+    <a class="permalink" href="#14bOACANTBo"><b class="Sy" id="14bOACANTBo">14bOACANTBo</b></a>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><code class="In">#include
+    &lt;<a class="In" href="../include/orbis/libkernel.h">orbis/libkernel.h</a>&gt;</code></p>
+<p class="Pp"><var class="Ft">int32_t</var>
+  <br/>
+  <code class="Fn">scePthreadOnce</code>(<var class="Fa" style="white-space: nowrap;">void
+    *</var>, <var class="Fa" style="white-space: nowrap;">void *</var>);</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Not described.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="RETURN_VALUES"><a class="permalink" href="#RETURN_VALUES">RETURN
+  VALUES</a></h1>
+<p class="Pp">On failure it returns 0x80020000 | errno. The return value is 32
+    bits wide.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ERRORS"><a class="permalink" href="#ERRORS">ERRORS</a></h1>
+<p class="Pp">The errors are not known.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp"><a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=pthread_once&amp;sektion=3">pthread_once(3)</a></p>
+<p class="Pp"><a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=pthread_once&amp;sektion=3">pthread_once(3)</a> is
+    FreeBSD's page for the function. It describes FreeBSD's function, not
+    Sony's, and nothing of it is copied here.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="HISTORY"><a class="permalink" href="#HISTORY">HISTORY</a></h1>
+<p class="Pp">The same in libkernel_sys.sprx: every fact both images measured
+    agrees. ps4libdoc's firmware dumps first list the export in 1.05
+    (1.05-9.00). The dumps have gaps, so that bounds from above when it
+    appeared; it does not date it. This page describes firmware 11.00, the image
+    measured.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="PROVENANCE"><a class="permalink" href="#PROVENANCE">PROVENANCE</a></h1>
+<p class="Pp">The evidence for each fact is in the comment above the declaration
+    in orbis/libkernel.h, and on the function's page of the site,
+    libkernel/scePthreadOnce.html.</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">September 28, 2026</td>
+    <td class="foot-os">PS4</td>
+  </tr>
+</table>
+
+</div>
+<details class="evidence" id="evidence">
+<summary>Evidence</summary>
+<p class="dim">Where each fact on the page came from: the image, the firmware, the method and the task, as the comment above the declaration in <code>orbis/libkernel.h</code> has them.</p>
+<ul>
+<li>scePthreadOnce — NID 14bOACANTBo. DECLARED FROM MEASUREMENT ALONE (decision-14).</li>
+<li>the same in libkernel_sys.sprx: every fact both images measured agrees</li>
+<li>arity floor 2 — the callee itself at 0x95a0, on the path its planted values select.</li>
+<li>floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])</li>
+<li>⚠ floor from answered calls: the run that gave it answered the call at 0x95d4 to 0x332d0 with 0 instead of running it. It assumes each answered callee preserves the callee-saved registers (rbx, rbp, r12 to r15, System V) and that the path after a 0 return is one the function can take (ABI-144).</li>
+<li>arity ceiling 2 — 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00.</li>
+<li>ceiling method: the caller run to each call site in both import-return modes, and the argument registers read at the call: 1 + the highest position not holding the clobber marker an earlier emulated call left (decision-7). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site&#39;s</li>
+<li>ceiling assumes: each caller was compiled against Sony&#39;s prototype and type-checked against it, so a register it provably did not set since an earlier call is no argument. ⚠ An untouched register proves only that the caller did not set it; that assumption is the whole of the ceiling. It bounds the integer register arguments only: a seventh argument would go on the stack, which nothing here reads</li>
+<li>float arguments: none — ceiling 0, 1 call site(s) in 1 caller image(s) of system modules, /system/common/lib, firmware 11.00.</li>
+<li>float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site&#39;s</li>
+<li>variadic: no.</li>
+<li>variadic method: prologue read with atlas-probe&#39;s disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 8 instruction(s) / 22 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule</li>
+<li>stack arguments: none — ceiling 0, 3 call site(s) in 2 caller image(s) of system modules, /system/common/lib, firmware 11.00.</li>
+<li>stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller&#39;s own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site&#39;s</li>
+<li>returns int32_t: most callers read rax at 32 bits (35 call site(s) of system modules, /system/common/lib, firmware 11.00, ABI-28).</li>
+<li>return method: each caller run to its call site, the call emulated, and the caller&#39;s own code followed to its first use of rax: a read (its width, whether sign- or zero-extended, whether as an address), a write before any read, a return with it unread, or another call first. Counted over the call sites reached</li>
+<li>the class of parameter(s) 0, 1 is what callers passed, not a use in the function (35 call site(s) of system modules, /system/common/lib, firmware 11.00).</li>
+<li>image libkernel.sprx, firmware 11.00, sha256 b3e13917da66…. ABI-144, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7, ABI-71.</li>
+<li>⚠ No names entry: the parameters are unnamed, and their types are a convention over the measurement, not Sony&#39;s. void * where a use showed a pointer, int64_t where a use showed an integer, which passes the whole register whatever width the function reads. The return type&#39;s signedness is not measured.</li>
+<li>0x80020000 | errno on failure, SCE&#39;s conversion of a FreeBSD error number: its errno-return forwarder, ABI-71.</li>
+</ul>
+</details>
+
+</main>
+<aside class="aside">
+<div class="card"><div class="head">Established</div><div><span class="big">59%</span> <span class="dim">10 of 17</span></div><div class="bar"><i style="width: 59%"></i></div><div><i class="dot g-untouched"></i>untouched</div><div class="dim">written by a person: 0 of 5</div><div class="dim">✓ no contradiction</div></div>
+<div class="card"><div class="head">Still open</div><ul><li><span>arg 0 width</span> <span class="dim">— none known: only a use in the callee shows a width</span></li><li><span class="faint">arg 0 name</span> <span class="dim">— FreeBSD page proposes: share/man/man3/pthread_once.3:48; a person: a parameter name, with its source</span></li><li><span class="faint">arg 0 type</span> <span class="dim">— FreeBSD page proposes: share/man/man3/pthread_once.3:48; a person: a parameter type, with its source</span></li><li><span>arg 1 width</span> <span class="dim">— none known: only a use in the callee shows a width</span></li><li><span class="faint">arg 1 name</span> <span class="dim">— FreeBSD page proposes: share/man/man3/pthread_once.3:48; a person: a parameter name, with its source</span></li><li><span class="faint">arg 1 type</span> <span class="dim">— FreeBSD page proposes: share/man/man3/pthread_once.3:48; a person: a parameter type, with its source</span></li><li><span class="faint">return type</span> <span class="dim">— FreeBSD page proposes: share/man/man3/pthread_once.3:48; a person: a return type, with its source</span></li></ul></div>
+<div class="card"><div class="head">Availability</div><dl class="facts"><dt>exists since</dt><dd>11.00</dd><dt>as declared since</dt><dd>11.00</dd><dt>minimum SDK</dt><dd>not known</dd><dt>SDK gates</dt><dd>0</dd><dt>ps4libdoc</dt><dd>1.05-9.00</dd></dl></div>
+<div class="card"><div class="head">Download</div><ul class="plain"><li><a href="../include/orbis/libkernel.h">orbis/libkernel.h</a></li><li><a href="../man/man3/scePthreadOnce.3">scePthreadOnce.3</a></li></ul></div>
+</aside>
+</div>
+<footer class="notice">
+<p><strong>orbatlas is not affiliated with or endorsed by Sony Interactive Entertainment.</strong> It declares the system API of a console Sony makes, from measurements of the console's own binaries; no code of Sony's is on this site.</p>
+<p>Export names from <a href="https://github.com/idc/ps4libdoc">ps4libdoc</a>, each kept only where it hashes to its NID. A reference to a FreeBSD manual page links to <a href="https://man.freebsd.org/">man.freebsd.org</a>, and nothing of its text is copied here; the headers carry FreeBSD's one-line descriptions under the BSD licence, at the commits they name. Built by <code>atlas-cli site</code> (decision-34).</p>
+</footer>
+</body>
+</html>

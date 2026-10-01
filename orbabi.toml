@@ -1,0 +1,19 @@
+# What this tree was generated from. include/, man/ and site/ are exactly what atlas-cli writes from
+# orbdata at [orbdata].commit with orbatlas at [orbatlas].commit; nothing here is edited by hand.
+
+format = 1
+
+[orbdata]
+source = "https://github.com/orbkit-dev/orbdata"
+commit = "ba04e44bd9a7ad7f377f934d1de0517040fce59e"
+
+[orbatlas]
+source = "https://github.com/orbkit-dev/orbatlas"
+commit = "14a17a8dc5011b662767dff9c285c5bb29eae3b8"
+measuring_digest = "828aff419013095c236e8d171747c3584ec29ff733a6e6603f8f1c9679cd232c"
+
+[outputs]
+headers = "include/orbis"
+libc_report = "include/libc-report.md"
+manuals = "man"
+site = "site"
