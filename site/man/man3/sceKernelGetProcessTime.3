@@ -16,11 +16,9 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int64_t"
-.Fn sceKernelGetProcessTime
+.Fn sceKernelGetProcessTime "void"
 .Sh DESCRIPTION
 CPU time process used since it was started.
-.Pp
-The arguments are not known.
 .Sh RETURN VALUES
 The return value is 64 bits wide.
 .Sh ERRORS
@@ -210,9 +208,9 @@ unknown, which is a result, and not arity zero
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-31, ABI-38,
 ABI-5, ABI-6, ABI-7.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: reading libkernel.sprx 0x14da5
 .It
