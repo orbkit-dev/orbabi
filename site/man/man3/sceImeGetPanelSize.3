@@ -31,7 +31,60 @@ No page is referenced.
 ps4libdoc's firmware dumps first list the export in 1.05 (1.05-9.00). The dumps
 have gaps, so that bounds from above when it appeared; it does not date it.
 This page describes firmware 11.00, the image measured.
-.Sh PROVENANCE
-The evidence for each fact is in the comment above the declaration in
-orbis/libSceIme.h, and on the function's page of the site,
-libSceIme/sceImeGetPanelSize.html.
+.Sh EVIDENCE
+How each fact above was learned: the image, the firmware, the method and the
+task.
+The same list is on the function's page of the site,
+orbkit.dev/libSceIme/sceImeGetPanelSize.html#evidence, which orbis/libSceIme.h
+links.
+.Bl -bullet
+.It
+sceImeGetPanelSize \(em NID ziPDcIjO0Vk.
+.It
+arity floor 3 \(em the callee itself at 0x18a0.
+.It
+floor method: sigprobe run of the callee: the highest integer argument register
+seen in use, plus one (see reproduce[])
+.It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
+variadic: no.
+.It
+variadic method: prologue read with atlas-probe's disassembler: `test al,al`
+present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
+the first 64 instruction(s) / 340 byte(s) of the function.
+Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
+nanosleep variadic and is not this rule
+.It
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
+.It
+not established \(em ceiling: no call site in the caller corpus (system modules,
+/system/common/lib, firmware 11.00): nothing bounds the arity from above
+.It
+image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95.... ABI-1, ABI-6.
+.It
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libSceIme.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: measurement returns: a 32-bit write to eax before the ret
+(ABI-18); the signedness is a choice
+.It
+param 0 (unnamed): source of the type: measurement classes[0]: used as an
+address
+.It
+param 1 (unnamed): source of the type: measurement classes[1]: used as an
+address; 4 bytes written through it
+.It
+param 2 (unnamed): source of the type: measurement classes[2]: used as an
+address; 4 bytes written through it
+.It
+Warning: PENDING, waiting for exact arity: names/libSceIme.yaml proposes
+sceImeGetPanelSize(void *, uint32_t *, uint32_t *), and the declaration below
+has UNSPECIFIED arguments until the measurement fixes that list.
+Missing: no integer ceiling; no float ceiling; no stack ceiling.
+Once measured, it is declared exactly with no edit to names/libSceIme.yaml.
+.El

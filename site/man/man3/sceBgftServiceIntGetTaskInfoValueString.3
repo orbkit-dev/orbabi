@@ -29,7 +29,87 @@ No page is referenced.
 ps4libdoc's firmware dumps first list the export in 3.00 (3.00-9.00). The dumps
 have gaps, so that bounds from above when it appeared; it does not date it.
 This page describes firmware 11.00, the image measured.
-.Sh PROVENANCE
-The evidence for each fact is in the comment above the declaration in
-orbis/libSceBgft.h, and on the function's page of the site,
-libSceBgft/sceBgftServiceIntGetTaskInfoValueString.html.
+.Sh EVIDENCE
+How each fact above was learned: the image, the firmware, the method and the
+task.
+The same list is on the function's page of the site,
+orbkit.dev/libSceBgft/sceBgftServiceIntGetTaskInfoValueString.html#evidence,
+which orbis/libSceBgft.h links.
+.Bl -bullet
+.It
+sceBgftServiceIntGetTaskInfoValueString \(em NID b3SquMkPlQc.
+DECLARED FROM MEASUREMENT ALONE (decision-14).
+.It
+arity floor 5 \(em the callee itself at 0x3b0.
+.It
+floor method: sigprobe run of the callee: the highest integer argument register
+seen in use, plus one (see reproduce[])
+.It
+arity ceiling 5 \(em 1 call site(s) in 1 caller image(s) of Sony's applications,
+/system_ex/app, firmware 11.00 (measured/callers/npxs/libSceBgft.json).
+.It
+ceiling method: the caller run to each call site in both import-return modes,
+and the argument registers read at the call: 1 + the highest position not
+holding the clobber marker an earlier emulated call left (decision-7). A later
+call counts only when both modes reach it and agree; the ceiling is the lowest
+such site's
+.It
+ceiling assumes: each caller was compiled against Sony's prototype and
+type-checked against it, so a register it provably did not set since an earlier
+call is no argument.
+Warning: An untouched register proves only that the caller did not set it; that
+assumption is the whole of the ceiling.
+It bounds the integer register arguments only: a seventh argument would go on
+the stack, which nothing here reads
+.It
+float arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
+Sony's applications, /system_ex/app, firmware 11.00
+(measured/callers/npxs/libSceBgft.json).
+.It
+float ceiling method: the caller run to each call site in both import-return
+modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
+clobber marker an earlier emulated call left there (decision-7, applied to the
+vector registers). A later call counts only when both modes reach it and agree;
+the ceiling is the lowest such site's
+.It
+variadic: no.
+.It
+variadic method: prologue read with atlas-probe's disassembler: `test al,al`
+present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
+the first 7 instruction(s) / 25 byte(s) of the function.
+Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
+nanosleep variadic and is not this rule
+.It
+stack arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
+Sony's applications, /system_ex/app, firmware 11.00
+(measured/callers/npxs/libSceBgft.json).
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
+.It
+returns int32_t: most callers read rax at 32 bits (5 call site(s) of Sony's
+applications, /system_ex/app, firmware 11.00
+(measured/callers/npxs/libSceBgft.json), ABI-28).
+.It
+return method: each caller run to its call site, the call emulated, and the
+caller's own code followed to its first use of rax: a read (its width, whether
+sign- or zero-extended, whether as an address), a write before any read, a
+return with it unread, or another call first.
+Counted over the call sites reached
+.It
+the class of parameter(s) 0, 2, 3, 4 is what callers passed, not a use in the
+function (5 call site(s) of Sony's applications, /system_ex/app, firmware 11.00
+(measured/callers/npxs/libSceBgft.json)).
+.It
+image libSceBgft.sprx, firmware 11.00, sha256 6c2f79512e0a.... ABI-1, ABI-31,
+ABI-38, ABI-41, ABI-6, ABI-7.
+.It
+Warning: No names entry: the parameters are unnamed, and their types are a
+convention over the measurement, not Sony's. void * where a use showed a
+pointer, int64_t where a use showed an integer, which passes the whole register
+whatever width the function reads.
+The return type's signedness is not measured.
+.El

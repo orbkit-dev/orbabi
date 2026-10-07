@@ -31,7 +31,39 @@ No page is referenced.
 ps4libdoc's firmware dumps first list the export in 1.05 (1.05-9.00). The dumps
 have gaps, so that bounds from above when it appeared; it does not date it.
 This page describes firmware 11.00, the image measured.
-.Sh PROVENANCE
-The evidence for each fact is in the comment above the declaration in
-orbis/libSceIme.h, and on the function's page of the site,
-libSceIme/sceImeClose.html.
+.Sh EVIDENCE
+How each fact above was learned: the image, the firmware, the method and the
+task.
+The same list is on the function's page of the site,
+orbkit.dev/libSceIme/sceImeClose.html#evidence, which orbis/libSceIme.h links.
+.Bl -bullet
+.It
+sceImeClose \(em NID TmVP8LzcFcY.
+.It
+variadic: no.
+.It
+variadic method: prologue read with atlas-probe's disassembler: `test al,al`
+present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
+the first 36 instruction(s) / 133 byte(s) of the function.
+Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
+nanosleep variadic and is not this rule
+.It
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
+.It
+not established \(em arity: the run returned without a use of any integer
+argument register, so nothing was established in either direction: arity
+unknown, which is a result, and not arity zero
+.It
+not established \(em ceiling: no call site in the caller corpus (system modules,
+/system/common/lib, firmware 11.00): nothing bounds the arity from above
+.It
+image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95.... ABI-6.
+.It
+Warning: No parameter is declared, and that is deliberate: this prototype has
+UNSPECIFIED arguments and claims nothing about them.
+It is not (void), which would claim there are none.
+.It
+source of the returns: measurement returns: a 32-bit write to eax before the ret
+(ABI-18); the signedness is a choice
+.El

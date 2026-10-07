@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>libSceImeDialog · orbatlas</title>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/orbkit-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/orbkit-32.png">
 <script src="../assets/search.js" defer></script>
 </head>
 <body>
 <header class="top">
-<a class="brand" href="../index.html"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"></rect><path d="M5 7l2.5 2L5 11M9 12h4"></path></svg><span>orbatlas</span><span class="dim">docs</span></a>
-<span class="badge" title="Built only from the manual pages, the headers and the measured facts: no code of Sony's">READ-ONLY</span>
+<a class="brand" href="../index.html"><img src="../assets/orbkit-logo.svg" width="18" height="20" alt=""><span>orbatlas</span><span class="dim">docs</span></a>
 <span class="grow"></span>
 <label class="search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.2"></circle><path d="M9.2 9.2L12.5 12.5"></path></svg><input id="search" type="search" aria-label="Search the docs" placeholder="Search functions, structures, NIDs" autocomplete="off"><kbd>/</kbd></label>
+<a class="button" href="../orbis-headers.tar.gz" download title="orbis-headers.tar.gz · 154070 bytes · sha256 08a8f72fba95a029d97d895f5717bf37adf8871c120354584ac6e830665b9216">↓ Download the headers <span class="faint">154070 bytes · sha256 08a8f72fba95…</span></a>
 <a class="button" href="../include/orbis/libSceImeDialog.names.h" download>↓ libSceImeDialog.names.h</a>
 </header>
 <div id="results" class="results" hidden></div>
@@ -43,6 +45,10 @@
 <li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">24%</span></a></li>
 <li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
 </ul>
+<div class="head">Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">21</span></a></li>
+</ul>
 <div class="head">libSceImeDialog · manual pages</div>
 <ul class="functions">
 <li><span class="faint" style="padding: 0 20px">none declared yet</span></li>
@@ -55,52 +61,42 @@
 <div class="chips"><span class="chip">module /system/common/lib/libSceImeDialog.sprx</span><span class="chip">firmware 11.00</span><span class="chip" title="f753e9077b09c1cf375aa08a85d33d5452eb6104479bd20c83ba0fe47c3b9b6b">sha256 f753e9077b09</span><span class="chip">no names file: measured only</span><span class="chip">24 entries · mean 21%</span></div>
 <div class="counts"><span><i class="dot g-ready"></i>ready 0</span><span><i class="dot g-exhausted"></i>exhausted 3</span><span><i class="dot g-in-progress"></i>in progress 0</span><span><i class="dot g-untouched"></i>untouched 21</span><span><i class="dot g-contradicts"></i>contradicts 0</span><span><i class="dot g-linked-by-libc"></i>linked by libc 0</span><span><i class="dot g-system-processes-only"></i>system processes only 0</span></div>
 
-<h2 id="g-ready"><i class="dot g-ready"></i>ready (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-exhausted"><i class="dot g-exhausted"></i>exhausted (3)</h2>
+<h2 id="functions">Functions (15)</h2>
 <div class="table-wrap"><table class="rows">
-<thead><tr><th>entry</th><th>kind</th><th>established</th><th></th><th>next</th></tr></thead>
+<thead><tr><th>entry</th><th>state</th><th>group</th><th>established</th><th></th><th>next</th></tr></thead>
 <tbody>
-<tr id="IADmD4tScBY"><td class="name">sceImeDialogGetStatus</td><td>function</td><td class="num">44%</td><td class="num">4/9</td><td class="next">next: exact integer arity — a person: an arity of 0..6 (no floor .. no ceiling), with its source (decision-39)</td></tr>
-<tr id="oBmw4xrmfKs"><td class="name">sceImeDialogAbort</td><td>function</td><td class="num">44%</td><td class="num">4/9</td><td class="next">next: exact integer arity — a person: an arity of 0..6 (no floor .. no ceiling), with its source (decision-39)</td></tr>
-<tr id="gyTyVn+bXMw"><td class="name">sceImeDialogTerm</td><td>function</td><td class="num">44%</td><td class="num">4/9</td><td class="next">next: exact integer arity — a person: an arity of 0..6 (no floor .. no ceiling), with its source (decision-39)</td></tr>
+<tr id="oBmw4xrmfKs"><td class="name">sceImeDialogAbort</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-exhausted"></i>exhausted</span></span></td><td class="num">44%</td><td class="num">4/9</td><td class="next">next: exact integer arity — a person: an arity of 0..6 (no floor .. no ceiling), with its source (decision-39)</td></tr>
+<tr id="UFcyYDf+e88"><td class="name">sceImeDialogForTestFunction</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="bX4H+sxPI-o"><td class="name">sceImeDialogForceClose</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="fy6ntM25pEc"><td class="name">sceImeDialogGetCurrentStarState</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="8jqzzPioYl8"><td class="name">sceImeDialogGetPanelPositionAndForm</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="wqsJvRXwl58"><td class="name">sceImeDialogGetPanelSize</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">34%</td><td class="num">11/32</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="CRD+jSErEJQ"><td class="name">sceImeDialogGetPanelSizeExtended</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">17%</td><td class="num">5/30</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="x01jxu+vxlc"><td class="name">sceImeDialogGetResult</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">27%</td><td class="num">3/11</td><td class="next">next: libSceImeDialog:x01jxu+vxlc:arg0: size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
+<tr id="IADmD4tScBY"><td class="name">sceImeDialogGetStatus</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-exhausted"></i>exhausted</span></span></td><td class="num">44%</td><td class="num">4/9</td><td class="next">next: exact integer arity — a person: an arity of 0..6 (no floor .. no ceiling), with its source (decision-39)</td></tr>
+<tr id="NUeBrN7hzf0"><td class="name">sceImeDialogInit</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">12%</td><td class="num">5/40</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="KR6QDasuKco"><td class="name">sceImeDialogInitInternal</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">15%</td><td class="num">6/39</td><td class="next">next: libSceImeDialog:KR6QDasuKco:arg0: size — console read-extent run</td></tr>
+<tr id="oe92cnJQ9HE"><td class="name">sceImeDialogInitInternal2</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">13%</td><td class="num">5/39</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="IoKIpNf9EK0"><td class="name">sceImeDialogInitInternal3</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">13%</td><td class="num">5/39</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="-2WqB87KKGg"><td class="name">sceImeDialogSetPanelPosition</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="gyTyVn+bXMw"><td class="name">sceImeDialogTerm</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-exhausted"></i>exhausted</span></span></td><td class="num">44%</td><td class="num">4/9</td><td class="next">next: exact integer arity — a person: an arity of 0..6 (no floor .. no ceiling), with its source (decision-39)</td></tr>
 </tbody>
 </table></div>
-<h2 id="g-in-progress"><i class="dot g-in-progress"></i>in progress (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-untouched"><i class="dot g-untouched"></i>untouched (21)</h2>
+<h2 id="structures">Structures (9)</h2>
 <div class="table-wrap"><table class="rows">
-<thead><tr><th>entry</th><th>kind</th><th>established</th><th></th><th>next</th></tr></thead>
+<thead><tr><th>entry</th><th>state</th><th>group</th><th>established</th><th></th><th>next</th></tr></thead>
 <tbody>
-<tr id="wqsJvRXwl58"><td class="name">sceImeDialogGetPanelSize</td><td>function</td><td class="num">34%</td><td class="num">11/32</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="CRD+jSErEJQ"><td class="name">sceImeDialogGetPanelSizeExtended</td><td>function</td><td class="num">17%</td><td class="num">5/30</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="NUeBrN7hzf0"><td class="name">sceImeDialogInit</td><td>function</td><td class="num">12%</td><td class="num">5/40</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="KR6QDasuKco"><td class="name">sceImeDialogInitInternal</td><td>function</td><td class="num">15%</td><td class="num">6/39</td><td class="next">next: libSceImeDialog:KR6QDasuKco:arg0: size — console read-extent run</td></tr>
-<tr id="oe92cnJQ9HE"><td class="name">sceImeDialogInitInternal2</td><td>function</td><td class="num">13%</td><td class="num">5/39</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="IoKIpNf9EK0"><td class="name">sceImeDialogInitInternal3</td><td>function</td><td class="num">13%</td><td class="num">5/39</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="x01jxu+vxlc"><td class="name">sceImeDialogGetResult</td><td>function</td><td class="num">27%</td><td class="num">3/11</td><td class="next">next: libSceImeDialog:x01jxu+vxlc:arg0: size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
-<tr id="bX4H+sxPI-o"><td class="name">sceImeDialogForceClose</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="fy6ntM25pEc"><td class="name">sceImeDialogGetCurrentStarState</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="8jqzzPioYl8"><td class="name">sceImeDialogGetPanelPositionAndForm</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="-2WqB87KKGg"><td class="name">sceImeDialogSetPanelPosition</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="UFcyYDf+e88"><td class="name">sceImeDialogForTestFunction</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="libSceImeDialog:CRD+jSErEJQ:arg0"><td class="name">libSceImeDialog:CRD+jSErEJQ:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/5</td><td class="next">next: size — console read-extent run</td></tr>
-<tr id="libSceImeDialog:IoKIpNf9EK0:arg0"><td class="name">libSceImeDialog:IoKIpNf9EK0:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/26</td><td class="next">next: size — console read-extent run</td></tr>
-<tr id="libSceImeDialog:KR6QDasuKco:arg0"><td class="name">libSceImeDialog:KR6QDasuKco:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/26</td><td class="next">next: size — console read-extent run</td></tr>
-<tr id="libSceImeDialog:NUeBrN7hzf0:arg0"><td class="name">libSceImeDialog:NUeBrN7hzf0:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/27</td><td class="next">next: size — console read-extent run</td></tr>
-<tr id="libSceImeDialog:oe92cnJQ9HE:arg0"><td class="name">libSceImeDialog:oe92cnJQ9HE:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/26</td><td class="next">next: size — console read-extent run</td></tr>
-<tr id="libSceImeDialog:wqsJvRXwl58:arg0"><td class="name">libSceImeDialog:wqsJvRXwl58:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/5</td><td class="next">next: size — console read-extent run</td></tr>
-<tr id="libSceImeDialog:wqsJvRXwl58:arg1"><td class="name">libSceImeDialog:wqsJvRXwl58:arg1</td><td>structure</td><td class="num">33%</td><td class="num">1/3</td><td class="next">next: console size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
-<tr id="libSceImeDialog:wqsJvRXwl58:arg2"><td class="name">libSceImeDialog:wqsJvRXwl58:arg2</td><td>structure</td><td class="num">33%</td><td class="num">1/3</td><td class="next">next: console size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
-<tr id="libSceImeDialog:x01jxu+vxlc:arg0"><td class="name">libSceImeDialog:x01jxu+vxlc:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/2</td><td class="next">next: size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
+<tr id="libSceImeDialog:CRD+jSErEJQ:arg0"><td class="name">libSceImeDialog:CRD+jSErEJQ:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/5</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceImeDialog:IoKIpNf9EK0:arg0"><td class="name">libSceImeDialog:IoKIpNf9EK0:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/26</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceImeDialog:KR6QDasuKco:arg0"><td class="name">libSceImeDialog:KR6QDasuKco:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/26</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceImeDialog:NUeBrN7hzf0:arg0"><td class="name">libSceImeDialog:NUeBrN7hzf0:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/27</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceImeDialog:oe92cnJQ9HE:arg0"><td class="name">libSceImeDialog:oe92cnJQ9HE:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/26</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceImeDialog:wqsJvRXwl58:arg0"><td class="name">libSceImeDialog:wqsJvRXwl58:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/5</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceImeDialog:wqsJvRXwl58:arg1"><td class="name">libSceImeDialog:wqsJvRXwl58:arg1</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">1/3</td><td class="next">next: console size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
+<tr id="libSceImeDialog:wqsJvRXwl58:arg2"><td class="name">libSceImeDialog:wqsJvRXwl58:arg2</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">1/3</td><td class="next">next: console size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
+<tr id="libSceImeDialog:x01jxu+vxlc:arg0"><td class="name">libSceImeDialog:x01jxu+vxlc:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/2</td><td class="next">next: size — console two-fills run (an out-buffer console-candidates lists)</td></tr>
 </tbody>
 </table></div>
-<h2 id="g-contradicts"><i class="dot g-contradicts"></i>contradicts (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-linked-by-libc"><i class="dot g-linked-by-libc"></i>linked by libc (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-system-processes-only"><i class="dot g-system-processes-only"></i>system processes only (0)</h2>
-<p class="faint">none</p>
 
 
 </main>

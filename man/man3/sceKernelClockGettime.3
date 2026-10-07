@@ -35,7 +35,94 @@ The same in libkernel_sys.sprx: every fact both images measured agrees.
 ps4libdoc's firmware dumps first list the export in 1.05 (1.05-9.00). The dumps
 have gaps, so that bounds from above when it appeared; it does not date it.
 This page describes firmware 11.00, the image measured.
-.Sh PROVENANCE
-The evidence for each fact is in the comment above the declaration in
-orbis/libkernel.h, and on the function's page of the site,
-libkernel/sceKernelClockGettime.html.
+.Sh EVIDENCE
+How each fact above was learned: the image, the firmware, the method and the
+task.
+The same list is on the function's page of the site,
+orbkit.dev/libkernel/sceKernelClockGettime.html#evidence, which
+orbis/libkernel.h links.
+.Bl -bullet
+.It
+sceKernelClockGettime \(em NID QBi7HCK03hw.
+DECLARED FROM MEASUREMENT ALONE (decision-14).
+.It
+the same in libkernel_sys.sprx: every fact both images measured agrees
+.It
+arity floor 2 \(em the callee itself at 0x14cb0.
+.It
+floor method: sigprobe run of the callee: the highest integer argument register
+seen in use, plus one (see reproduce[])
+.It
+of that floor the function's own code gives 0, and Free\&BSD's syscall table the
+rest: syscall 232 (Free\&BSD's clock_gettime, arity 2), corroborated by export
+lLMT9vJAck0, which issues it and no other (decision-28).
+.It
+arity ceiling 2 \(em 5 call site(s) in 5 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+ceiling method: the caller run to each call site in both import-return modes,
+and the argument registers read at the call: 1 + the highest position not
+holding the clobber marker an earlier emulated call left (decision-7). A later
+call counts only when both modes reach it and agree; the ceiling is the lowest
+such site's
+.It
+ceiling assumes: each caller was compiled against Sony's prototype and
+type-checked against it, so a register it provably did not set since an earlier
+call is no argument.
+Warning: An untouched register proves only that the caller did not set it; that
+assumption is the whole of the ceiling.
+It bounds the integer register arguments only: a seventh argument would go on
+the stack, which nothing here reads
+.It
+float arguments: none \(em ceiling 0, 2 call site(s) in 2 caller image(s) of
+system modules, /system/common/lib, firmware 11.00.
+.It
+float ceiling method: the caller run to each call site in both import-return
+modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
+clobber marker an earlier emulated call left there (decision-7, applied to the
+vector registers). A later call counts only when both modes reach it and agree;
+the ceiling is the lowest such site's
+.It
+variadic: no.
+.It
+variadic method: prologue read with atlas-probe's disassembler: `test al,al`
+present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
+the first 14 instruction(s) / 35 byte(s) of the function.
+Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
+nanosleep variadic and is not this rule
+.It
+stack arguments: none \(em ceiling 0, the errno-wrapper template at 0x14cb0.
+.It
+stack ceiling method: the prologue and the failure path read from the
+instruction stream: push rbp; mov rbp,rsp; a direct call with no argument
+register written first; test eax,eax; js to a call of the errno function, mov
+ecx,[rax], lea eax,[rcx-0x7ffe0000], test ecx,ecx, cmove eax,ecx.
+This exact shape and no looser one, and the errno function an export whose NID
+is __error's (ABI-92)
+.It
+returns int32_t: the errno-wrapper template returns eax: on success the callee's
+result, else 0x80020000 | errno read through __error, NID 9BcDykPmo1I (ABI-43,
+ABI-92; every argument goes to the function at 0x1090).
+.It
+return method: the prologue and the failure path read from the instruction
+stream: push rbp; mov rbp,rsp; a direct call with no argument register written
+first; test eax,eax; js to a call of the errno function, mov ecx,[rax], lea
+eax,[rcx-0x7ffe0000], test ecx,ecx, cmove eax,ecx.
+This exact shape and no looser one, and the errno function an export whose NID
+is __error's (ABI-92)
+.It
+the class of parameter(s) 0, 1 is what callers passed, not a use in the function
+(41 call site(s) of system modules, /system/common/lib, firmware 11.00).
+.It
+image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-38,
+ABI-41, ABI-43, ABI-6, ABI-7, ABI-89.
+.It
+Warning: No names entry: the parameters are unnamed, and their types are a
+convention over the measurement, not Sony's. void * where a use showed a
+pointer, int64_t where a use showed an integer, which passes the whole register
+whatever width the function reads.
+The return type's signedness is not measured.
+.It
+0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
+errno-wrapper template, ABI-43.
+.El

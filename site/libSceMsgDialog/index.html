@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>libSceMsgDialog · orbatlas</title>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/orbkit-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/orbkit-32.png">
 <script src="../assets/search.js" defer></script>
 </head>
 <body>
 <header class="top">
-<a class="brand" href="../index.html"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"></rect><path d="M5 7l2.5 2L5 11M9 12h4"></path></svg><span>orbatlas</span><span class="dim">docs</span></a>
-<span class="badge" title="Built only from the manual pages, the headers and the measured facts: no code of Sony's">READ-ONLY</span>
+<a class="brand" href="../index.html"><img src="../assets/orbkit-logo.svg" width="18" height="20" alt=""><span>orbatlas</span><span class="dim">docs</span></a>
 <span class="grow"></span>
 <label class="search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.2"></circle><path d="M9.2 9.2L12.5 12.5"></path></svg><input id="search" type="search" aria-label="Search the docs" placeholder="Search functions, structures, NIDs" autocomplete="off"><kbd>/</kbd></label>
+<a class="button" href="../orbis-headers.tar.gz" download title="orbis-headers.tar.gz · 154070 bytes · sha256 08a8f72fba95a029d97d895f5717bf37adf8871c120354584ac6e830665b9216">↓ Download the headers <span class="faint">154070 bytes · sha256 08a8f72fba95…</span></a>
 <a class="button" href="../include/orbis/libSceMsgDialog.h" download>↓ libSceMsgDialog.h</a><a class="button" href="../include/orbis/libSceMsgDialog.names.h" download>↓ libSceMsgDialog.names.h</a>
 </header>
 <div id="results" class="results" hidden></div>
@@ -43,6 +45,10 @@
 <li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">24%</span></a></li>
 <li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
 </ul>
+<div class="head">Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">21</span></a></li>
+</ul>
 <div class="head">libSceMsgDialog · manual pages</div>
 <ul class="functions">
 <li><a href="../libSceMsgDialog/sceMsgDialogInitialize.html"><i class="dot g-exhausted"></i><span class="n">sceMsgDialogInitialize</span></a></li>
@@ -55,40 +61,30 @@
 <div class="chips"><span class="chip">module /system/common/lib/libSceMsgDialog.sprx</span><span class="chip">firmware 11.00</span><span class="chip" title="3547ef4492509f8fb91af5e2a6dc8cc2d13dab4b9221a99b74d7b413cf3829aa">sha256 3547ef449250</span><span class="chip">no names file: measured only</span><span class="chip">12 entries · mean 36%</span></div>
 <div class="counts"><span><i class="dot g-ready"></i>ready 0</span><span><i class="dot g-exhausted"></i>exhausted 2</span><span><i class="dot g-in-progress"></i>in progress 0</span><span><i class="dot g-untouched"></i>untouched 10</span><span><i class="dot g-contradicts"></i>contradicts 0</span><span><i class="dot g-linked-by-libc"></i>linked by libc 0</span><span><i class="dot g-system-processes-only"></i>system processes only 0</span></div>
 
-<h2 id="g-ready"><i class="dot g-ready"></i>ready (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-exhausted"><i class="dot g-exhausted"></i>exhausted (2)</h2>
+<h2 id="functions">Functions (10)</h2>
 <div class="table-wrap"><table class="rows">
-<thead><tr><th>entry</th><th>kind</th><th>established</th><th></th><th>next</th></tr></thead>
+<thead><tr><th>entry</th><th>state</th><th>group</th><th>established</th><th></th><th>next</th></tr></thead>
 <tbody>
-<tr id="lDqxaY1UbEo"><td class="name"><a href="../libSceMsgDialog/sceMsgDialogInitialize.html">sceMsgDialogInitialize</a></td><td>function</td><td class="num">89%</td><td class="num">8/9</td><td class="next">next: return type — a person: a return type, with its source</td></tr>
-<tr id="6fIC3XKt2k0"><td class="name">sceMsgDialogUpdateStatus</td><td>function</td><td class="num">78%</td><td class="num">7/9</td><td class="next">next: return type — a person: a return type, with its source</td></tr>
+<tr id="HTrcDKlFKuM"><td class="name">sceMsgDialogClose</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="Lr8ovHH9l6A"><td class="name">sceMsgDialogGetResult</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">11%</td><td class="num">5/46</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="CWVW78Qc3fI"><td class="name">sceMsgDialogGetStatus</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="lDqxaY1UbEo"><td class="name"><a href="../libSceMsgDialog/sceMsgDialogInitialize.html">sceMsgDialogInitialize</a></td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-exhausted"></i>exhausted</span></span></td><td class="num">89%</td><td class="num">8/9</td><td class="next">next: return type — a person: a return type, with its source</td></tr>
+<tr id="b06Hh0DPEaE"><td class="name">sceMsgDialogOpen</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">57%</td><td class="num">8/14</td><td class="next">next: libSceMsgDialog:b06Hh0DPEaE:arg0: size — console read-extent run</td></tr>
+<tr id="Gc5k1qcK4fs"><td class="name">sceMsgDialogProgressBarInc</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="6H-71OdrpXM"><td class="name">sceMsgDialogProgressBarSetMsg</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="wTpfglkmv34"><td class="name">sceMsgDialogProgressBarSetValue</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="ePw-kqZmelo"><td class="name">sceMsgDialogTerminate</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
+<tr id="6fIC3XKt2k0"><td class="name">sceMsgDialogUpdateStatus</td><td><span class="known k-measured">measured only</span></td><td><span class="counts"><span><i class="dot g-exhausted"></i>exhausted</span></span></td><td class="num">78%</td><td class="num">7/9</td><td class="next">next: return type — a person: a return type, with its source</td></tr>
 </tbody>
 </table></div>
-<h2 id="g-in-progress"><i class="dot g-in-progress"></i>in progress (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-untouched"><i class="dot g-untouched"></i>untouched (10)</h2>
+<h2 id="structures">Structures (2)</h2>
 <div class="table-wrap"><table class="rows">
-<thead><tr><th>entry</th><th>kind</th><th>established</th><th></th><th>next</th></tr></thead>
+<thead><tr><th>entry</th><th>state</th><th>group</th><th>established</th><th></th><th>next</th></tr></thead>
 <tbody>
-<tr id="b06Hh0DPEaE"><td class="name">sceMsgDialogOpen</td><td>function</td><td class="num">57%</td><td class="num">8/14</td><td class="next">next: libSceMsgDialog:b06Hh0DPEaE:arg0: size — console read-extent run</td></tr>
-<tr id="CWVW78Qc3fI"><td class="name">sceMsgDialogGetStatus</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="Lr8ovHH9l6A"><td class="name">sceMsgDialogGetResult</td><td>function</td><td class="num">11%</td><td class="num">5/46</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="HTrcDKlFKuM"><td class="name">sceMsgDialogClose</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="ePw-kqZmelo"><td class="name">sceMsgDialogTerminate</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="Gc5k1qcK4fs"><td class="name">sceMsgDialogProgressBarInc</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="wTpfglkmv34"><td class="name">sceMsgDialogProgressBarSetValue</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="6H-71OdrpXM"><td class="name">sceMsgDialogProgressBarSetMsg</td><td>function</td><td class="num">33%</td><td class="num">3/9</td><td class="next">next: integer ceiling — no callers in any corpus: only from a console run or a new corpus</td></tr>
-<tr id="libSceMsgDialog:Lr8ovHH9l6A:arg0"><td class="name">libSceMsgDialog:Lr8ovHH9l6A:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/33</td><td class="next">next: size — console read-extent run</td></tr>
-<tr id="libSceMsgDialog:b06Hh0DPEaE:arg0"><td class="name">libSceMsgDialog:b06Hh0DPEaE:arg0</td><td>structure</td><td class="num">0%</td><td class="num">0/1</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceMsgDialog:Lr8ovHH9l6A:arg0"><td class="name">libSceMsgDialog:Lr8ovHH9l6A:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/33</td><td class="next">next: size — console read-extent run</td></tr>
+<tr id="libSceMsgDialog:b06Hh0DPEaE:arg0"><td class="name">libSceMsgDialog:b06Hh0DPEaE:arg0</td><td>structure</td><td><span class="counts"><span><i class="dot g-untouched"></i>untouched</span></span></td><td class="num">0%</td><td class="num">0/1</td><td class="next">next: size — console read-extent run</td></tr>
 </tbody>
 </table></div>
-<h2 id="g-contradicts"><i class="dot g-contradicts"></i>contradicts (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-linked-by-libc"><i class="dot g-linked-by-libc"></i>linked by libc (0)</h2>
-<p class="faint">none</p>
-<h2 id="g-system-processes-only"><i class="dot g-system-processes-only"></i>system processes only (0)</h2>
-<p class="faint">none</p>
 
 
 </main>

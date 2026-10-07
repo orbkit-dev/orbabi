@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sceKernelFstat · orbatlas</title>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/orbkit-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/orbkit-32.png">
 <script src="../assets/search.js" defer></script>
 </head>
 <body>
 <header class="top">
-<a class="brand" href="../index.html"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="2"></rect><path d="M5 7l2.5 2L5 11M9 12h4"></path></svg><span>orbatlas</span><span class="dim">docs</span></a>
-<span class="badge" title="Built only from the manual pages, the headers and the measured facts: no code of Sony's">READ-ONLY</span>
+<a class="brand" href="../index.html"><img src="../assets/orbkit-logo.svg" width="18" height="20" alt=""><span>orbatlas</span><span class="dim">docs</span></a>
 <span class="grow"></span>
 <label class="search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.2"></circle><path d="M9.2 9.2L12.5 12.5"></path></svg><input id="search" type="search" aria-label="Search the docs" placeholder="Search functions, structures, NIDs" autocomplete="off"><kbd>/</kbd></label>
+<a class="button" href="../orbis-headers.tar.gz" download title="orbis-headers.tar.gz · 154070 bytes · sha256 08a8f72fba95a029d97d895f5717bf37adf8871c120354584ac6e830665b9216">↓ Download the headers <span class="faint">154070 bytes · sha256 08a8f72fba95…</span></a>
 <a class="button" href="../include/orbis/libkernel.h" download>↓ libkernel.h</a><a class="button" href="../man/man3/sceKernelFstat.3" download>↓ sceKernelFstat.3</a>
 </header>
 <div id="results" class="results" hidden></div>
@@ -43,8 +45,19 @@
 <li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">24%</span></a></li>
 <li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
 </ul>
+<div class="head">Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">21</span></a></li>
+</ul>
 <div class="head">libkernel · manual pages</div>
 <ul class="functions">
+<li><a class="here" href="../libkernel/sceKernelFstat.html"><i class="dot g-ready"></i><span class="n">sceKernelFstat</span></a></li>
+<li><a href="../libkernel/sceKernelGetProcessTime.html"><i class="dot g-ready"></i><span class="n">sceKernelGetProcessTime</span></a></li>
+<li><a href="../libkernel/sceKernelMunmap.html"><i class="dot g-ready"></i><span class="n">sceKernelMunmap</span></a></li>
+<li><a href="../libkernel/sceKernelUnlink.html"><i class="dot g-ready"></i><span class="n">sceKernelUnlink</span></a></li>
+<li><a href="../libkernel/sceKernelRename.html"><i class="dot g-exhausted"></i><span class="n">sceKernelRename</span></a></li>
+<li><a href="../libkernel/sceKernelRmdir.html"><i class="dot g-exhausted"></i><span class="n">sceKernelRmdir</span></a></li>
+<li><a href="../libkernel/sceKernelStat.html"><i class="dot g-in-progress"></i><span class="n">sceKernelStat</span></a></li>
 <li><a href="../libkernel/getargc.html"><i class="dot g-in-progress"></i><span class="n">getargc</span></a></li>
 <li><a href="../libkernel/sceKernelAvailableFlexibleMemorySize.html"><i class="dot g-untouched"></i><span class="n">sceKernelAvailableFlexibleMemorySize</span></a></li>
 <li><a href="../libkernel/sceKernelBatchMap.html"><i class="dot g-untouched"></i><span class="n">sceKernelBatchMap</span></a></li>
@@ -53,7 +66,6 @@
 <li><a href="../libkernel/sceKernelCreateEqueue.html"><i class="dot g-untouched"></i><span class="n">sceKernelCreateEqueue</span></a></li>
 <li><a href="../libkernel/sceKernelDeleteEqueue.html"><i class="dot g-exhausted"></i><span class="n">sceKernelDeleteEqueue</span></a></li>
 <li><a href="../libkernel/sceKernelError.html"><i class="dot g-exhausted"></i><span class="n">sceKernelError</span></a></li>
-<li><a class="here" href="../libkernel/sceKernelFstat.html"><i class="dot g-in-progress"></i><span class="n">sceKernelFstat</span></a></li>
 <li><a href="../libkernel/sceKernelFsync.html"><i class="dot g-untouched"></i><span class="n">sceKernelFsync</span></a></li>
 <li><a href="../libkernel/sceKernelFtruncate.html"><i class="dot g-untouched"></i><span class="n">sceKernelFtruncate</span></a></li>
 <li><a href="../libkernel/sceKernelGetAppInfo.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetAppInfo</span></a></li>
@@ -63,7 +75,6 @@
 <li><a href="../libkernel/sceKernelGetEventId.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetEventId</span></a></li>
 <li><a href="../libkernel/sceKernelGetEventUserData.html"><i class="dot g-untouched"></i><span class="n">sceKernelGetEventUserData</span></a></li>
 <li><a href="../libkernel/sceKernelGetFsSandboxRandomWord.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetFsSandboxRandomWord</span></a></li>
-<li><a href="../libkernel/sceKernelGetProcessTime.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetProcessTime</span></a></li>
 <li><a href="../libkernel/sceKernelGetProcessTimeCounter.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetProcessTimeCounter</span></a></li>
 <li><a href="../libkernel/sceKernelGetProcessTimeCounterFrequency.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetProcessTimeCounterFrequency</span></a></li>
 <li><a href="../libkernel/sceKernelGetTscFrequency.html"><i class="dot g-exhausted"></i><span class="n">sceKernelGetTscFrequency</span></a></li>
@@ -74,17 +85,12 @@
 <li><a href="../libkernel/sceKernelIsNeoMode.html"><i class="dot g-exhausted"></i><span class="n">sceKernelIsNeoMode</span></a></li>
 <li><a href="../libkernel/sceKernelLseek.html"><i class="dot g-untouched"></i><span class="n">sceKernelLseek</span></a></li>
 <li><a href="../libkernel/sceKernelMkdir.html"><i class="dot g-untouched"></i><span class="n">sceKernelMkdir</span></a></li>
-<li><a href="../libkernel/sceKernelMunmap.html"><i class="dot g-ready"></i><span class="n">sceKernelMunmap</span></a></li>
 <li><a href="../libkernel/sceKernelOpenSema.html"><i class="dot g-untouched"></i><span class="n">sceKernelOpenSema</span></a></li>
 <li><a href="../libkernel/sceKernelRead.html"><i class="dot g-untouched"></i><span class="n">sceKernelRead</span></a></li>
 <li><a href="../libkernel/sceKernelReadTsc.html"><i class="dot g-exhausted"></i><span class="n">sceKernelReadTsc</span></a></li>
 <li><a href="../libkernel/sceKernelReleaseFlexibleMemory.html"><i class="dot g-exhausted"></i><span class="n">sceKernelReleaseFlexibleMemory</span></a></li>
-<li><a href="../libkernel/sceKernelRename.html"><i class="dot g-exhausted"></i><span class="n">sceKernelRename</span></a></li>
-<li><a href="../libkernel/sceKernelRmdir.html"><i class="dot g-exhausted"></i><span class="n">sceKernelRmdir</span></a></li>
 <li><a href="../libkernel/sceKernelSleep.html"><i class="dot g-untouched"></i><span class="n">sceKernelSleep</span></a></li>
-<li><a href="../libkernel/sceKernelStat.html"><i class="dot g-in-progress"></i><span class="n">sceKernelStat</span></a></li>
 <li><a href="../libkernel/sceKernelTitleWorkdaroundIsEnabled.html"><i class="dot g-untouched"></i><span class="n">sceKernelTitleWorkdaroundIsEnabled</span></a></li>
-<li><a href="../libkernel/sceKernelUnlink.html"><i class="dot g-ready"></i><span class="n">sceKernelUnlink</span></a></li>
 <li><a href="../libkernel/sceKernelUsleep.html"><i class="dot g-untouched"></i><span class="n">sceKernelUsleep</span></a></li>
 <li><a href="../libkernel/scePthreadAttrDestroy.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrDestroy</span></a></li>
 <li><a href="../libkernel/scePthreadAttrGetschedparam.html"><i class="dot g-untouched"></i><span class="n">scePthreadAttrGetschedparam</span></a></li>
@@ -122,8 +128,8 @@
 <main>
 <div class="crumbs"><a href="../index.html">libraries</a><span class="sep">/</span><a href="index.html">libkernel</a><span class="sep">/</span>manual<span class="sep">/</span>sceKernelFstat(3)</div>
 <h1>sceKernelFstat<span class="section">(3)</span></h1>
-<div class="chips"><span class="chip g-in-progress">94% established · in progress</span><span class="chip">NID kBwCPsYX-m4</span><a class="chip" href="../include/orbis/libkernel.h">#include &lt;orbis/libkernel.h&gt;</a><span class="chip">measured since firmware 11.00</span></div>
-<div class="note">Rendered from <code>man/man3/sceKernelFstat.3</code> by the pinned mandoc (<code>-T html</code>): the page <code>man sceKernelFstat</code> shows. Every fact on it is a measurement of the image or a person's choice from <code>names/</code>; Evidence, below it, says where each came from.</div>
+<div class="chips"><span class="chip g-ready">94% established · ready</span><span class="chip">NID kBwCPsYX-m4</span><a class="chip" href="../include/orbis/libkernel.h">#include &lt;orbis/libkernel.h&gt;</a><span class="chip">measured since firmware 11.00</span></div>
+<div class="note">Rendered from <code>man/man3/sceKernelFstat.3</code> by the pinned mandoc (<code>-T html</code>): the page <code>man sceKernelFstat</code> shows, less its EVIDENCE, which is below. Every fact on it is a measurement of the image or a person's choice from <code>names/</code>; Evidence says where each came from.</div>
 <div class="manual">
 <table class="head">
   <tr>
@@ -152,12 +158,126 @@
 <p class="Pp"><var class="Ft">int</var>
   <br/>
   <code class="Fn">sceKernelFstat</code>(<var class="Fa" style="white-space: nowrap;">int
-    fd</var>, <var class="Fa" style="white-space: nowrap;">struct stat
+    fd</var>, <var class="Fa" style="white-space: nowrap;">struct <a class="type" href="../types/stat.html">stat</a>
     *sb</var>);</p>
 </section>
 <section class="Sh">
 <h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
-<p class="Pp">Not described.</p>
+<p class="Pp">The rest of this section is FreeBSD's, from its page fstat(2)
+    (lib/libc/sys/stat.2) at 5ed7eb0d97ba, matched to the function by
+    measurement (the errno-wrapper template: every argument goes to _fstat). It
+    describes FreeBSD's function; Sony's behaviour is not measured. Its notice
+    is in man/LICENSE-FreeBSD.</p>
+<p class="Pp" id="lstat">The
+    <a class="permalink" href="#lstat"><code class="Fn">lstat</code></a>()
+    system call is like
+    <a class="permalink" href="#stat"><code class="Fn" id="stat">stat</code></a>()
+    except in the case where the named file is a symbolic link, in which case
+    <code class="Fn">lstat</code>() returns information about the link, while
+    <code class="Fn">stat</code>() returns information about the file the link
+    references.</p>
+<p class="Pp" id="sceKernelFstat">The
+    <a class="permalink" href="#sceKernelFstat"><code class="Fn">sceKernelFstat</code></a>()
+    system call obtains the same information about an open file known by the
+    file descriptor <var class="Fa">fd</var>.</p>
+<p class="Pp">The <var class="Fa">sb</var> argument is a pointer to a
+    <var class="Vt"><a class="type" href="../types/stat.html">stat</a></var> structure as defined by
+    <code class="In">&lt;sys/stat.h&gt;</code>
+    and into which information is placed concerning the file.</p>
+<p class="Pp">The fields of <var class="Vt">struct <a class="type" href="../types/stat.html">stat</a></var> related to the
+    file system are as follows:</p>
+<dl class="Bl-tag">
+  <dt id="st_dev"><var class="Va">st_dev</var></dt>
+  <dd>The numeric ID of the device containing the file.</dd>
+  <dt id="st_ino"><var class="Va">st_ino</var></dt>
+  <dd>The file's inode number.</dd>
+  <dt id="st_nlink"><var class="Va">st_nlink</var></dt>
+  <dd>The number of hard links to the file.</dd>
+</dl>
+<p class="Pp">The <var class="Va">st_dev</var> and <var class="Va">st_ino</var>
+    fields together identify the file uniquely within the system.</p>
+<p class="Pp">The time-related fields of <var class="Vt">struct <a class="type" href="../types/stat.html">stat</a></var> are
+    as follows:</p>
+<dl class="Bl-tag">
+  <dt id="st_atim"><var class="Va">st_atim</var></dt>
+  <dd>Time when file data last accessed. Changed implicitly by syscalls such as
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=read&amp;sektion=2">read(2)</a> and
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=readv&amp;sektion=2">readv(2)</a>, and explicitly by
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=utimes&amp;sektion=2">utimes(2)</a>.</dd>
+  <dt id="st_mtim"><var class="Va">st_mtim</var></dt>
+  <dd>Time when file data last modified. Changed implicitly by syscalls such as
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=truncate&amp;sektion=2">truncate(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=write&amp;sektion=2">write(2)</a>, and
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=writev&amp;sektion=2">writev(2)</a>, and explicitly by
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=utimes&amp;sektion=2">utimes(2)</a>. Also, any syscall which
+      modifies directory content changes the <var class="Va">st_mtim</var> for
+      the affected directory. For instance,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=creat&amp;sektion=2">creat(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=mkdir&amp;sektion=2">mkdir(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=rename&amp;sektion=2">rename(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=link&amp;sektion=2">link(2)</a>, and
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=unlink&amp;sektion=2">unlink(2)</a>.</dd>
+  <dt id="st_ctim"><var class="Va">st_ctim</var></dt>
+  <dd>Time when file status was last changed (inode data modification). Changed
+      implicitly by any syscall that affects file metadata, including
+      <var class="Va">st_mtim</var>, such as
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=chflags&amp;sektion=2">chflags(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=chmod&amp;sektion=2">chmod(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=chown&amp;sektion=2">chown(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=truncate&amp;sektion=2">truncate(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=utimes&amp;sektion=2">utimes(2)</a>, and
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=write&amp;sektion=2">write(2)</a>. Also, any syscall which
+      modifies directory content changes the <var class="Va">st_ctim</var> for
+      the affected directory. For instance,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=creat&amp;sektion=2">creat(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=mkdir&amp;sektion=2">mkdir(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=rename&amp;sektion=2">rename(2)</a>,
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=link&amp;sektion=2">link(2)</a>, and
+      <a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=unlink&amp;sektion=2">unlink(2)</a>.</dd>
+  <dt id="st_birthtim"><var class="Va">st_birthtim</var></dt>
+  <dd>Time when the inode was created.</dd>
+</dl>
+<p class="Pp">The following time-related macros are defined for
+  compatibility:</p>
+<div class="Bd Pp Li">
+<pre>#define	st_atime		st_atim.tv_sec
+#define	st_mtime		st_mtim.tv_sec
+#define	st_ctime		st_ctim.tv_sec
+#ifndef _POSIX_SOURCE
+#define	st_birthtime		st_birthtim.tv_sec
+#endif
+
+#ifndef _POSIX_SOURCE
+#define	st_atimespec		st_atim
+#define	st_mtimespec		st_mtim
+#define	st_ctimespec		st_ctim
+#define	st_birthtimespec	st_birthtim
+#endif</pre>
+</div>
+<p class="Pp">The size-related fields of the <var class="Vt">struct <a class="type" href="../types/stat.html">stat</a></var>
+    are as follows:</p>
+<dl class="Bl-tag">
+  <dt id="st_size"><var class="Va">st_size</var></dt>
+  <dd>The file size in bytes.</dd>
+  <dt id="st_blksize"><var class="Va">st_blksize</var></dt>
+  <dd>The optimal I/O block size for the file.</dd>
+  <dt id="st_blocks"><var class="Va">st_blocks</var></dt>
+  <dd>The actual number of blocks allocated for the file in 512-byte units. As
+      short symbolic links are stored in the inode, this number may be
+    zero.</dd>
+</dl>
+<p class="Pp">The access-related fields of <var class="Vt">struct <a class="type" href="../types/stat.html">stat</a></var> are
+    as follows:</p>
+<dl class="Bl-tag">
+  <dt id="st_uid"><var class="Va">st_uid</var></dt>
+  <dd>The user ID of the file's owner.</dd>
+  <dt id="st_gid"><var class="Va">st_gid</var></dt>
+  <dd>The group ID of the file.</dd>
+  <dt id="st_mode"><var class="Va">st_mode</var></dt>
+  <dd>Status of the file (see below).</dd>
+</dl>
+<p class="Pp">The macros evaluate to a non-zero value if the test is true or to
+    the value 0 if the test is false.</p>
 </section>
 <section class="Sh">
 <h1 class="Sh" id="RETURN_VALUES"><a class="permalink" href="#RETURN_VALUES">RETURN
@@ -167,15 +287,34 @@
 </section>
 <section class="Sh">
 <h1 class="Sh" id="ERRORS"><a class="permalink" href="#ERRORS">ERRORS</a></h1>
-<p class="Pp">The errors are not known.</p>
+<p class="Pp">The rest of this section is FreeBSD's, from its page fstat(2)
+    (lib/libc/sys/stat.2) at 5ed7eb0d97ba, matched to the function by
+    measurement (the errno-wrapper template: every argument goes to _fstat). It
+    describes FreeBSD's function; Sony's behaviour is not measured. Its notice
+    is in man/LICENSE-FreeBSD.</p>
+<p class="Pp">The <code class="Fn">sceKernelFstat</code>() system call will fail
+    if:</p>
+<dl class="Bl-tag">
+  <dt id="EBADF">[<a class="permalink" href="#EBADF"><code class="Er">EBADF</code></a>]</dt>
+  <dd>The <var class="Fa">fd</var> argument is not a valid open file
+    descriptor.</dd>
+  <dt id="EFAULT">[<a class="permalink" href="#EFAULT"><code class="Er">EFAULT</code></a>]</dt>
+  <dd>The <var class="Fa">sb</var> argument points to an invalid address.</dd>
+  <dt id="EIO">[<a class="permalink" href="#EIO"><code class="Er">EIO</code></a>]</dt>
+  <dd>An I/O error occurred while reading from or writing to the file
+    system.</dd>
+  <dt id="EOVERFLOW">[<a class="permalink" href="#EOVERFLOW"><code class="Er">EOVERFLOW</code></a>]</dt>
+  <dd>The file size in bytes cannot be represented correctly in the structure
+      pointed to by <var class="Fa">sb</var>.</dd>
+</dl>
 </section>
 <section class="Sh">
 <h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
   ALSO</a></h1>
 <p class="Pp"><a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=fstat&amp;sektion=2">fstat(2)</a></p>
 <p class="Pp"><a class="Xr" href="https://man.freebsd.org/cgi/man.cgi?query=fstat&amp;sektion=2">fstat(2)</a> is FreeBSD's page for
-    the function. It describes FreeBSD's function, not Sony's, and nothing of it
-    is copied here.</p>
+    the function. It describes FreeBSD's function, not Sony's; only the sections
+    marked as its are carried from it.</p>
 </section>
 <section class="Sh">
 <h1 class="Sh" id="HISTORY"><a class="permalink" href="#HISTORY">HISTORY</a></h1>
@@ -184,12 +323,6 @@
     (1.05-9.00). The dumps have gaps, so that bounds from above when it
     appeared; it does not date it. This page describes firmware 11.00, the image
     measured.</p>
-</section>
-<section class="Sh">
-<h1 class="Sh" id="PROVENANCE"><a class="permalink" href="#PROVENANCE">PROVENANCE</a></h1>
-<p class="Pp">The evidence for each fact is in the comment above the declaration
-    in orbis/libkernel.h, and on the function's page of the site,
-    libkernel/sceKernelFstat.html.</p>
 </section>
 </div>
 <table class="foot">
@@ -202,10 +335,11 @@
 </div>
 <details class="evidence" id="evidence">
 <summary>Evidence</summary>
-<p class="dim">Where each fact on the page came from: the image, the firmware, the method and the task, as the comment above the declaration in <code>orbis/libkernel.h</code> has them.</p>
+<p class="dim">Where each fact on the page came from: the image, the firmware, the method and the task. The declaration in <code>orbis/libkernel.h</code> links here; the manual page's EVIDENCE lists the same.</p>
 <ul>
 <li>sceKernelFstat — NID kBwCPsYX-m4.</li>
 <li>the same in libkernel_sys.sprx: every fact both images measured agrees</li>
+<li>MARKED READY in names/libkernel.yaml: a person judged this entry finished (ABI-104). A judgement, not a measurement: every fact below still says what it rests on.</li>
 <li>arity floor 2 — the callee itself at 0x16400.</li>
 <li>floor method: sigprobe run of the callee: the highest integer argument register seen in use, plus one (see reproduce[])</li>
 <li>floor assumes: the run followed one path through the function, so a register it never reached is silence and not absence. ⚠ And an argument counted only because it reached a syscall assumes the PS4 kernel reads as many arguments for that syscall number as FreeBSD&#39;s sys/kern/syscalls.master says at the pinned commit (pins[], decision-4)</li>
@@ -227,17 +361,18 @@
 <li>⚠ Every parameter name and type below, and the return type, are choices from names/libkernel.yaml. Nothing here measures a name or a return type.</li>
 <li>source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:367</li>
 <li>param 0 (fd): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:367</li>
-<li>param 1 (sb): source of the name and type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:367</li>
+<li>param 1 (sb): name and type proposed from FreeBSD&#39;s lib/libc/sys/stat.2:49 at FreeBSD 11 @ 5ed7eb0d97ba (BSD licence), matched by the errno-wrapper template: every argument goes to _fstat (ABI-43), agreeing with the measurement (decision-15), accepted by a person name and type proposed from FreeBSD&#39;s lib/libc/sys/stat.2:50 at FreeBSD 9 @ 4e26149e5c0c (BSD licence), matched by the errno-wrapper template: every argument goes to _fstat (ABI-43), agreeing with the measurement (decision-15), accepted by a person; source of the name: freebsd 5ed7eb0d97ba lib/libc/sys/stat.2:49; source of the name: freebsd 4e26149e5c0c lib/libc/sys/stat.2:50; source of the name: argument-flow argument 1 of sceKernelFstat reaches parameter 1 of _fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD&#39;s lib/libc/sys/stat.2:49 at FreeBSD 11 @ 5ed7eb0d97ba, agreeing with its measurement; source of the name: argument-flow argument 1 of sceKernelFstat reaches parameter 1 of _fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD&#39;s lib/libc/sys/stat.2:50 at FreeBSD 9 @ 4e26149e5c0c, agreeing with its measurement; source of the name: argument-flow argument 1 of sceKernelFstat reaches parameter 1 of _fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); then argument 1 of _fstat reaches parameter 1 of syscall 189, whole, at 0x9da, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD&#39;s sys/kern/syscalls.master:367 at 5ed7eb0d97ba; source of the name: argument-flow argument 1 of sceKernelFstat reaches parameter 1 of fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD&#39;s lib/libc/sys/stat.2:49 at FreeBSD 11 @ 5ed7eb0d97ba, agreeing with its measurement; source of the name: argument-flow argument 1 of sceKernelFstat reaches parameter 1 of fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD&#39;s lib/libc/sys/stat.2:50 at FreeBSD 9 @ 4e26149e5c0c, agreeing with its measurement; source of the name: argument-flow argument 1 of sceKernelFstat reaches parameter 1 of fstat, whole, at 0x16404, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); then argument 1 of fstat reaches parameter 1 of syscall 189, whole, at 0x9da, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD&#39;s sys/kern/syscalls.master:367 at 5ed7eb0d97ba; source of the name: argument-flow argument 1 of sceKernelFstat reaches parameter 1 of syscall 189, whole, at 0x9da, unmoved, an argument because it is below the measured floor 2 (measured/libkernel.json flows, ABI-53); that parameter is sb from FreeBSD&#39;s sys/kern/syscalls.master:367 at 5ed7eb0d97ba; source of the type: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:367</li>
 <li>0x80020000 | errno on failure, SCE&#39;s conversion of a FreeBSD error number: its errno-wrapper template, ABI-43.</li>
 </ul>
 </details>
 
 </main>
 <aside class="aside">
-<div class="card"><div class="head">Established</div><div><span class="big">94%</span> <span class="dim">15 of 16</span></div><div class="bar"><i style="width: 94%"></i></div><div><i class="dot g-in-progress"></i>in progress</div><div class="dim">written by a person: 5 of 5</div><div class="dim">✓ no contradiction</div></div>
+<div class="card"><div class="head">Established</div><div><span class="big">94%</span> <span class="dim">15 of 16</span></div><div class="bar"><i style="width: 94%"></i></div><div><i class="dot g-ready"></i>ready</div><div class="dim">written by a person: 5 of 5</div><div class="dim">✓ no contradiction</div></div>
 <div class="card"><div class="head">Still open</div><ul><li><span>libkernel:kBwCPsYX-m4:arg1: size</span> <span class="dim">— console read-extent run</span></li></ul></div>
 <div class="card"><div class="head">Not applicable</div><ul><li>arg 0 width: passed unmoved to syscall 189</li><li>arg 1 width: passed unmoved to syscall 189</li></ul></div>
 <div class="card"><div class="head">Availability</div><dl class="facts"><dt>exists since</dt><dd>11.00</dd><dt>as declared since</dt><dd>11.00</dd><dt>minimum SDK</dt><dd>not known</dd><dt>SDK gates</dt><dd>0</dd><dt>ps4libdoc</dt><dd>1.05-9.00</dd></dl></div>
+<div class="card"><div class="head">Types</div><ul class="plain"><li><a href="../types/stat.html">stat</a></li></ul></div>
 <div class="card"><div class="head">Download</div><ul class="plain"><li><a href="../include/orbis/libkernel.h">orbis/libkernel.h</a></li><li><a href="../man/man3/sceKernelFstat.3">sceKernelFstat.3</a></li></ul></div>
 </aside>
 </div>
