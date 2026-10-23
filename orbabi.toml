@@ -5,15 +5,15 @@ format = 1
 
 [orbdata]
 source = "https://github.com/orbkit-dev/orbdata"
-commit = "a3975d9353439d65287b2332f6206f12f607e2c7"
+commit = "69c9082c4bf10111e34c7a49dd13c5b01fd28f71"
 
 [orbatlas]
 source = "https://github.com/orbkit-dev/orbatlas"
-commit = "3f7bd7f8a925d126838e0b5939f13bb9beb1b4a3"
-measuring_digest = "828aff419013095c236e8d171747c3584ec29ff733a6e6603f8f1c9679cd232c"
+commit = "46727adcbca7bc0088eaeb5f0f0f0ce12a5115bd"
+measuring_digest = "ef7ece66904fead9491cf7c2339bd357ef6c5388df4568b7e4e352d86056b627"
 
 [outputs]
-headers = "include/orbis"
+headers = "include"
 libc_report = "include/libc-report.md"
 manuals = "man"
 site = "site"

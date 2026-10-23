@@ -22,7 +22,7 @@ None.
 
 ## libSceAppContent
 
-1 exports without the sce prefix, measured in `measured/libSceAppContent.json` (libSceAppContent.sprx from /system/common/lib/libSceAppContent.sprx, firmware 11.00).
+1 exports without the sce prefix, measured in `libSceAppContent/core.json` (libSceAppContent.sprx from /system/common/lib/libSceAppContent.sprx, firmware 11.00).
 
 ### `_Z5dummyv`
 
@@ -32,7 +32,7 @@ None.
 
 ## libSceCommonDialog
 
-14 exports without the sce prefix, measured in `measured/libSceCommonDialog.json` (libSceCommonDialog.sprx from /system/common/lib/libSceCommonDialog.sprx, firmware 11.00).
+14 exports without the sce prefix, measured in `libSceCommonDialog/core.json` (libSceCommonDialog.sprx from /system/common/lib/libSceCommonDialog.sprx, firmware 11.00).
 
 ### `_ZN3sce16CommonDialogUtil12getSelfAppIdEv`
 
@@ -120,7 +120,7 @@ None.
 
 ## libSceIme
 
-2 exports without the sce prefix, measured in `measured/libSceIme.json` (libSceIme.sprx from /system/common/lib/libSceIme.sprx, firmware 11.00).
+2 exports without the sce prefix, measured in `libSceIme/core.json` (libSceIme.sprx from /system/common/lib/libSceIme.sprx, firmware 11.00).
 
 ### `FinalizeImeModule`
 
@@ -136,7 +136,7 @@ None.
 
 ## libkernel
 
-472 exports without the sce prefix, measured in `measured/libkernel.json` (libkernel.sprx from /system/common/lib/libkernel.sprx, firmware 11.00).
+472 exports without the sce prefix, measured in `libkernel/core.json` (libkernel.sprx from /system/common/lib/libkernel.sprx, firmware 11.00).
 
 ### `__Ux86_64_setcontext`
 

@@ -21,7 +21,7 @@ run atlas-cli inside orbdata with every output pointed here (`atlas-cli` is
 
 ```sh
 cd <orbdata>
-atlas-cli generate    --out <orbabi>/include/orbis
+atlas-cli generate    --out <orbabi>/include
 atlas-cli libc-report --out <orbabi>/include/libc-report.md
 atlas-cli manuals     --out <orbabi>/man
 atlas-cli site        --out <orbabi>/site --include <orbabi>/include
