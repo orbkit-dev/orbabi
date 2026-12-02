@@ -9,7 +9,7 @@ commit = "69c9082c4bf10111e34c7a49dd13c5b01fd28f71"
 
 [orbatlas]
 source = "https://github.com/orbkit-dev/orbatlas"
-commit = "46727adcbca7bc0088eaeb5f0f0f0ce12a5115bd"
+commit = "6b864a2fda4c8f83d891e4edefb3dec4f95fa72f"
 measuring_digest = "ef7ece66904fead9491cf7c2339bd357ef6c5388df4568b7e4e352d86056b627"
 
 [outputs]
