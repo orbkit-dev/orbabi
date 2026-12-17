@@ -32,7 +32,7 @@ is Free\&BSD's page for the function.
 It describes Free\&BSD's function, not Sony's, and nothing of it is copied here.
 .Sh HISTORY
 The same in libkernel_sys.sprx: every fact both images measured agrees.
-This page describes firmware 7.00, the image measured.
+This page describes firmware 13.60, the image measured.
 .Sh EVIDENCE
 How each fact above was learned: the image, the firmware, the method and the
 task.
@@ -46,13 +46,13 @@ DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
-arity floor 1 \(em the callee itself at 0x14a70.
+arity floor 1 \(em the callee itself at 0x14500.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
 arity ceiling 1 \(em 3 call site(s) in 3 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 7.00.
+/system/common/lib, PS5 firmware 13.60.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -69,7 +69,7 @@ It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
 float arguments: none \(em ceiling 0, 3 call site(s) in 3 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
@@ -86,7 +86,7 @@ Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
 stack arguments: none \(em ceiling 0, 3 call site(s) in 3 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 stack ceiling method: the caller run to each call site in both import-return
 modes, and the eightbytes above rsp at the call that the caller's own code wrote
@@ -94,8 +94,8 @@ since its previous call, pushes included: 1 + the highest.
 A later call counts only when both modes reach it and agree; the ceiling is the
 lowest such site's
 .It
-returns int32_t: most callers read rax at 32 bits (26 call site(s) of system
-modules, /system/common/lib, PS5 firmware 7.00, ABI-28).
+returns int32_t: most callers read rax at 32 bits (27 call site(s) of system
+modules, /system/common/lib, PS5 firmware 13.60, ABI-28).
 .It
 return method: each caller run to its call site, the call emulated, and the
 caller's own code followed to its first use of rax: a read (its width, whether
@@ -103,7 +103,7 @@ sign- or zero-extended, whether as an address), a write before any read, a
 return with it unread, or another call first.
 Counted over the call sites reached
 .It
-image libkernel.sprx, firmware 7.00, sha256 9f2d67946962.... ABI-1, ABI-31,
+image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
 Warning: No names entry: the parameters are unnamed, and their types are a

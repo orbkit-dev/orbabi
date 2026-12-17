@@ -33,7 +33,7 @@ The same in libkernel_sys.sprx: every fact both images measured agrees.
 The entry is taken from PS4's. On PS4, ps4libdoc's firmware dumps first list the
 export in 1.05 (1.05-9.00). The dumps have gaps, so that bounds from above when
 it appeared; it does not date it.
-This page describes firmware 7.00, the image measured.
+This page describes firmware 13.60, the image measured.
 .Sh EVIDENCE
 How each fact above was learned: the image, the firmware, the method and the
 task.
@@ -49,7 +49,7 @@ the same in libkernel_sys.sprx: every fact both images measured agrees
 The entry is taken from PS4's (from: "ps4"), its sources as they are there.
 .It
 stack ceiling 3 \(em 3 call site(s) in 3 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 7.00.
+/system/common/lib, PS5 firmware 13.60.
 .It
 stack ceiling method: the caller run to each call site in both import-return
 modes, and the eightbytes above rsp at the call that the caller's own code wrote
@@ -65,32 +65,32 @@ the first 33 instruction(s) / 117 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: most callers read rax at 64 bits (15 call site(s) of
-system modules, /system/common/lib, PS5 firmware 7.00, ABI-28).
+return width held to: most callers read rax at 64 bits (16 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28).
 .It
 not established \(em arity: the run returned without a use of any integer
 argument register, so nothing was established in either direction: arity
 unknown, which is a result, and not arity zero
 .It
-not established \(em ceiling: 14 call site(s) counted and none bounds the
+not established \(em ceiling: 15 call site(s) counted and none bounds the
 register arguments below 6: at a first call nothing is clobbered, and a register
 that may hold a forwarded argument is not evidence against one (decision-7)
 .It
-not established \(em end: the run did not return: it ended exception at 0x7e67.
+not established \(em end: the run did not return: it ended exception at 0x78d7.
 Nothing past that point was reached, so every absence below is also bounded by
 where the run stopped
 .It
-image libkernel.sprx, firmware 7.00, sha256 9f2d67946962.... ABI-31, ABI-6.
+image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-31, ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libkernel.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: reading libkernel.sprx 0x170f8
+source of the returns and returns_doc: reading libkernel.sprx 0x17909
 .It
-source of the doc: reading libkernel.sprx 0x170f8
+source of the doc: reading libkernel.sprx 0x178d7
 .It
-source of the returns_doc: reading libkernel.sprx 0x170f8
+source of the doc: reading libkernel.sprx 0x17b48
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 0 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the
@@ -98,7 +98,7 @@ number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.
 .It
-source of the arity: reading libkernel.sprx 0x16fd0
+source of the arity: reading libkernel.sprx 0x178c2
 .It
 No float or stack argument: this follows from the argument count chosen, 0, a
 person's reading that the function takes no argument, not from a measurement

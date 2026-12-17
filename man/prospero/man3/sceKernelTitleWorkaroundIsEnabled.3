@@ -27,7 +27,7 @@ The errors are not known.
 No page is referenced.
 .Sh HISTORY
 The same in libkernel_sys.sprx: every fact both images measured agrees.
-This page describes firmware 7.00, the image measured.
+This page describes firmware 13.60, the image measured.
 .Sh EVIDENCE
 How each fact above was learned: the image, the firmware, the method and the
 task.
@@ -41,17 +41,17 @@ DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
-arity floor 3 \(em the callee itself at 0x21ab0.
+arity floor 3 \(em the callee itself at 0x22100.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
 of that floor the other uses in registers give 0, and reads as an operand, a
-move alone not counted, the rest: argument 0 read at 0x21ab5, 64 bits; argument
-1 read at 0x21ac4, 32 bits; argument 2 read at 0x21aba, 64 bits (ABI-130).
+move alone not counted, the rest: argument 0 read at 0x22100, 64 bits; argument
+1 read at 0x2211a, 32 bits; argument 2 read at 0x22106, 64 bits (ABI-130).
 .It
 arity ceiling 3 \(em 2 call site(s) in 1 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 7.00.
+/system/common/lib, PS5 firmware 13.60.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,7 +68,7 @@ It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
 float arguments: none \(em ceiling 0, 2 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
@@ -80,12 +80,12 @@ variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
 present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
-the first 17 instruction(s) / 49 byte(s) of the function.
+the first 17 instruction(s) / 51 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
 stack arguments: none \(em ceiling 0, 2 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 stack ceiling method: the caller run to each call site in both import-return
 modes, and the eightbytes above rsp at the call that the caller's own code wrote
@@ -93,8 +93,8 @@ since its previous call, pushes included: 1 + the highest.
 A later call counts only when both modes reach it and agree; the ceiling is the
 lowest such site's
 .It
-returns int32_t: most callers read rax at 32 bits (8 call site(s) of system
-modules, /system/common/lib, PS5 firmware 7.00, ABI-28), and every ret the run
+returns int32_t: most callers read rax at 32 bits (11 call site(s) of system
+modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
 reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 return method: each caller run to its call site, the call emulated, and the
@@ -110,9 +110,9 @@ since entry, or a call or syscall whose value was passed through (see
 reproduce[])
 .It
 the class of parameter(s) 0, 2 is what callers passed, not a use in the function
-(8 call site(s) of system modules, /system/common/lib, PS5 firmware 7.00).
+(11 call site(s) of system modules, /system/common/lib, PS5 firmware 13.60).
 .It
-image libkernel.sprx, firmware 7.00, sha256 9f2d67946962.... ABI-1, ABI-130,
+image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-130,
 ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
 .It
 Warning: No names entry: the parameters are unnamed, and their types are a

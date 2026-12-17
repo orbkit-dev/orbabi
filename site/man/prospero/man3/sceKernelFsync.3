@@ -32,7 +32,7 @@ is Free\&BSD's page for the function.
 It describes Free\&BSD's function, not Sony's, and nothing of it is copied here.
 .Sh HISTORY
 The same in libkernel_sys.sprx: every fact both images measured agrees.
-This page describes firmware 7.00, the image measured.
+This page describes firmware 13.60, the image measured.
 .Sh EVIDENCE
 How each fact above was learned: the image, the firmware, the method and the
 task.
@@ -46,13 +46,13 @@ DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
-arity floor 1 \(em the callee itself at 0xe480.
+arity floor 1 \(em the callee itself at 0xdf40.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
-arity ceiling 1 \(em 1 call site(s) in 1 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 7.00.
+arity ceiling 1 \(em 2 call site(s) in 2 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,8 +68,8 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+float arguments: none \(em ceiling 0, 2 call site(s) in 2 caller image(s) of
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
@@ -85,7 +85,7 @@ the first 14 instruction(s) / 35 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, the errno-wrapper template at 0x16760.
+stack arguments: none \(em ceiling 0, the errno-wrapper template at 0x16230.
 .It
 stack ceiling method: the prologue and the failure path read from the
 instruction stream: push rbp; mov rbp,rsp; a direct call with no argument
@@ -96,7 +96,7 @@ is __error's (ABI-92)
 .It
 returns int32_t: the errno-wrapper template returns eax: on success the callee's
 result, else 0x80020000 | errno read through __error, NID 9BcDykPmo1I (ABI-43,
-ABI-92; every argument goes to the function at 0xe480).
+ABI-92; every argument goes to the function at 0xdf40).
 .It
 return method: the prologue and the failure path read from the instruction
 stream: push rbp; mov rbp,rsp; a direct call with no argument register written
@@ -105,7 +105,7 @@ eax,[rcx-0x7ffe0000], test ecx,ecx, cmove eax,ecx.
 This exact shape and no looser one, and the errno function an export whose NID
 is __error's (ABI-92)
 .It
-image libkernel.sprx, firmware 7.00, sha256 9f2d67946962.... ABI-38, ABI-43,
+image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-38, ABI-43,
 ABI-6, ABI-7.
 .It
 Warning: No names entry: the parameters are unnamed, and their types are a

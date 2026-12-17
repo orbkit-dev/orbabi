@@ -26,7 +26,7 @@ The errors are not known.
 .Sh SEE ALSO
 No page is referenced.
 .Sh HISTORY
-This page describes firmware 7.00, the image measured.
+This page describes firmware 13.60, the image measured.
 .Sh EVIDENCE
 How each fact above was learned: the image, the firmware, the method and the
 task.
@@ -38,16 +38,16 @@ prospero/libSceSysmodule.h links.
 sceSysmoduleIsLoadedInternal \(em NID ynFKQ5bfGks.
 DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
-arity floor 1 \(em the callee itself at 0x540.
+arity floor 1 \(em the callee itself at 0x5d0.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
 of that floor the other uses in registers give 0, and reads as an operand, a
-move alone not counted, the rest: argument 0 read at 0x547, 32 bits (ABI-130).
+move alone not counted, the rest: argument 0 read at 0x5d0, 32 bits (ABI-130).
 .It
 arity ceiling 1 \(em 2 call site(s) in 1 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 7.00.
+/system/common/lib, PS5 firmware 13.60.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -64,7 +64,7 @@ It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
 float arguments: none \(em ceiling 0, 2 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
@@ -76,12 +76,12 @@ variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
 present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
-the first 30 instruction(s) / 94 byte(s) of the function.
+the first 31 instruction(s) / 94 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
 stack arguments: none \(em ceiling 0, 4 call site(s) in 3 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 stack ceiling method: the caller run to each call site in both import-return
 modes, and the eightbytes above rsp at the call that the caller's own code wrote
@@ -89,8 +89,8 @@ since its previous call, pushes included: 1 + the highest.
 A later call counts only when both modes reach it and agree; the ceiling is the
 lowest such site's
 .It
-returns int32_t: most callers read rax at 32 bits (16 call site(s) of system
-modules, /system/common/lib, PS5 firmware 7.00, ABI-28), and every ret the run
+returns int32_t: most callers read rax at 32 bits (18 call site(s) of system
+modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
 reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 return method: each caller run to its call site, the call emulated, and the
@@ -105,7 +105,7 @@ of the function's own code and the width of the register it wrote, or nothing
 since entry, or a call or syscall whose value was passed through (see
 reproduce[])
 .It
-image libSceSysmodule.sprx, firmware 7.00, sha256 846e1289e60c.... ABI-1,
+image libSceSysmodule.sprx, firmware 13.60, sha256 ab7aa3f3f0dd.... ABI-1,
 ABI-130, ABI-31, ABI-38, ABI-6, ABI-7.
 .It
 Warning: No names entry: the parameters are unnamed, and their types are a

@@ -26,7 +26,7 @@ The errors are not known.
 .Sh SEE ALSO
 No page is referenced.
 .Sh HISTORY
-This page describes firmware 7.00, the image measured.
+This page describes firmware 13.60, the image measured.
 .Sh EVIDENCE
 How each fact above was learned: the image, the firmware, the method and the
 task.
@@ -39,7 +39,7 @@ scePadResetLightBarAll \(em NID +4c9xRLmiXQ.
 DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 arity ceiling 0 \(em 1 call site(s) in 1 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 7.00.
+/system/common/lib, PS5 firmware 13.60.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -56,7 +56,7 @@ It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
 float arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
@@ -73,7 +73,7 @@ Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
 stack arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 7.00.
+system modules, /system/common/lib, PS5 firmware 13.60.
 .It
 stack ceiling method: the caller run to each call site in both import-return
 modes, and the eightbytes above rsp at the call that the caller's own code wrote
@@ -96,7 +96,7 @@ of the function's own code and the width of the register it wrote, or nothing
 since entry, or a call or syscall whose value was passed through (see
 reproduce[])
 .It
-image libScePad.sprx, firmware 7.00, sha256 5d9849c8f6fc.... ABI-31, ABI-38,
+image libScePad.sprx, firmware 13.60, sha256 96a332dd15b3.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
 Warning: No names entry: the parameters are unnamed, and their types are a

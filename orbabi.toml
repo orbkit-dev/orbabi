@@ -5,12 +5,12 @@ format = 1
 
 [orbdata]
 source = "https://github.com/orbkit-dev/orbdata"
-commit = "69c9082c4bf10111e34c7a49dd13c5b01fd28f71"
+commit = "e6871c98eebd4a4c21a50503f92222cc1a6cff1d"
 
 [orbatlas]
 source = "https://github.com/orbkit-dev/orbatlas"
-commit = "6b864a2fda4c8f83d891e4edefb3dec4f95fa72f"
-measuring_digest = "ef7ece66904fead9491cf7c2339bd357ef6c5388df4568b7e4e352d86056b627"
+commit = "7ccf12f78b93ca702231dd52c8e21ee796fcab6b"
+measuring_digest = "81009585b189737bcee5aea9f42f8ce51f62eac381ba85cf4cb65c32f4f74552"
 
 [outputs]
 headers = "include"
