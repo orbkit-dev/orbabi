@@ -32,3 +32,22 @@ exits 0 when every file is what it would write and nothing else is there, and 1,
 when one is not.
 
 The history up to the first commit of orbabi's own is ps4-abi's, cut to `include/` and `man/`.
+
+## Licence
+
+What orbatlas generates here is released under the Unlicense (`LICENSE`, and a copy as `UNLICENSE` in
+`include/`, `man/` and `site/`): use it for anything, no conditions.
+
+Not covered, because it is not the owner's to license:
+
+- text copied from FreeBSD's manual pages, in the headers, the manual and the site. It keeps its BSD
+  notices, which are in the `LICENSE-FreeBSD` beside it.
+- the names of Sony's functions, structures and constants. They are facts of the interface they belong
+  to; this repository claims nothing in them. The headers of names (`*.names.h`) use lists that others
+  collected, and each says which: [ps4libdoc](https://github.com/idc/ps4libdoc) (it states no licence) and
+  [ps5rs](https://github.com/claimore22/ps5rs) (GPL-2.0-only; its README says that its names were
+  sourced from [SharpEmu](https://github.com/sharpemu/sharpemu)'s community catalog, GPL-2.0). Only
+  names are taken from them, and each one hashes to the NID of a measured export.
+
+This project is not affiliated with or endorsed by Sony Interactive Entertainment. "PlayStation" is a
+trademark of Sony Interactive Entertainment Inc.
