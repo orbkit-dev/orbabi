@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm scePthreadMutexattrDestroy
-.Nd "not described"
+.Nd "Destroys the mutex attributes object *attr: frees its memory and sets *attr to NULL"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,22 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadMutexattrDestroy "void *"
+.Fn scePthreadMutexattrDestroy "pthread_mutexattr_t *attr"
 .Sh DESCRIPTION
-Not described.
+Destroys the mutex attributes object *attr: frees its memory and sets *attr to
+NULL.
+The function passes attr to pthread_mutexattr_destroy unchanged and converts a
+failure to an SCE error code.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020016"
+attr or *attr is NULL.
+.El
 .Sh SEE ALSO
 .Xr pthread_mutexattr_destroy 3
 .Pp
@@ -44,7 +52,6 @@ orbis/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadMutexattrDestroy \(em NID smWEktiyyG0.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -53,8 +60,89 @@ arity floor 1 \(em the callee itself at 0x13a00.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 105 call site(s) in 70 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 105 call site(s):
+WebAppBundle.sprx:fn_19800:0x19850, libSceAppInstUtil.sprx:fn_5ab0:0x5b14,
+libSceAudio3d.sprx:fn_9cb0:0x9d04, libSceAvSetting.sprx:fn_65a0:0x6607,
+libSceBemp2sys.sprx:fn_d0c0:0xd134, libSceBgft.sprx:fn_7ec0:0x7f01,
+libSceBluetoothHid.sprx:fn_330:0x39a,
+libSceClSysCallWrapper.sprx:fn_1230:0x1282,
+libSceCommonDialog.sprx:fn_1190:0x125f,
+libSceCompanionHttpd.sprx:fn_2aa0:0x2ae3,
+libSceCustomMusicCore.sprx:fn_a70:0xab1,
+libSceCustomMusicService.sprx:fn_12040:0x12090,
+libSceEditMp4.sprx:fn_1270:0x131e, libSceErrorDialog.sprx:fn_4e0:0x53e,
+libSceErrorDialog.sprx:fn_f20:0xf86,
+libSceGameCustomDataDialog.sprx:fn_26e0:0x2730,
+libSceGameLiveStreaming.sprx:fn_ea0:0xeee, libSceGameUpdate.sprx:fn_210:0x265,
+libSceHmdSetupDialog.sprx:fn_e90:0xee0, libSceHttp.sprx:fn_19c50:0x19ca9,
+libSceHttp.sprx:fn_21080:0x210dc, libSceHttp2.sprx:fn_150d0:0x1523f,
+libSceIduUtil.sprx:fn_1e10:0x1e98, libSceInvitationDialog.sprx:fn_1920:0x1970,
+libSceLibreSsl.sprx:fn_3e070:0x3e0cd, libSceLibreSsl3.sprx:fn_57450:0x574a7,
+libSceLoginDialog.sprx:fn_1110:0x1179, libSceLoginDialog.sprx:fn_1d60:0x1dd1,
+libSceLoginService.sprx:fn_10b0:0x1119, libSceLoginService.sprx:fn_1500:0x1571,
+libSceMoveTracker.sprx:fn_c240:0xc2b7, libSceMoveTracker.sprx:fn_c240:0xc2e0,
+libSceMoveTracker.sprx:fn_13990:0x139f4,
+libSceMoveTracker.sprx:fn_13990:0x13a1c, libSceMsgDialog.sprx:fn_1560:0x15b0,
+libSceMusicCoreServerClient.sprx:fn_2170:0x21d1,
+libSceMusicCoreServerClient.sprx:fn_2210:0x2253,
+libSceMusicCoreServerClient.sprx:fn_3600:0x3660,
+libSceMusicCoreServerClientJsEx.sprx:fn_3760:0x37c0,
+libSceMusicPlayerService.sprx:fn_57d0:0x585d,
+libSceMusicPlayerService.sprx:fn_b600:0xb662,
+libSceMusicPlayerService.sprx:fn_b8d0:0xb95a,
+libSceMusicPlayerService.sprx:fn_ba50:0xbabb,
+libSceMusicPlayerService.sprx:fn_1f060:0x1f0b0,
+libSceNetCtl.sprx:fn_1930:0x1985, libSceNetCtlApDialog.sprx:fn_d50:0xda0,
+libSceNpCommerce.sprx:fn_1240:0x1290, libSceNpCommon.sprx:fn_72b0:0x7313,
+libSceNpCommon.sprx:fn_73d0:0x7433, libSceNpEulaDialog.sprx:fn_2c80:0x2ca0,
+libSceNpEulaDialog.sprx:fn_3b30:0x3b80,
+libSceNpFriendListDialog.sprx:fn_ef0:0xf40,
+libSceNpMatching2.sprx:fn_10960:0x109c2,
+libSceNpProfileDialog.sprx:fn_1000:0x1050,
+libSceNpSnsDailymotionDialog.sprx:fn_bf0:0xc40,
+libSceNpSnsDialog.sprx:fn_c90:0xce0,
+libSceNpSnsFacebookDialog.sprx:fn_ef0:0xf40,
+libSceNpSnsYouTubeDialog.sprx:fn_ed0:0xf20, libScePlayGo.sprx:fn_1d60:0x1da1,
+libScePlayGoDialog.sprx:fn_1610:0x1660,
+libScePlayerInvitationDialog.sprx:fn_880:0x8d0,
+libScePs2EmuMenuDialog.sprx:fn_7c0:0x810, libScePsm.sprx:fn_b4600:0xb465a,
+libScePsm.sprx:fn_1a9610:0x1a9675, libSceRnpsAppMgr.sprx:fn_200:0x2b5,
+libSceRnpsAppMgr.sprx:fn_300:0x3ed, libSceShellUIUtil.sprx:fn_470:0x4cb,
+libSceShellUIUtil.sprx:fn_e50:0xeb3, libSceSigninDialog.sprx:fn_1100:0x1169,
+libSceSigninDialog.sprx:fn_1c40:0x1cb1,
+libSceSocialScreenDialog.sprx:fn_740:0x790, libSceSsl.sprx:fn_1d60:0x1dc2,
+libSceSsl2.sprx:fn_c80:0xdd6, libSceSystemGesture.sprx:fn_5580:0x55d2,
+libSceSystemLogger.sprx:fn_5b0:0x615, libSceSystemService.sprx:fn_60f0:0x6182,
+libSceUsbStorageDialog.sprx:fn_900:0x950,
+libSceVideoCoreInterface.sprx:fn_1aa0:0x1ac6,
+libSceVideoCoreInterface.sprx:fn_1aa0:0x1ade,
+libSceVideoCoreInterface.sprx:fn_1aa0:0x1b0e,
+libSceVideoCoreInterface.sprx:fn_1b30:0x1b56,
+libSceVideoCoreInterface.sprx:fn_1b30:0x1b6e,
+libSceVideoCoreInterface.sprx:fn_1b30:0x1b9e,
+libSceVideoCoreInterface.sprx:fn_3b00:0x3b20,
+libSceVideoCoreInterface.sprx:fn_3b00:0x3b32,
+libSceVideoCoreInterface.sprx:fn_3b70:0x3b90,
+libSceVideoCoreInterface.sprx:fn_3b70:0x3ba2,
+libSceVideoCoreInterface.sprx:fn_3b70:0x3bc9,
+libSceVideoCoreServerInterface.sprx:fn_2620:0x2652,
+libSceVideoCoreServerInterface.sprx:fn_2e80:0x2edf,
+libSceVideoDecoderArbitration.sprx:fn_740:0x772,
+libSceVideoNativeExtEssential.sprx:fn_12490:0x1252d,
+libSceVideoNativeExtEssential.sprx:fn_127a0:0x12804,
+libSceVideoNativeExtEssential.sprx:fn_127a0:0x12833,
+libSceVideoOut.sprx:fn_28f0:0x29ec, libSceVideodec.sprx:fn_8a0:0x922,
+libSceVideodec2.sprx:fn_3230:0x32b2, libSceVrServiceDialog.sprx:fn_af0:0xb40,
+libSceVrTracker.sprx:fn_2c110:0x2c157, libSceVrTracker.sprx:fn_2c1e0:0x2c21a,
+libSceWeb.sprx:fn_4410:0x446b, libSceWeb.sprx:fn_4410:0x44c8,
+libSceWebBrowserDialog.sprx:fn_3250:0x32a0,
+libSceWebForVideoService.sprx:fn_185e0:0x1863b,
+libSceWebForVideoService.sprx:fn_185e0:0x18698.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -70,14 +158,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 106 call site(s) in 70 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 106 call site(s) in 70 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 106 call site(s) in 70 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -87,39 +184,28 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 106 call site(s) in 70 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (186 call site(s) of system
-modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (186 call site(s) of
+system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the
+run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x13a0f
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x13a04
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x13a09
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x13a09
+.It
+param 0 (attr): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x13a04; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x13a04
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

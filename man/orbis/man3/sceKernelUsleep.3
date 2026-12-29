@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceKernelUsleep
-.Nd "not described"
+.Nd "Suspends the calling thread for microseconds"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,12 +16,16 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelUsleep "int64_t"
+.Fn sceKernelUsleep "uint32_t microseconds"
 .Sh DESCRIPTION
-Not described.
+Suspends the calling thread for microseconds.
+The function calls nanosleep.
+When a signal interrupts the sleep, it sleeps again for the time that is left.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure: 0x80020000 + errno.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -44,7 +48,6 @@ links.
 .Bl -bullet
 .It
 sceKernelUsleep \(em NID 1jfXLRVzisc.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -53,12 +56,33 @@ arity floor 1 \(em the callee itself at 0x14be0.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 of that floor the other uses in registers give 0, and reads as an operand, a
 move alone not counted, the rest: argument 0 read at 0x14bff, 32 bits, in the
 copy the move at 0x14bfd made (ABI-130).
 .It
 arity ceiling 1 \(em 24 call site(s) in 14 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 24 call site(s):
+libSceAvPlayer.sprx:fn_209d0:0x20a1e,
+libSceAvPlayerStreaming.sprx:fn_271d0:0x27312,
+libSceNpMatching2.sprx:fn_d680:0xd735, libSceNpMatching2.sprx:fn_1aa40:0x1abf1,
+libSceNpSessionSignaling.sprx:fn_8c70:0x8d35,
+libSceNpSessionSignaling.sprx:fn_209b0:0x20a7a,
+libSceNpSignaling.sprx:fn_8780:0x8835, libSceNpWebApi2.sprx:fn_11c00:0x11d75,
+libSceNpWebApi2.sprx:fn_15190:0x151dc, libSceNpWebApi2.sprx:fn_15370:0x153bd,
+libSceNpWebApi2.sprx:fn_15560:0x1559d, libSceNpWebApi2.sprx:fn_15710:0x1574f,
+libScePsm.sprx:fn_14f280:0x14f2a0, libScePsmUtil.sprx:fn_a4b0:0xad88,
+libScePsmUtil.sprx:fn_14360:0x143c9, libSceSystemService.sprx:fn_19120:0x19175,
+libSceSystemService.sprx:fn_19210:0x19265,
+libSceSystemService.sprx:fn_2c6a0:0x2c6d5,
+libSceTextToSpeech.sprx:fn_a90:0x1368,
+libSceVideoCoreInterface.sprx:fn_3d20:0x3d8d,
+libSceVideoCoreServerInterface.sprx:fn_2ae0:0x2b3c,
+libSceVoice.sprx:fn_7bf0:0x7cb5, libSceVoice.sprx:fn_dda0:0xde35,
+libSceVrTracker.sprx:fn_105bc0:0x105d11.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -74,14 +98,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 33 call site(s) in 17 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 33 call site(s) in 17 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 37 call site(s) in 17 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -91,39 +124,45 @@ the first 44 instruction(s) / 152 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 37 call site(s) in 17 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+thin wrapper: no \(em the floor is 1 and the syscall reads 2: the function takes
+arguments the syscall does not, or the reverse.
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
+wrapper method: the syscalls above, the arity floor above, and that syscall
+number's arity in Free\&BSD's sys/kern/syscalls.master at the pinned commit
+(pins[]). Three conditions, each recorded: exactly one syscall reached, every
+argument reaching it unmoved, and the floor equal to the syscall's arity (ABI-5)
 .It
-returns int32_t: most callers read rax at 32 bits (125 call site(s) of system
-modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
+wrapper assumes: that this syscall number on the PS4 is Free\&BSD's syscall of
+that number at all: Sony reused numbers for its own calls (99, 113 and 532
+upward among them), and nothing here tells a reused number from Free\&BSD's, so
+the verdict says a function has the SHAPE of a thin wrapper, and only a name
+that matches the table's says which one.
+Warning: The floor was counted with the same table's arity, so
+floor-equals-arity catches a function that reads more or fewer registers than
+the syscall, and is not independent evidence of the arity: a caller's ceiling is
+(ABI-7). And an agreeing arity is evidence about shape, not behaviour: whether
+Sony changed what the syscall does behind the same number is not measured
 .It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (125 call site(s) of
+system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the
+run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-130,
-ABI-31, ABI-38, ABI-6, ABI-7.
+ABI-31, ABI-38, ABI-5, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x14c50
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14c33
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x14c50
+.It
+param 0 (microseconds): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x14bfd; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x14bfd
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: the
 conversion read in its code, ABI-130.

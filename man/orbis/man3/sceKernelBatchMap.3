@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceKernelBatchMap
-.Nd "not described"
+.Nd "Does several map operations in one system call, with the flags 0x10 (MAP_FIXED in FreeBSD)"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,12 +16,24 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelBatchMap "void *" "int64_t" "void *"
+.Fn sceKernelBatchMap "const void *entries" "int32_t entry_count" "int32_t *processed_count"
 .Sh DESCRIPTION
-Not described.
+Does several map operations in one system call, with the flags 0x10 (MAP_FIXED
+in Free\&BSD).
+.Bl -tag -width Ds
+.It Fa "entries"
+Array of map operations.
+.It Fa "entry_count"
+Number of entries.
+.It Fa "processed_count"
+Receives the number of operations that were done, or NULL.
+On success it is entry_count.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -39,8 +51,7 @@ orbkit.dev/libkernel/sceKernelBatchMap.html#evidence, which orbis/libkernel.h
 links.
 .Bl -bullet
 .It
-sceKernelBatchMap \(em NID 2SKEx6bSq-4. DECLARED FROM MEASUREMENT ALONE
-(decision-14).
+sceKernelBatchMap \(em NID 2SKEx6bSq-4.
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -50,6 +61,23 @@ select.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run that established it planted the values named in
+`planted`, so it followed the path the function takes for them; a register it
+never reached is silence and not absence, and the overridden register itself is
+seen only where an instruction read it as an operand (ABI-130), and is otherwise
+implied by position. the run followed one path through the function, so a
+register it never reached is silence and not absence.
+Warning: And an argument counted only because it reached a syscall assumes the
+PS4 kernel reads as many arguments for that syscall number as Free\&BSD's
+sys/kern/syscalls.master says at the pinned commit (pins[], decision-4).
+Warning: and the run that established it answered calls the function's own code
+made instead of running them (`answered_calls`), each because the run before
+ended inside that callee (a trap, a fault, the budget): each returned 0 and did
+nothing, so what it would have written or returned is not the run's. It assumes
+each answered callee preserves the callee-saved registers (rbx, rbp, r12 to r15,
+System V), and that the path after a 0 return is one the function can take
+(ABI-144)
+.It
 Warning: floor from answered calls: the run that gave it answered the call at
 0x18055 to 0x95a0 with 0 instead of running it.
 It assumes each answered callee preserves the callee-saved registers (rbx, rbp,
@@ -57,7 +85,8 @@ r12 to r15, System V) and that the path after a 0 return is one the function can
 take (ABI-144).
 .It
 arity ceiling 3 \(em 1 call site(s) in 1 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 1 call site(s):
+libSceCompositeExt.sprx:fn_3e80:0x3fc3.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -73,14 +102,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 1 call site(s) in 1 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 1 call site(s) in 1 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -90,35 +128,68 @@ the first 51 instruction(s) / 167 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+thin wrapper: no \(em reaches 3 distinct syscalls (4, 20, 601): the first a
+function reaches is not its purpose, so it is not a thin wrapper over any one of
+them.
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
+wrapper method: the syscalls above, the arity floor above, and that syscall
+number's arity in Free\&BSD's sys/kern/syscalls.master at the pinned commit
+(pins[]). Three conditions, each recorded: exactly one syscall reached, every
+argument reaching it unmoved, and the floor equal to the syscall's arity (ABI-5)
 .It
-returns int32_t: most callers read rax at 32 bits (1 call site(s) of system
+wrapper assumes: that this syscall number on the PS4 is Free\&BSD's syscall of
+that number at all: Sony reused numbers for its own calls (99, 113 and 532
+upward among them), and nothing here tells a reused number from Free\&BSD's, so
+the verdict says a function has the SHAPE of a thin wrapper, and only a name
+that matches the table's says which one.
+Warning: The floor was counted with the same table's arity, so
+floor-equals-arity catches a function that reads more or fewer registers than
+the syscall, and is not independent evidence of the arity: a caller's ceiling is
+(ABI-7). And an agreeing arity is evidence about shape, not behaviour: whether
+Sony changed what the syscall does behind the same number is not measured
+.It
+return width held to: most callers read rax at 32 bits (1 call site(s) of system
 modules, /system/common/lib, firmware 11.00, ABI-28).
 .It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-the class of parameter(s) 0, 1, 2 is what callers passed, not a use in the
-function (1 call site(s) of system modules, /system/common/lib, firmware 11.00).
+not established \(em end: the run did not return: it ended exception at 0x7767.
+Nothing past that point was reached, so every absence below is also bounded by
+where the run stopped
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-144, ABI-30,
-ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ABI-31, ABI-38, ABI-5, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x180a6
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x18064
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x180a6
+.It
+param 0 (entries): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x18069; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x18069; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x18069
+.It
+param 1 (entry_count): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x1806c; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x1806c; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x1806c
+.It
+param 2 (processed_count): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x18087; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x18087; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x18087
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 3 integer
+argument(s), within the measured floor 3 .. ceiling 3, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x18087
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: the
 conversion read in its code, ABI-130.

@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm scePthreadMutexUnlock
-.Nd "not described"
+.Nd "Unlocks the mutex *mutex, which the calling thread holds"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,25 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadMutexUnlock "void *"
+.Fn scePthreadMutexUnlock "pthread_mutex_t *mutex"
 .Sh DESCRIPTION
-Not described.
+Unlocks the mutex *mutex, which the calling thread holds.
+If the thread holds a recursive mutex more than once, the function only lowers
+the count.
+The function converts a failure to an SCE error code.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020001"
+The calling thread does not hold the mutex, or *mutex is NULL or 1.
+.It Bq Er "0x80020016"
+*mutex is 2, or the calling thread does not hold the mutex and bit 30 of its
+lock word is set.
+.El
 .Sh SEE ALSO
 .Xr pthread_mutex_unlock 3
 .Pp
@@ -42,7 +53,6 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadMutexUnlock \(em NID tn3VlD0hG60.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -51,8 +61,465 @@ arity floor 1 \(em the callee itself at 0x14340.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 696 call site(s) in 76 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 696 call site(s):
+libSceAbstractTwitter.sprx:fn_156d0:0x15700,
+libSceAbstractYoutube.sprx:fn_8e00:0x8e30,
+libSceAppDbShellCoreClientForSystemService.sprx:fn_1e130:0x1e160,
+libSceAudioOut.sprx:fn_3f150:0x3f236, libSceAvPlayer.sprx:fn_150:0x18a,
+libSceAvPlayer.sprx:fn_1b0:0x1db, libSceAvPlayer.sprx:fn_1f0:0x235,
+libSceAvPlayer.sprx:fn_250:0x27c, libSceAvPlayer.sprx:fn_c0f0:0xc22d,
+libSceAvPlayer.sprx:fn_ef00:0xf045, libSceAvPlayer.sprx:fn_10fa0:0x111df,
+libSceAvPlayer.sprx:fn_112e0:0x11553, libSceAvPlayer.sprx:fn_11690:0x117d9,
+libSceAvPlayer.sprx:fn_11830:0x118b9, libSceAvPlayer.sprx:fn_11980:0x119c3,
+libSceAvPlayer.sprx:fn_11e10:0x12b69, libSceAvPlayer.sprx:fn_1b1a0:0x1b1db,
+libSceAvPlayer.sprx:fn_20d70:0x20dd3, libSceAvPlayer.sprx:fn_2c3d0:0x2c50f,
+libSceAvPlayer.sprx:fn_35cc0:0x35d44, libSceAvPlayer.sprx:fn_360a0:0x36179,
+libSceAvPlayerStreaming.sprx:fn_173a0:0x173e5,
+libSceAvPlayerStreaming.sprx:fn_174a0:0x174d4,
+libSceAvPlayerStreaming.sprx:fn_17620:0x1764d,
+libSceAvPlayerStreaming.sprx:fn_17660:0x17688,
+libSceAvPlayerStreaming.sprx:fn_176a0:0x176ce,
+libSceAvPlayerStreaming.sprx:fn_176e0:0x1770e,
+libSceAvPlayerStreaming.sprx:fn_18590:0x18603,
+libSceAvPlayerStreaming.sprx:fn_18590:0x18624,
+libSceAvSetting.sprx:fn_11380:0x11495, libSceCamera.sprx:fn_5060:0x508b,
+libSceCamera.sprx:fn_50c0:0x512a, libSceCamera.sprx:fn_6c90:0x6e28,
+libSceCamera.sprx:fn_6e70:0x7004, libSceCamera.sprx:fn_72e0:0x74ee,
+libSceCamera.sprx:fn_7540:0x775e, libSceCamera.sprx:fn_77b0:0x782a,
+libSceCamera.sprx:fn_7850:0x78bc, libSceCamera.sprx:fn_7aa0:0x7aff,
+libSceCamera.sprx:fn_7e90:0x7f07, libSceCamera.sprx:fn_83a0:0x83e1,
+libSceCdlgAdIdClient.sprx:fn_1b0:0x22b, libSceCdlgAdIdClient.sprx:fn_240:0x2aa,
+libSceCdlgAdIdClient.sprx:fn_2c0:0x309, libSceCdlgAdIdClient.sprx:fn_320:0x397,
+libSceCdlgAdIdClient.sprx:fn_3b0:0x439, libSceCdlgAdIdClient.sprx:fn_450:0x48f,
+libSceCdlgG2P.sprx:fn_2c0:0x39a, libSceCdlgG2P.sprx:fn_3b0:0x41a,
+libSceCdlgG2P.sprx:fn_430:0x479, libSceCdlgG2P.sprx:fn_490:0x515,
+libSceCdlgG2P.sprx:fn_530:0x5b9, libSceCdlgG2P.sprx:fn_5d0:0x60f,
+libSceCdlgPlayerReview.sprx:fn_2f0:0x3ff,
+libSceCdlgPlayerReview.sprx:fn_420:0x48a,
+libSceCdlgPlayerReview.sprx:fn_4a0:0x4e9,
+libSceCdlgPlayerReview.sprx:fn_500:0x586,
+libSceCdlgPlayerReview.sprx:fn_5a0:0x629,
+libSceCdlgPlayerReview.sprx:fn_640:0x67f, libSceCommonDialog.sprx:fn_890:0x8c5,
+libSceCommonDialog.sprx:fn_8e0:0x947, libSceCommonDialog.sprx:fn_960:0x985,
+libSceCommonDialog.sprx:fn_9e0:0xa16, libSceCommonDialog.sprx:fn_b00:0xb21,
+libSceCommonDialog.sprx:fn_b30:0xc4e, libSceCommonDialog.sprx:fn_dd0:0xdf5,
+libSceConnectAccountDialog.sprx:fn_300:0x36a,
+libSceConnectAccountDialog.sprx:fn_380:0x3c9,
+libSceConnectAccountDialog.sprx:fn_3e0:0x457,
+libSceConnectAccountDialog.sprx:fn_470:0x4f9,
+libSceConnectAccountDialog.sprx:fn_510:0x54f,
+libSceContentDelete.sprx:fn_1b20:0x1b50,
+libSceContentExport.sprx:fn_abb0:0xabe0,
+libSceContentSearch.sprx:fn_1f810:0x1f840, libSceEditMp4.sprx:fn_1440:0x14ca,
+libSceErrorDialog.sprx:fn_310:0x33b, libSceErrorDialog.sprx:fn_350:0x393,
+libSceErrorDialog.sprx:fn_350:0x3b0, libSceErrorDialog.sprx:fn_3e0:0x411,
+libSceErrorDialog.sprx:fn_420:0x51a, libSceErrorDialog.sprx:fn_550:0x56b,
+libSceErrorDialog.sprx:fn_580:0x616, libSceErrorDialog.sprx:fn_7f0:0x88c,
+libSceErrorDialog.sprx:fn_8c0:0x8e1, libSceErrorDialog.sprx:fn_8f0:0x909,
+libSceEsvmEngine.sprx:fn_2a27d0:0x2a2800, libSceFlexContent.sprx:fn_850:0x894,
+libSceFlexContent.sprx:fn_bc0:0xc2e,
+libSceGameCustomDataDialog.sprx:fn_af0:0xb5f,
+libSceGameCustomDataDialog.sprx:fn_b80:0xbea,
+libSceGameCustomDataDialog.sprx:fn_c00:0xc49,
+libSceGameCustomDataDialog.sprx:fn_c60:0xe21,
+libSceGameCustomDataDialog.sprx:fn_e40:0xec9,
+libSceGameCustomDataDialog.sprx:fn_ee0:0xf1f,
+libSceGameCustomDataDialog.sprx:fn_f30:0xf9f,
+libSceGameCustomDataDialog.sprx:fn_fc0:0x1181,
+libSceGameUpdate.sprx:fn_470:0x4f8, libSceHmd.sprx:fn_3a10:0x3bae,
+libSceHmd.sprx:fn_f6e0:0xf728, libSceHmd.sprx:fn_f740:0xf788,
+libSceHmd.sprx:fn_f7a0:0xf7d0, libSceHmd.sprx:fn_f7e0:0xf810,
+libSceHmd.sprx:fn_fff0:0x101bb, libSceHmd.sprx:fn_fff0:0x10d37,
+libSceHmd.sprx:fn_10d80:0x10dd5, libSceHmd.sprx:fn_10f10:0x10f64,
+libSceHmd.sprx:fn_11be0:0x11ccb, libSceHmd.sprx:fn_13950:0x13a37,
+libSceHmd.sprx:fn_13a90:0x13b44, libSceHmd.sprx:fn_13cb0:0x13de3,
+libSceHmd.sprx:fn_14260:0x142a7, libSceHmd2.sprx:fn_16120:0x16162,
+libSceHmd2.sprx:fn_16120:0x16283, libSceHmd2.sprx:fn_16120:0x16295,
+libSceHmd2.sprx:fn_16360:0x1644b, libSceHmd2.sprx:fn_16500:0x1653d,
+libSceHmd2.sprx:fn_16500:0x165b0, libSceHmd2.sprx:fn_16500:0x165ba,
+libSceHmd2.sprx:fn_16690:0x166fa, libSceHmd2.sprx:fn_16760:0x167ca,
+libSceHmd2.sprx:fn_167f0:0x16841, libSceHmd2.sprx:fn_16860:0x168b1,
+libSceHmd2.sprx:fn_168d0:0x16930, libSceHmd2.sprx:fn_16980:0x169dd,
+libSceHmd2.sprx:fn_16a00:0x16a45, libSceHmd2.sprx:fn_16a60:0x16aa5,
+libSceHmd2.sprx:fn_179d0:0x17a63, libSceHmd2.sprx:fn_17f60:0x1812d,
+libSceHmd2.sprx:fn_17f60:0x18307, libSceHmd2.sprx:fn_17f60:0x18411,
+libSceHmd2.sprx:fn_18ee0:0x18f03, libSceHmd2.sprx:fn_18f10:0x18f33,
+libSceHmd2.sprx:fn_190b0:0x190d6, libSceHmd2.sprx:fn_19cc0:0x19d1a,
+libSceHmd2.sprx:fn_19d50:0x1a04d, libSceHmd2.sprx:fn_1a240:0x1a283,
+libSceHmd2.sprx:fn_1a240:0x1a2c4, libSceHmd2.sprx:fn_1a7b0:0x1a800,
+libSceHmd2.sprx:fn_1a820:0x1a857, libSceHmd2.sprx:fn_1b240:0x1b2e6,
+libSceHmd2.sprx:fn_1b300:0x1b33b, libSceHmd2.sprx:fn_1b350:0x1b3d7,
+libSceHmd2.sprx:fn_1b880:0x1b944, libSceHmd2.sprx:fn_1be00:0x1bf0d,
+libSceHmd2.sprx:fn_1bf30:0x1bf8b, libSceHmd2.sprx:fn_1bf30:0x1bf95,
+libSceHmd2.sprx:fn_1c220:0x1c376, libSceHmd2.sprx:fn_1c220:0x1c3a8,
+libSceHmd2.sprx:fn_1c3e0:0x1c464, libSceHmd2.sprx:fn_1c480:0x1c4b4,
+libSceHmd2.sprx:fn_1d180:0x1d1e0, libSceHmd2.sprx:fn_1d200:0x1d2ab,
+libSceHmd2.sprx:fn_1d200:0x1d3eb, libSceHmd2.sprx:fn_1d4e0:0x1d555,
+libSceHmd2.sprx:fn_1d580:0x1d5cb, libSceHmd2.sprx:fn_1d5f0:0x1d62f,
+libSceHmd2.sprx:fn_21140:0x2137e, libSceHmd2.sprx:fn_216e0:0x21703,
+libSceHmd2.sprx:fn_21710:0x2174a, libSceHmd2.sprx:fn_2bb80:0x2bba3,
+libSceHmd2.sprx:fn_2bbb0:0x2bbd4, libSceHmd2.sprx:fn_2d380:0x2d3a9,
+libSceHmd2.sprx:fn_2d680:0x2d741, libSceHmd2.sprx:fn_2d8f0:0x2d95d,
+libSceHmd2.sprx:fn_303c0:0x30432, libSceHttp.sprx:fn_1bbc0:0x1bbf3,
+libSceHttp.sprx:fn_1bbc0:0x1bc0d, libSceHttp.sprx:fn_1bc50:0x1bc8c,
+libSceHttp2.sprx:fn_4080:0x416d, libSceHttp2.sprx:fn_4290:0x4312,
+libSceHttp2.sprx:fn_4320:0x43b5, libSceHttp2.sprx:fn_4540:0x4594,
+libSceHttp2.sprx:fn_4770:0x4c1a, libSceHttp2.sprx:fn_4c50:0x4ca4,
+libSceHttp2.sprx:fn_4cb0:0x4d04, libSceHttp2.sprx:fn_4d10:0x4d64,
+libSceHttp2.sprx:fn_4d70:0x4dc4, libSceHttp2.sprx:fn_4dd0:0x4e15,
+libSceHttp2.sprx:fn_4e30:0x4e75, libSceHttp2.sprx:fn_4e90:0x4ed5,
+libSceHttp2.sprx:fn_4ef0:0x4f35, libSceHttp2.sprx:fn_4f50:0x4f95,
+libSceHttp2.sprx:fn_5650:0x5695, libSceHttp2.sprx:fn_5e40:0x5e84,
+libSceHttp2.sprx:fn_5ee0:0x5f55, libSceHttp2.sprx:fn_6480:0x64e5,
+libSceHttp2.sprx:fn_6760:0x67c5, libSceHttp2.sprx:fn_6ef0:0x6f35,
+libSceHttp2.sprx:fn_79f0:0x7a35, libSceIme.sprx:fn_85c0:0x881a,
+libSceIme.sprx:fn_8fc0:0x9942, libSceIme.sprx:fn_cc10:0xccc6,
+libSceIme.sprx:fn_cde0:0xcf07, libSceIme.sprx:fn_cf80:0xd036,
+libSceIme.sprx:fn_d150:0xd20b, libSceIme.sprx:fn_d300:0xd3a6,
+libSceIme.sprx:fn_d4a0:0xd51a, libSceIme.sprx:fn_de10:0xe0b5,
+libSceInvitationDialog.sprx:fn_e80:0xecf,
+libSceInvitationDialog.sprx:fn_f10:0xf7a,
+libSceInvitationDialog.sprx:fn_f90:0xfd9,
+libSceInvitationDialog.sprx:fn_ff0:0x11ac,
+libSceInvitationDialog.sprx:fn_11d0:0x1259,
+libSceInvitationDialog.sprx:fn_1270:0x12af,
+libSceInvitationDialog.sprx:fn_1470:0x14bf,
+libSceInvitationDialog.sprx:fn_1500:0x16bc, libSceJson2.sprx:fn_390:0x3c0,
+libSceLibcInternal.sprx:fn_42c30:0x42c72,
+libSceLibcInternal.sprx:fn_42f20:0x42f4c,
+libSceLibcInternal.sprx:fn_430d0:0x43113, libSceLibreSsl.sprx:fn_4bdc0:0x4be51,
+libSceLibreSsl.sprx:fn_4bea0:0x4beca, libSceLibreSsl3.sprx:fn_52a30:0x52ac1,
+libSceLibreSsl3.sprx:fn_52b10:0x52b3a, libSceLoginDialog.sprx:fn_1a60:0x1a8b,
+libSceLoginDialog.sprx:fn_1aa0:0x1af1, libSceLoginDialog.sprx:fn_1aa0:0x1b0e,
+libSceLoginDialog.sprx:fn_1b40:0x1b7f, libSceLoginDialog.sprx:fn_1b90:0x1cb6,
+libSceLoginDialog.sprx:fn_1cf0:0x1d0b, libSceLoginDialog.sprx:fn_1d20:0x1dc0,
+libSceLoginDialog.sprx:fn_2240:0x2292, libSceLoginDialog.sprx:fn_2240:0x2398,
+libSceLoginDialog.sprx:fn_23c0:0x23e1, libSceLoginDialog.sprx:fn_23f0:0x2409,
+libSceLoginDialog.sprx:fn_2420:0x2562, libSceLoginService.sprx:fn_1a20:0x1a4b,
+libSceLoginService.sprx:fn_1a60:0x1a8d, libSceLoginService.sprx:fn_1ac0:0x1be6,
+libSceLoginService.sprx:fn_1c20:0x1c5f, libSceLoginService.sprx:fn_1c70:0x1d4f,
+libSceLoginService.sprx:fn_1c70:0x1da3, libSceMbus.sprx:fn_5840:0x5a02,
+libSceMove.sprx:fn_390:0x41e, libSceMoveTracker.sprx:fn_53bc0:0x54d6c,
+libSceMoveTracker.sprx:fn_5ac40:0x5addb,
+libSceMoveTracker.sprx:fn_5d660:0x5dafd,
+libSceMoveTracker.sprx:fn_5d660:0x5db06,
+libSceMsgDialog.native.sprx:fn_8a0:0x90a,
+libSceMsgDialog.native.sprx:fn_920:0x969,
+libSceMsgDialog.native.sprx:fn_980:0xbb4,
+libSceMsgDialog.native.sprx:fn_c00:0xc9e,
+libSceMsgDialog.native.sprx:fn_cb0:0xd11,
+libSceMsgDialog.native.sprx:fn_d20:0xd72,
+libSceMsgDialog.native.sprx:fn_d20:0xd84,
+libSceMsgDialog.native.sprx:fn_df0:0xe42,
+libSceMsgDialog.native.sprx:fn_df0:0xe54,
+libSceMsgDialog.native.sprx:fn_eb0:0xf03,
+libSceMsgDialog.native.sprx:fn_eb0:0xf15, libSceMsgDialog.sprx:fn_410:0x49c,
+libSceMsgDialog.sprx:fn_7a0:0x80a, libSceMsgDialog.sprx:fn_820:0x869,
+libSceMsgDialog.sprx:fn_9e0:0xa7e, libSceMsgDialog.sprx:fn_a90:0xaf1,
+libSceMsgDialog.sprx:fn_b00:0xb52, libSceMsgDialog.sprx:fn_b00:0xb64,
+libSceMsgDialog.sprx:fn_bd0:0xc22, libSceMsgDialog.sprx:fn_bd0:0xc34,
+libSceMsgDialog.sprx:fn_c90:0xcf7, libSceMsgDialog.sprx:fn_c90:0xd09,
+libSceNet.sprx:fn_b020:0xb0b1, libSceNet.sprx:fn_b100:0xb12a,
+libSceNetCtl.sprx:fn_2140:0x2242, libSceNetCtl.sprx:fn_2260:0x2362,
+libSceNetCtl.sprx:fn_2380:0x2482, libSceNetCtl.sprx:fn_24a0:0x25a2,
+libSceNetCtl.sprx:fn_25c0:0x2626, libSceNetCtl.sprx:fn_2640:0x26a6,
+libSceNetCtl.sprx:fn_26c0:0x2726, libSceNetCtl.sprx:fn_2740:0x27a6,
+libSceNetCtl.sprx:fn_3330:0x3396, libSceNetCtl.sprx:fn_33b0:0x3417,
+libSceNetCtl.sprx:fn_3430:0x3497, libSceNetCtl.sprx:fn_34b0:0x356a,
+libSceNetCtl.sprx:fn_35a0:0x3611, libSceNetCtl.sprx:fn_3620:0x3687,
+libSceNetCtl.sprx:fn_36a0:0x36eb, libSceNetCtl.sprx:fn_3700:0x374b,
+libSceNetCtl.sprx:fn_3760:0x3799, libSceNetCtl.sprx:fn_37b0:0x37e9,
+libSceNetCtl.sprx:fn_3800:0x3875, libSceNetCtl.sprx:fn_3890:0x38c9,
+libSceNetCtl.sprx:fn_3d50:0x3d8d, libSceNetCtl.sprx:fn_3da0:0x3ea2,
+libSceNetCtl.sprx:fn_3ec0:0x3fc2, libSceNetCtl.sprx:fn_3fe0:0x4046,
+libSceNetCtl.sprx:fn_4060:0x40c6, libSceNetCtl.sprx:fn_4140:0x41a7,
+libSceNetCtl.sprx:fn_41c0:0x4227, libSceNetCtl.sprx:fn_4240:0x42b1,
+libSceNetCtl.sprx:fn_42c0:0x4331, libSceNetCtl.sprx:fn_4340:0x439a,
+libSceNetCtl.sprx:fn_43b0:0x440d, libSceNetCtl.sprx:fn_4420:0x4459,
+libSceNetCtl.sprx:fn_4470:0x44a9, libSceNetCtl.sprx:fn_44c0:0x44f9,
+libSceNetCtl.sprx:fn_4510:0x4549, libSceNetCtl.sprx:fn_4560:0x4599,
+libSceNetCtl.sprx:fn_45b0:0x460a, libSceNetCtl.sprx:fn_4620:0x466e,
+libSceNetCtl.sprx:fn_4680:0x46cb, libSceNetCtl.sprx:fn_4860:0x4962,
+libSceNetCtl.sprx:fn_4990:0x4a92, libSceNetCtl.sprx:fn_4ab0:0x4b16,
+libSceNetCtl.sprx:fn_4b40:0x4ba6, libSceNetCtl.sprx:fn_4c50:0x4ca0,
+libSceNetCtl.sprx:fn_4cc0:0x4d0d, libSceNetCtl.sprx:fn_4d20:0x4d7e,
+libSceNetCtl.sprx:fn_4da0:0x4ded, libSceNetCtl.sprx:fn_4e10:0x4e49,
+libSceNetCtl.sprx:fn_4e60:0x4f01, libSceNetCtl.sprx:fn_4f50:0x4f94,
+libSceNetCtl.sprx:fn_4fc0:0x4ffe, libSceNetCtl.sprx:fn_5020:0x505b,
+libSceNetCtl.sprx:fn_5070:0x50a9, libSceNetCtl.sprx:fn_50c0:0x50fe,
+libSceNetCtl.sprx:fn_5110:0x5149, libSceNetCtl.sprx:fn_5170:0x5238,
+libSceNetCtl.sprx:fn_5310:0x5414, libSceNetCtl.sprx:fn_5430:0x5496,
+libSceNetCtl.sprx:fn_54b0:0x54fb, libSceNetCtl.sprx:fn_5510:0x5549,
+libSceNetCtl.sprx:fn_5560:0x5599, libSceNetCtl.sprx:fn_55b0:0x55e9,
+libSceNetCtl.sprx:fn_5600:0x5644, libSceNetCtl.sprx:fn_5890:0x5994,
+libSceNetCtl.sprx:fn_59b0:0x5a16, libSceNetCtl.sprx:fn_5a30:0x5a7b,
+libSceNetCtl.sprx:fn_5a90:0x5acd, libSceNetCtl.sprx:fn_5ae0:0x5b1f,
+libSceNetCtl.sprx:fn_5b30:0x5b69, libSceNetCtl.sprx:fn_5b80:0x5bb9,
+libSceNetCtl.sprx:fn_5bd0:0x5c09, libSceNetCtl.sprx:fn_5c20:0x5c6b,
+libSceNetCtl.sprx:fn_5c80:0x5ccb, libSceNetCtlApDialog.sprx:fn_4a0:0x54f,
+libSceNetCtlApDialog.sprx:fn_650:0x6ba, libSceNetCtlApDialog.sprx:fn_6d0:0x719,
+libSceNetCtlApDialog.sprx:fn_730:0x7d0, libSceNetCtlApDialog.sprx:fn_7f0:0x879,
+libSceNetCtlApDialog.sprx:fn_890:0x8cf,
+libSceNpAuthAuthorizedAppDialog.sprx:fn_380:0x3ea,
+libSceNpAuthAuthorizedAppDialog.sprx:fn_400:0x449,
+libSceNpAuthAuthorizedAppDialog.sprx:fn_460:0x4d7,
+libSceNpAuthAuthorizedAppDialog.sprx:fn_4f0:0x579,
+libSceNpAuthAuthorizedAppDialog.sprx:fn_590:0x5cf,
+libSceNpCommerce.sprx:fn_cd0:0xd07, libSceNpCommerce.sprx:fn_d40:0xd77,
+libSceNpCommerce.sprx:fn_db0:0xe1a, libSceNpCommerce.sprx:fn_e30:0xe79,
+libSceNpCommerce.sprx:fn_e90:0xf83, libSceNpCommerce.sprx:fn_fb0:0x1039,
+libSceNpCommerce.sprx:fn_1050:0x108f, libSceNpEulaDialog.sprx:fn_29f0:0x2ad0,
+libSceNpEulaDialog.sprx:fn_2b80:0x2bea, libSceNpEulaDialog.sprx:fn_2c00:0x2c49,
+libSceNpEulaDialog.sprx:fn_2c60:0x2cf3, libSceNpEulaDialog.sprx:fn_2e00:0x2e9e,
+libSceNpEulaDialog.sprx:fn_2eb0:0x2f36, libSceNpEulaDialog.sprx:fn_3100:0x3290,
+libSceNpEulaDialog.sprx:fn_32c0:0x330a,
+libSceNpFriendListDialog.sprx:fn_330:0x3af,
+libSceNpFriendListDialog.sprx:fn_560:0x5df,
+libSceNpFriendListDialog.sprx:fn_7b0:0x81a,
+libSceNpFriendListDialog.sprx:fn_830:0x879,
+libSceNpFriendListDialog.sprx:fn_890:0x9fc,
+libSceNpFriendListDialog.sprx:fn_a10:0xb83,
+libSceNpFriendListDialog.sprx:fn_ba0:0xc3e,
+libSceNpFriendListDialog.sprx:fn_c50:0xcb1,
+libSceNpProfileDialog.sprx:fn_320:0x357,
+libSceNpProfileDialog.sprx:fn_5d0:0x63a,
+libSceNpProfileDialog.sprx:fn_650:0x699,
+libSceNpProfileDialog.sprx:fn_770:0x7f9,
+libSceNpProfileDialog.sprx:fn_810:0x84f,
+libSceNpSnsFacebookDialog.sprx:fn_4a0:0x54c,
+libSceNpSnsFacebookDialog.sprx:fn_5a0:0x60a,
+libSceNpSnsFacebookDialog.sprx:fn_620:0x669,
+libSceNpSnsFacebookDialog.sprx:fn_680:0x730,
+libSceNpSnsFacebookDialog.sprx:fn_740:0x7de,
+libSceNpSnsFacebookDialog.sprx:fn_7f0:0x851,
+libSceNpSnsYouTubeDialog.sprx:fn_5e0:0x64a,
+libSceNpSnsYouTubeDialog.sprx:fn_660:0x6a9,
+libSceNpSnsYouTubeDialog.sprx:fn_6c0:0x7ac,
+libSceNpSnsYouTubeDialog.sprx:fn_7e0:0x869,
+libSceNpSnsYouTubeDialog.sprx:fn_880:0x8bf, libScePad.sprx:fn_15bc0:0x15c5c,
+libScePad.sprx:fn_15c80:0x15d14, libScePad.sprx:fn_16100:0x1619c,
+libScePlayGoDialog.sprx:fn_d70:0x127b, libScePlayGoDialog.sprx:fn_12b0:0x131a,
+libScePlayGoDialog.sprx:fn_1330:0x1379, libScePlayGoDialog.sprx:fn_1450:0x14ee,
+libScePlayGoDialog.sprx:fn_1500:0x1561,
+libScePlayerInvitationDialog.sprx:fn_2e0:0x31e,
+libScePlayerInvitationDialog.sprx:fn_420:0x48a,
+libScePlayerInvitationDialog.sprx:fn_4a0:0x4e9,
+libScePlayerInvitationDialog.sprx:fn_500:0x57f,
+libScePlayerInvitationDialog.sprx:fn_5a0:0x629,
+libScePlayerInvitationDialog.sprx:fn_640:0x67f,
+libScePlayerSelectionDialog.sprx:fn_310:0x34e,
+libScePlayerSelectionDialog.sprx:fn_4b0:0x51a,
+libScePlayerSelectionDialog.sprx:fn_530:0x579,
+libScePlayerSelectionDialog.sprx:fn_590:0x650,
+libScePlayerSelectionDialog.sprx:fn_670:0x6f9,
+libScePlayerSelectionDialog.sprx:fn_710:0x74f,
+libSceSigninDialog.sprx:fn_1a60:0x1a8b, libSceSigninDialog.sprx:fn_1aa0:0x1af1,
+libSceSigninDialog.sprx:fn_1aa0:0x1b0e, libSceSigninDialog.sprx:fn_1b40:0x1b7f,
+libSceSigninDialog.sprx:fn_1b90:0x1cb6, libSceSigninDialog.sprx:fn_1cf0:0x1d0b,
+libSceSigninDialog.sprx:fn_1d20:0x1dc0, libSceSigninDialog.sprx:fn_2140:0x2269,
+libSceSigninDialog.sprx:fn_22d0:0x22f1, libSceSigninDialog.sprx:fn_2300:0x2319,
+libSceSigninDialog.sprx:fn_2330:0x2468, libSceSsl.sprx:fn_100:0x127,
+libSceSsl.sprx:fn_680:0x6e4, libSceSsl.sprx:fn_9b0:0xa05,
+libSceSsl.sprx:fn_ae0:0xb35, libSceSsl.sprx:fn_c30:0xc95,
+libSceSsl.sprx:fn_f20:0xf85, libSceSsl.sprx:fn_1270:0x12c4,
+libSceSsl.sprx:fn_1330:0x1385, libSceSsl.sprx:fn_1490:0x14e5,
+libSceSsl.sprx:fn_1710:0x1765, libSceSsl.sprx:fn_17a0:0x17f5,
+libSceSsl.sprx:fn_1850:0x18d4, libSceSsl.sprx:fn_1950:0x19a5,
+libSceSsl.sprx:fn_19f0:0x1a4a, libSceSsl.sprx:fn_1ba0:0x1bfa,
+libSceSsl.sprx:fn_1d00:0x1d55, libSceSsl.sprx:fn_1da0:0x1df5,
+libSceSsl.sprx:fn_1e40:0x1e97, libSceSsl.sprx:fn_1ed0:0x1f15,
+libSceSsl.sprx:fn_1f50:0x1fa5, libSceSsl.sprx:fn_1fd0:0x2025,
+libSceSsl.sprx:fn_2070:0x20c5, libSceSsl.sprx:fn_2100:0x2155,
+libSceSsl.sprx:fn_2190:0x2204, libSceSsl.sprx:fn_2240:0x22b5,
+libSceSsl.sprx:fn_2440:0x2495, libSceSsl.sprx:fn_2520:0x2575,
+libSceSsl.sprx:fn_2ab0:0x2b04, libSceSsl.sprx:fn_2b40:0x2c15,
+libSceSsl.sprx:fn_2d30:0x2dc5, libSceSsl.sprx:fn_2e70:0x2ed5,
+libSceSsl.sprx:fn_2f70:0x3055, libSceSsl.sprx:fn_3140:0x3185,
+libSceSsl.sprx:fn_31d0:0x3215, libSceSsl.sprx:fn_3260:0x32b5,
+libSceSsl.sprx:fn_3300:0x3375, libSceSsl.sprx:fn_3460:0x34d5,
+libSceSsl.sprx:fn_35a0:0x3615, libSceSsl.sprx:fn_36e0:0x3735,
+libSceSsl.sprx:fn_3790:0x3825, libSceSsl.sprx:fn_3910:0x3964,
+libSceSsl.sprx:fn_39b0:0x3a15, libSceSsl.sprx:fn_3ab0:0x3b3e,
+libSceSsl.sprx:fn_85d0:0x865a, libSceSsl.sprx:fn_86a0:0x86ca,
+libSceSystemLogger2.sprx:fn_118d0:0x11900,
+libSceSystemLogger2Game.sprx:fn_3d10:0x3d40,
+libSceSystemService.sprx:fn_92d0:0x936f,
+libSceSystemService.sprx:fn_9390:0x9422,
+libSceSystemService.sprx:fn_beb0:0xbfe3,
+libSceSystemService.sprx:fn_c010:0xc162,
+libSceSystemService.sprx:fn_c190:0xc2ec,
+libSceSystemService.sprx:fn_117e0:0x118ce,
+libSceSystemService.sprx:fn_12190:0x121cd,
+libSceSystemService.sprx:fn_121e0:0x12229,
+libSceSystemService.sprx:fn_13200:0x13287,
+libSceSystemService.sprx:fn_132a0:0x13330,
+libSceSystemService.sprx:fn_13350:0x133f0,
+libSceSystemService.sprx:fn_13420:0x13492,
+libSceSystemService.sprx:fn_15110:0x151c5,
+libSceSystemService.sprx:fn_163a0:0x1644b,
+libSceSystemService.sprx:fn_258b0:0x25967, libSceTEEClient.sprx:fn_13f0:0x14a2,
+libSceTEEClient.sprx:fn_1950:0x198d, libSceTextToSpeech.sprx:fn_2d0:0x3b0,
+libSceTextToSpeech.sprx:fn_990:0xae7, libSceTextToSpeech.sprx:fn_24e0:0x2642,
+libSceTextToSpeech.sprx:fn_2d50:0x2eaa, libSceTextToSpeech.sprx:fn_44f0:0x4576,
+libSceTextToSpeech.sprx:fn_44f0:0x4590, libSceTextToSpeech.sprx:fn_4840:0x4959,
+libSceTextToSpeech.sprx:fn_4ae0:0x53c7, libSceTextToSpeech.sprx:fn_4ae0:0x5403,
+libSceTextToSpeech.sprx:fn_4ae0:0x5469, libSceTextToSpeech.sprx:fn_6010:0x67b7,
+libSceTextToSpeech.sprx:fn_68c0:0x6a49, libSceTextToSpeech.sprx:fn_6b60:0x6ca9,
+libSceTextToSpeech.sprx:fn_6e90:0x7017, libSceTextToSpeech.sprx:fn_7030:0x7727,
+libSceTextToSpeech.sprx:fn_7770:0x780a, libSceTextToSpeech.sprx:fn_7d40:0x7dd6,
+libSceTextToSpeech.sprx:fn_8480:0x84cc, libSceTextToSpeech.sprx:fn_84e0:0x8532,
+libSceTextToSpeech.sprx:fn_af80:0xafc1, libSceTextToSpeech.sprx:fn_b190:0xb24d,
+libSceTextToSpeech.sprx:fn_b290:0xb2c2, libSceTextToSpeech.sprx:fn_b510:0xb539,
+libSceTextToSpeech.sprx:fn_b550:0xb594, libSceTtsCoreG3Bc.sprx:fn_6a40:0x6a7a,
+libSceTtsCoreG3Bc.sprx:fn_6bf0:0x6c81,
+libSceTtsCoreG3Bc.sprx:fn_18baa0:0x18bae1,
+libSceTtsCoreG3Bc.sprx:fn_18bcb0:0x18bd6d,
+libSceTtsCoreG3Bc.sprx:fn_18bdb0:0x18bde2,
+libSceTtsCoreG3Bc.sprx:fn_18c030:0x18c059,
+libSceTtsCoreG3Bc.sprx:fn_18c070:0x18c0b4,
+libSceUsbStorageDialog.sprx:fn_2f0:0x324,
+libSceUsbStorageDialog.sprx:fn_420:0x48a,
+libSceUsbStorageDialog.sprx:fn_4a0:0x4e9,
+libSceUsbStorageDialog.sprx:fn_500:0x5cb,
+libSceUsbStorageDialog.sprx:fn_5e0:0x685,
+libSceUsbStorageDialog.sprx:fn_6a0:0x708, libSceVdecSavc.sprx:fn_7940:0x79c1,
+libSceVdecSavc.sprx:fn_7ba0:0x7c63, libSceVdecSavc.sprx:fn_94f0:0x9541,
+libSceVdecSavc.sprx:fn_a1a0:0xa204, libSceVdecSavc.sprx:fn_f1a0:0xf22d,
+libSceVdecSavc.sprx:fn_f3b0:0xf41b, libSceVdecSavc.sprx:fn_f430:0xf4ef,
+libSceVdecSavc.sprx:fn_f430:0xf578,
+libSceVdecSavc2.native.sprx:fn_20440:0x204b6,
+libSceVdecSavc2.native.sprx:fn_20440:0x204e2,
+libSceVdecSavc2.native.sprx:fn_20440:0x2050e,
+libSceVdecSavc2.native.sprx:fn_20440:0x2053a,
+libSceVdecSavc2.native.sprx:fn_20440:0x20566,
+libSceVdecSavc2.native.sprx:fn_20440:0x20592,
+libSceVdecSavc2.native.sprx:fn_23100:0x23164,
+libSceVdecSavc2.native.sprx:fn_23100:0x2318b,
+libSceVdecSavc2.native.sprx:fn_23100:0x231c5,
+libSceVdecSavc2.native.sprx:fn_25300:0x25364,
+libSceVdecSavc2.native.sprx:fn_25300:0x2538b,
+libSceVdecSavc2.native.sprx:fn_25300:0x253b2,
+libSceVdecSavc2.native.sprx:fn_25de0:0x25e10,
+libSceVdecSavc2.native.sprx:fn_25de0:0x25e5f,
+libSceVdecSavc2.native.sprx:fn_25ea0:0x25ee9,
+libSceVdecSavc2.native.sprx:fn_28e60:0x28eae,
+libSceVdecSavc2.native.sprx:fn_29e70:0x29ecd,
+libSceVdecSavc2.native.sprx:fn_29e70:0x29f74,
+libSceVdecSavc2.native.sprx:fn_2a5e0:0x2a764,
+libSceVdecSavc2.native.sprx:fn_2a780:0x2ab19,
+libSceVdecSavc2.native.sprx:fn_5b0c0:0x5b174,
+libSceVdecSavc2.native.sprx:fn_5ba90:0x5baf6,
+libSceVdecSavc2.sprx:fn_22ee0:0x22f56, libSceVdecSavc2.sprx:fn_22ee0:0x22f82,
+libSceVdecSavc2.sprx:fn_22ee0:0x22fae, libSceVdecSavc2.sprx:fn_22ee0:0x22fda,
+libSceVdecSavc2.sprx:fn_22ee0:0x23006, libSceVdecSavc2.sprx:fn_22ee0:0x23032,
+libSceVdecSavc2.sprx:fn_25890:0x258f4, libSceVdecSavc2.sprx:fn_25890:0x2591b,
+libSceVdecSavc2.sprx:fn_25890:0x25955, libSceVdecSavc2.sprx:fn_274b0:0x27514,
+libSceVdecSavc2.sprx:fn_274b0:0x2753b, libSceVdecSavc2.sprx:fn_274b0:0x27562,
+libSceVdecSavc2.sprx:fn_28010:0x28040, libSceVdecSavc2.sprx:fn_28010:0x2808f,
+libSceVdecSavc2.sprx:fn_280d0:0x28113, libSceVdecSavc2.sprx:fn_2b590:0x2b5d7,
+libSceVdecSavc2.sprx:fn_2c550:0x2c598, libSceVdecSavc2.sprx:fn_2cc40:0x2cdc4,
+libSceVdecSavc2.sprx:fn_567e0:0x5688a, libSceVdecSavc2.sprx:fn_57180:0x571d5,
+libSceVdecShevc.native.sprx:fn_26df0:0x26fb5,
+libSceVdecShevc.native.sprx:fn_26df0:0x26fdd,
+libSceVdecShevc.native.sprx:fn_26df0:0x27005,
+libSceVdecShevc.native.sprx:fn_26df0:0x2702d,
+libSceVdecShevc.native.sprx:fn_26df0:0x27055,
+libSceVdecShevc.native.sprx:fn_26df0:0x2707d,
+libSceVdecShevc.native.sprx:fn_26df0:0x270a5,
+libSceVdecShevc.native.sprx:fn_2dfe0:0x2e16e,
+libSceVdecShevc.native.sprx:fn_2dfe0:0x2e18f,
+libSceVdecShevc.native.sprx:fn_2dfe0:0x2e1cd,
+libSceVdecShevc.native.sprx:fn_30b30:0x30b8d,
+libSceVdecShevc.native.sprx:fn_30b30:0x30bad,
+libSceVdecShevc.native.sprx:fn_30b30:0x30bcd,
+libSceVdecShevc.native.sprx:fn_314f0:0x31625,
+libSceVdecShevc.native.sprx:fn_322d0:0x32300,
+libSceVdecShevc.native.sprx:fn_322d0:0x3234f,
+libSceVdecShevc.native.sprx:fn_32390:0x323bf,
+libSceVdecShevc.native.sprx:fn_369e0:0x36ac9,
+libSceVdecShevc.native.sprx:fn_85a50:0x85a90,
+libSceVdecShevc.native.sprx:fn_861b0:0x8632c,
+libSceVdecShevc.native.sprx:fn_89e90:0x89ecc,
+libSceVdecShevc.native.sprx:fn_91f60:0x91f97,
+libSceVdecShevc.native.sprx:fn_92180:0x921c7,
+libSceVdecShevc.native.sprx:fn_923b0:0x9246c,
+libSceVdecShevc.native.sprx:fn_92490:0x9252e,
+libSceVdecShevc.native.sprx:fn_92550:0x9267e,
+libSceVdecShevc.native.sprx:fn_93540:0x9358e,
+libSceVdecShevc.sprx:fn_279e0:0x27d46, libSceVdecShevc.sprx:fn_279e0:0x27d75,
+libSceVdecShevc.sprx:fn_279e0:0x27da4, libSceVdecShevc.sprx:fn_279e0:0x27dd3,
+libSceVdecShevc.sprx:fn_279e0:0x27e02, libSceVdecShevc.sprx:fn_279e0:0x27e31,
+libSceVdecShevc.sprx:fn_279e0:0x27e60, libSceVdecShevc.sprx:fn_2dd50:0x2df3e,
+libSceVdecShevc.sprx:fn_2dd50:0x2df85, libSceVdecShevc.sprx:fn_308a0:0x30904,
+libSceVdecShevc.sprx:fn_308a0:0x3092b, libSceVdecShevc.sprx:fn_308a0:0x30952,
+libSceVdecShevc.sprx:fn_31240:0x3136d, libSceVdecShevc.sprx:fn_31510:0x31540,
+libSceVdecShevc.sprx:fn_31510:0x3158f, libSceVdecShevc.sprx:fn_315d0:0x315ff,
+libSceVdecShevc.sprx:fn_363e0:0x364c9, libSceVdecShevc.sprx:fn_78d60:0x78d9c,
+libSceVdecShevc.sprx:fn_79f40:0x79f88, libSceVdecShevc.sprx:fn_7a670:0x7a7ec,
+libSceVdecShevc.sprx:fn_8be80:0x8bf50, libSceVdecShevc.sprx:fn_8c080:0x8c263,
+libSceVdecShevc.sprx:fn_8c2a0:0x8c47a, libSceVdecShevc.sprx:fn_8c4a0:0x8c53e,
+libSceVdecShevc.sprx:fn_8c560:0x8c69e, libSceVdecShevc.sprx:fn_8d370:0x8d3c5,
+libSceVdecSvp9.native.sprx:fn_1e20:0x1e80,
+libSceVdecSvp9.native.sprx:fn_3184e:0x319df,
+libSceVdecSvp9.native.sprx:fn_3563a:0x3573a,
+libSceVdecSvp9.native.sprx:fn_357a0:0x36a4a,
+libSceVdecSvp9.native.sprx:fn_36d90:0x36ea1,
+libSceVdecSvp9.native.sprx:fn_370f0:0x372b3,
+libSceVdecSvp9.native.sprx:fn_37320:0x37473,
+libSceVdecSvp9.native.sprx:fn_37570:0x375ff,
+libSceVdecSvp9.native.sprx:fn_37670:0x37707,
+libSceVdecSvp9.native.sprx:fn_37770:0x37801,
+libSceVdecSvp9.native.sprx:fn_37a00:0x37b01,
+libSceVdecSvp9.native.sprx:fn_37b80:0x37bf5,
+libSceVdecSvp9.native.sprx:fn_37c60:0x37d51,
+libSceVdecSvp9.native.sprx:fn_3b410:0x3b4ab,
+libSceVdecSvp9.native.sprx:fn_3b4f0:0x3b547, libSceVenc.sprx:fn_23a0:0x244e,
+libSceVenc.sprx:fn_24d0:0x2501, libSceVenc.sprx:fn_24d0:0x2553,
+libSceVideoOut.sprx:fn_af0:0xb75, libSceVideoOut.sprx:fn_d40:0xdc3,
+libSceVideoOut.sprx:fn_d40:0xdef, libSceVideoOut.sprx:fn_12e0:0x1486,
+libSceVideoOut.sprx:fn_12e0:0x149d, libSceVideoOut.sprx:fn_1650:0x17e1,
+libSceVideoOut.sprx:fn_17f0:0x1928, libSceVideoOut.sprx:fn_1d60:0x1df5,
+libSceVideoOut.sprx:fn_1f60:0x1fe2, libSceVideoOut.sprx:fn_2000:0x2095,
+libSceVideoOut.sprx:fn_20b0:0x214c, libSceVideoOut.sprx:fn_21b0:0x2251,
+libSceVideoOut.sprx:fn_22b0:0x23d6, libSceVideoOut.sprx:fn_22b0:0x2400,
+libSceVideoOut.sprx:fn_2430:0x24bf, libSceVideoOut.sprx:fn_24d0:0x25bc,
+libSceVideoOut.sprx:fn_24d0:0x25cf, libSceVideoOut.sprx:fn_2620:0x2697,
+libSceVideoOut.sprx:fn_2620:0x26d6, libSceVideoOut.sprx:fn_2ab0:0x2b01,
+libSceVideoOut.sprx:fn_2b10:0x2b2e, libSceVideoOut.sprx:fn_4610:0x469b,
+libSceVideoOut.sprx:fn_8840:0x887a, libSceVideoOut.sprx:fn_89c0:0x89fa,
+libSceVideoOut.sprx:fn_10410:0x10583, libSceVideoOut.sprx:fn_13f00:0x13fd4,
+libSceVideoRecording.native.sprx:fn_72b0:0x72d7,
+libSceVideoStreamingEngineAudioOnly.sprx:fn_376090:0x3760c0,
+libSceVideoStreamingEngine_sys.sprx:fn_22df90:0x22dfc0,
+libSceVoice.sprx:fn_a340:0xa3b4, libSceVoice.sprx:fn_a340:0xa43c,
+libSceVoice.sprx:fn_a4a0:0xa4d5, libSceVoice.sprx:fn_aaf0:0xab8c,
+libSceVoice.sprx:fn_b3a0:0xb3f8, libSceVoice.sprx:fn_10fa0:0x1107d,
+libSceVoice.sprx:fn_110f0:0x11160, libSceVoice.sprx:fn_11750:0x11833,
+libSceVoice.sprx:fn_11750:0x11ac4, libSceVrSetupDialog.sprx:fn_1a60:0x1b33,
+libSceVrSetupDialog.sprx:fn_1b60:0x1bb1,
+libSceVrSetupDialog.sprx:fn_1b60:0x1bce,
+libSceVrSetupDialog.sprx:fn_1c00:0x1c3f,
+libSceVrSetupDialog.sprx:fn_1c50:0x1d76,
+libSceVrSetupDialog.sprx:fn_1db0:0x1dcb,
+libSceVrSetupDialog.sprx:fn_1de0:0x1e80,
+libSceVrSetupDialog.sprx:fn_2210:0x2339,
+libSceVrSetupDialog.sprx:fn_23a0:0x23c1,
+libSceVrSetupDialog.sprx:fn_23d0:0x23e9,
+libSceVrSetupDialog.sprx:fn_2400:0x2538,
+libSceWebBrowserDialog.sprx:fn_2270:0x2308,
+libSceWebBrowserDialog.sprx:fn_2320:0x23a4,
+libSceWebBrowserDialog.sprx:fn_23b0:0x24b1,
+libSceWebBrowserDialog.sprx:fn_24d0:0x25d9,
+libSceWebBrowserDialog.sprx:fn_25f0:0x2675,
+libSceWebBrowserDialog.sprx:fn_2690:0x2799,
+libSceWebBrowserDialog.sprx:fn_27b0:0x27f9,
+libSceWebBrowserDialog.sprx:fn_2a40:0x2ae5,
+libSceWebBrowserDialog.sprx:fn_2b00:0x2c54.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,14 +535,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 1074 call site(s) in 84 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 1074 call site(s) in 84 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 1089 call site(s) in 84 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -85,39 +561,28 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 1089 call site(s) in 84 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (1426 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (1426 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret
+the run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x1434f
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14344
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x14349
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x3f570
+.It
+param 0 (mutex): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x14344; source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x14344
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

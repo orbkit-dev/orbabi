@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm scePthreadCondattrDestroy
-.Nd "not described"
+.Nd "Deletes a condition variable attributes object"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,25 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadCondattrDestroy "void *"
+.Fn scePthreadCondattrDestroy "pthread_condattr_t *attr"
 .Sh DESCRIPTION
-Not described.
+Deletes a condition variable attributes object.
+The function calls pthread_condattr_destroy with its arguments unchanged.
+The function converts an error number to an SCE error code.
+.Bl -tag -width Ds
+.It Fa "attr"
+Condition variable attributes object.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020016"
+attr is NULL or *attr is NULL.
+.El
 .Sh SEE ALSO
 .Xr pthread_condattr_destroy 3
 .Pp
@@ -44,7 +55,6 @@ orbis/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadCondattrDestroy \(em NID waPcxYiR3WA.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -53,8 +63,29 @@ arity floor 1 \(em the callee itself at 0x136c0.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 28 call site(s) in 8 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 28 call site(s):
+libSceCustomMusicCore.sprx:fn_10250:0x10297,
+libSceMusicCoreServerClient.sprx:fn_3ab0:0x3af7,
+libSceNpCommon.sprx:fn_6f70:0x6fba, libSceNpCommon.sprx:fn_7070:0x70ba,
+libScePsm.sprx:fn_1abc70:0x1abcba, libSceVideoCoreInterface.sprx:fn_1aa0:0x1af6,
+libSceVideoCoreInterface.sprx:fn_1b30:0x1b86,
+libSceVideoCoreInterface.sprx:fn_3b00:0x3b44,
+libSceVideoCoreInterface.sprx:fn_3b70:0x3bb4,
+libSceVideoNativeExtEssential.sprx:fn_122a0:0x12344,
+libSceVideodec.sprx:fn_8a0:0x97f, libSceVideodec.sprx:fn_8a0:0x9d4,
+libSceVideodec.sprx:fn_8a0:0xa23, libSceVideodec.sprx:fn_8a0:0xa72,
+libSceVideodec.sprx:fn_8a0:0xac1, libSceVideodec.sprx:fn_8a0:0xb13,
+libSceVideodec.sprx:fn_8a0:0xb65, libSceVideodec.sprx:fn_8a0:0xbbd,
+libSceVideodec.sprx:fn_8a0:0xc0d, libSceVideodec2.sprx:fn_3230:0x330f,
+libSceVideodec2.sprx:fn_3230:0x3367, libSceVideodec2.sprx:fn_3230:0x33b9,
+libSceVideodec2.sprx:fn_3230:0x340b, libSceVideodec2.sprx:fn_3230:0x345d,
+libSceVideodec2.sprx:fn_3230:0x34af, libSceVideodec2.sprx:fn_3230:0x3501,
+libSceVideodec2.sprx:fn_3230:0x3559, libSceVideodec2.sprx:fn_3230:0x35a9.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -70,14 +101,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 28 call site(s) in 8 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 28 call site(s) in 8 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 28 call site(s) in 8 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -87,39 +127,36 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 28 call site(s) in 8 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (32 call site(s) of system
-modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (32 call site(s) of
+system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the
+run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x136d5
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x136c4
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x136cf
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x136c4
+.It
+param 0 (attr): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x136c4; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x136c4; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x136c4
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 1 integer
+argument(s), within the measured floor 1 .. ceiling 1, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x136c4
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

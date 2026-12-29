@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm scePthreadCondWait
-.Nd "not described"
+.Nd "Releases *mutex and waits without a time limit until another thread wakes the condition variable *cond"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,29 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadCondWait "void *" "void *"
+.Fn scePthreadCondWait "pthread_cond_t *cond" "pthread_mutex_t *mutex"
 .Sh DESCRIPTION
-Not described.
+Releases *mutex and waits without a time limit until another thread wakes the
+condition variable *cond.
+The function locks the mutex again before it returns.
+The calling thread must hold the mutex.
+The wait is a cancellation point.
+When *cond is NULL, the function creates the variable first.
+It converts a failure to an SCE error code.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020001"
+The calling thread does not hold the mutex, or *mutex is NULL or 1.
+.It Bq Er "0x80020016"
+The condition variable or the mutex is already destroyed.
+.It Bq Er "0x8002000C"
+There is not enough memory to create the condition variable.
+.El
 .Sh SEE ALSO
 .Xr pthread_cond_wait 3
 .Pp
@@ -42,7 +57,6 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadCondWait \(em NID WKAXJ4XBPQ4.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -51,8 +65,68 @@ arity floor 2 \(em the callee itself at 0x13ee0.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 2 \(em 80 call site(s) in 9 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 80 call site(s):
+libSceVdecSavc.sprx:fn_79e0:0x7a36, libSceVdecSavc.sprx:fn_7ac0:0x7b16,
+libSceVdecSavc.sprx:fn_7ba0:0x7bf6, libSceVdecSavc.sprx:fn_8140:0x81e6,
+libSceVdecSavc.sprx:fn_9040:0x9096, libSceVdecSavc.sprx:fn_91f0:0x9276,
+libSceVdecSavc.sprx:fn_94f0:0x9596, libSceVdecSavc.sprx:fn_a1a0:0xa256,
+libSceVdecSavc.sprx:fn_f430:0xf496, libSceVdecSavc.sprx:fn_11070:0x11106,
+libSceVdecSavc.sprx:fn_2f870:0x2f906, libSceVdecSavc.sprx:fn_30340:0x303c6,
+libSceVdecSavc.sprx:fn_30f60:0x30fd6,
+libSceVdecSavc2.native.sprx:fn_245f0:0x24656,
+libSceVdecSavc2.native.sprx:fn_246f0:0x24746,
+libSceVdecSavc2.native.sprx:fn_24f80:0x24fb6,
+libSceVdecSavc2.native.sprx:fn_25030:0x25066,
+libSceVdecSavc2.native.sprx:fn_250e0:0x25116,
+libSceVdecSavc2.native.sprx:fn_25300:0x25446,
+libSceVdecSavc2.native.sprx:fn_25de0:0x25e46,
+libSceVdecSavc2.native.sprx:fn_26460:0x26546,
+libSceVdecSavc2.native.sprx:fn_29e70:0x29f06,
+libSceVdecSavc2.native.sprx:fn_2b7a0:0x2dc46,
+libSceVdecSavc2.native.sprx:fn_2dce0:0x2ddc6,
+libSceVdecSavc2.native.sprx:fn_32700:0x327c6,
+libSceVdecSavc2.native.sprx:fn_37580:0x375d6,
+libSceVdecSavc2.native.sprx:fn_5ba90:0x5bb46,
+libSceVdecSavc2.sprx:fn_26850:0x268a6, libSceVdecSavc2.sprx:fn_26920:0x26966,
+libSceVdecSavc2.sprx:fn_27170:0x271a6, libSceVdecSavc2.sprx:fn_27210:0x27246,
+libSceVdecSavc2.sprx:fn_272b0:0x272e6, libSceVdecSavc2.sprx:fn_274b0:0x275e6,
+libSceVdecSavc2.sprx:fn_28010:0x28076, libSceVdecSavc2.sprx:fn_28670:0x28766,
+libSceVdecSavc2.sprx:fn_2c550:0x2c5d6, libSceVdecSavc2.sprx:fn_2dae0:0x2ff46,
+libSceVdecSavc2.sprx:fn_2ffd0:0x300c6, libSceVdecSavc2.sprx:fn_34850:0x34926,
+libSceVdecSavc2.sprx:fn_38130:0x38176, libSceVdecSavc2.sprx:fn_57180:0x57226,
+libSceVdecShevc.native.sprx:fn_2f990:0x2f9d6,
+libSceVdecShevc.native.sprx:fn_30480:0x304b6,
+libSceVdecShevc.native.sprx:fn_30660:0x30776,
+libSceVdecShevc.native.sprx:fn_322d0:0x32336,
+libSceVdecShevc.native.sprx:fn_60130:0x603a6,
+libSceVdecShevc.native.sprx:fn_7b310:0x7b406,
+libSceVdecShevc.native.sprx:fn_7cbe0:0x7cd06,
+libSceVdecShevc.native.sprx:fn_7f000:0x7f0b2,
+libSceVdecShevc.native.sprx:fn_81810:0x81866,
+libSceVdecShevc.native.sprx:fn_86e70:0x86f72,
+libSceVdecShevc.sprx:fn_2f690:0x2f6e6, libSceVdecShevc.sprx:fn_2f770:0x2f7b6,
+libSceVdecShevc.sprx:fn_30240:0x30276, libSceVdecShevc.sprx:fn_302e0:0x30316,
+libSceVdecShevc.sprx:fn_30400:0x30506, libSceVdecShevc.sprx:fn_308a0:0x309d6,
+libSceVdecShevc.sprx:fn_31510:0x31576, libSceVdecShevc.sprx:fn_5ed00:0x5ef76,
+libSceVdecShevc.sprx:fn_6ae00:0x6af46, libSceVdecShevc.sprx:fn_76480:0x765a6,
+libSceVdecShevc.sprx:fn_79f40:0x79fc6, libSceVdecShevc.sprx:fn_7a030:0x7a186,
+libSceVdecShevc.sprx:fn_80800:0x81256, libSceVdecShevc.sprx:fn_812f0:0x813d6,
+libSceVdecShevc.sprx:fn_83250:0x83316, libSceVdecShevc.sprx:fn_875b0:0x875f6,
+libSceVdecShevc.sprx:fn_89990:0x89a86, libSceVdecShevc.sprx:fn_8bf70:0x8bfc6,
+libSceVdecShevc.sprx:fn_8d370:0x8d416,
+libSceVdecSvp9.native.sprx:fn_3184e:0x3191c,
+libSceVdecSvp9.native.sprx:fn_3563a:0x356d2,
+libSceVdecSvp9.native.sprx:fn_36f10:0x37094,
+libSceVdecSvp9.native.sprx:fn_37320:0x37514,
+libSceVdecSvp9.native.sprx:fn_39240:0x39306,
+libSceVdecSvp9.native.sprx:fn_39460:0x395a6, libSceVenc.sprx:fn_23a0:0x2413,
+libSceVideoRecording.native.sprx:fn_7070:0x725b,
+libSceVoice.sprx:fn_a340:0xa3a5, libSceVoice.sprx:fn_11750:0x11821.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,14 +142,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 89 call site(s) in 10 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 89 call site(s) in 10 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 88 call site(s) in 9 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -85,39 +168,40 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 88 call site(s) in 9 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (105 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (105 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret
+the run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x13eef
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x13ee4
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x13ee9
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x13ee9
+.It
+param 0 (cond): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x13ee4; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x13ee4
+.It
+param 1 (mutex): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x13ee4; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x13ee4
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 2 integer
+argument(s), within the measured floor 2 .. ceiling 2, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x13ee4
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

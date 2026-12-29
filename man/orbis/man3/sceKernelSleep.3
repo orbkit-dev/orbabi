@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceKernelSleep
-.Nd "not described"
+.Nd "Suspends the calling thread for a number of seconds"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,12 +16,22 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelSleep "int64_t"
+.Fn sceKernelSleep "uint32_t seconds"
 .Sh DESCRIPTION
-Not described.
+Suspends the calling thread for a number of seconds.
+A program that was built with SDK 8.00 or newer uses nanosleep.
+An older program, or one whose SDK version the function cannot get, uses sleep.
+When a signal interrupts the sleep, the function sleeps again for the time that
+is left.
+.Bl -tag -width Ds
+.It Fa "seconds"
+Time to sleep in seconds.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -44,7 +54,6 @@ links.
 .Bl -bullet
 .It
 sceKernelSleep \(em NID -ZR+hG7aDHw.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -53,13 +62,33 @@ arity floor 1 \(em the callee itself at 0x14aa0.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 of that floor the uses in registers give 0, and stores passed on by address the
 rest: argument 0: 32 bits at offset 0 of what argument 0 of the call at 0x14af3
 points at, 32 bits at offset 0 of what argument 0 of syscall 240 points at.
 .It
 arity ceiling 1 \(em 32 call site(s) in 4 caller image(s) of Sony's
 applications, /system_ex/app, firmware 11.00
-(measured/ps4/callers/npxs/libkernel/).
+(measured/ps4/callers/npxs/libkernel/), from 32 call site(s):
+NPXS20001/eboot.bin:fn_1ce0:0x1d55, NPXS20114/eboot.bin:fn_1ee60:0x1eea4,
+NPXS20114/eboot.bin:fn_1ee60:0x1eebe, NPXS20114/eboot.bin:fn_1ee60:0x1eed8,
+NPXS20114/eboot.bin:fn_1ee60:0x1eef2, NPXS20114/eboot.bin:fn_1ee60:0x1ef0c,
+NPXS20114/eboot.bin:fn_1ee60:0x1ef26, NPXS20114/eboot.bin:fn_1ee60:0x1ef40,
+NPXS20114/eboot.bin:fn_1ee60:0x1ef5a, NPXS20114/eboot.bin:fn_1ee60:0x1ef74,
+NPXS20114/eboot.bin:fn_1ee60:0x1ef8e, NPXS20114/eboot.bin:fn_1ee60:0x1efa8,
+NPXS20114/eboot.bin:fn_1ee60:0x1efc2, NPXS20114/eboot.bin:fn_1ee60:0x1efdc,
+NPXS20114/eboot.bin:fn_1ee60:0x1eff6, NPXS20114/eboot.bin:fn_1ee60:0x1f010,
+NPXS20114/eboot.bin:fn_1ee60:0x1f02a, NPXS20114/eboot.bin:fn_1ee60:0x1f044,
+NPXS20114/eboot.bin:fn_1ee60:0x1f05e, NPXS20114/eboot.bin:fn_1ee60:0x1f078,
+NPXS20114/eboot.bin:fn_1ee60:0x1f092, NPXS20114/eboot.bin:fn_1ee60:0x1f0ac,
+NPXS20114/eboot.bin:fn_1ee60:0x1f0c6, NPXS20114/eboot.bin:fn_1ee60:0x1f0e0,
+NPXS20114/eboot.bin:fn_1ee60:0x1f0fa, NPXS20114/eboot.bin:fn_1ee60:0x1f110,
+NPXS20114/eboot.bin:fn_1ee60:0x1f126, NPXS20114/eboot.bin:fn_1ee60:0x1f13c,
+NPXS20114/eboot.bin:fn_1ee60:0x1f152, NPXS20114/eboot.bin:fn_1ee60:0x1f168,
+NPXS21004/eboot.bin:fn_82570:0x826a5, NPXS21016/eboot.bin:fn_6b0:0x6cf.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -75,8 +104,8 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 32 call site(s) in 4 caller image(s) of
-Sony's applications, /system_ex/app, firmware 11.00
+float ceiling 0 \(em 32 call site(s) in 4 caller image(s) of Sony's
+applications, /system_ex/app, firmware 11.00
 (measured/ps4/callers/npxs/libkernel/).
 .It
 float ceiling method: the caller run to each call site in both import-return
@@ -84,6 +113,16 @@ modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 32 call site(s) in 4 caller image(s) of Sony's
+applications, /system_ex/app, firmware 11.00
+(measured/ps4/callers/npxs/libkernel/).
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -93,33 +132,31 @@ the first 52 instruction(s) / 168 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 32 call site(s) in 4 caller image(s) of
-Sony's applications, /system_ex/app, firmware 11.00
-(measured/ps4/callers/npxs/libkernel/).
+thin wrapper: no \(em the floor is 1 and the syscall reads 2: the function takes
+arguments the syscall does not, or the reverse.
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
+wrapper method: the syscalls above, the arity floor above, and that syscall
+number's arity in Free\&BSD's sys/kern/syscalls.master at the pinned commit
+(pins[]). Three conditions, each recorded: exactly one syscall reached, every
+argument reaching it unmoved, and the floor equal to the syscall's arity (ABI-5)
 .It
-returns int32_t: no caller read rax, and every ret the run reached follows a
-32-bit write by the function's own code (ABI-18).
+wrapper assumes: that this syscall number on the PS4 is Free\&BSD's syscall of
+that number at all: Sony reused numbers for its own calls (99, 113 and 532
+upward among them), and nothing here tells a reused number from Free\&BSD's, so
+the verdict says a function has the SHAPE of a thin wrapper, and only a name
+that matches the table's says which one.
+Warning: The floor was counted with the same table's arity, so
+floor-equals-arity catches a function that reads more or fewer registers than
+the syscall, and is not independent evidence of the arity: a caller's ceiling is
+(ABI-7). And an agreeing arity is evidence about shape, not behaviour: whether
+Sony changed what the syscall does behind the same number is not measured
 .It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
 .It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
-.It
-the class of parameter(s) 0 is what callers passed, not a use in the function (4
-call site(s) of system modules, /system/common/lib, firmware 11.00).
+not established \(em ceiling: 305 call site(s) examined, 5 reached, and none
+counted: a later call must be reached in both import-return modes and agree
+(decision-7)
 .It
 SDK GATE: the code branches on the SDK the calling process was built with, read
 from sceKernelGetCompiledSdkVersion (jbe 0x07ffffff at 0x14ac8 in 0x14aa0). The
@@ -129,13 +166,30 @@ value planted.
 Every arm's run has the same floor, syscalls, stub calls and end.
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-112,
-ABI-125, ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ABI-125, ABI-31, ABI-38, ABI-5, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x14b2d
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x14b10
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14ac8
+.It
+param 0 (seconds): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x14ae3; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x14ae3; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x14ae3
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 1 integer
+argument(s), within the measured floor 1 .. ceiling 1, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x14ab2
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: the
 conversion read in its code, ABI-130.

@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceKernelReadTsc
-.Nd "not described"
+.Nd "Reads the processor's time-stamp counter with rdtsc and returns it as one 64-bit value, the high half from edx and the low half from eax"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -15,12 +15,16 @@ NID
 .Sy "-2IRUCO--PM" .
 .Sh SYNOPSIS
 .In orbis/libkernel.h
-.Ft "int64_t"
-.Fn sceKernelReadTsc "void"
+.Ft "uint64_t"
+.Fn sceKernelReadTsc
 .Sh DESCRIPTION
-Not described.
+Reads the processor's time-stamp counter with rdtsc and returns it as one 64-bit
+value, the high half from edx and the low half from eax.
+.Pp
+The arguments are not known.
 .Sh RETURN VALUES
 The return value is 64 bits wide.
+The current value of the time-stamp counter.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -39,12 +43,21 @@ links.
 .Bl -bullet
 .It
 sceKernelReadTsc \(em NID -2IRUCO--PM.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
 arity ceiling 0 \(em 15 call site(s) in 8 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 15 call site(s):
+libSceNpMatching2.sprx:fn_f4d0:0xf4de,
+libSceNpSessionSignaling.sprx:fn_ab00:0xab0e,
+libSceNpSignaling.sprx:fn_a2a0:0xa2ae, libSceRudp.sprx:fn_4690:0x46b0,
+libSceRudp.sprx:fn_4690:0x46bc, libSceVideoOutSecondary.sprx:fn_1510:0x1592,
+libSceVideoOutSecondary.sprx:fn_15c0:0x15f5,
+libSceVideoRecording.sprx:fn_17f0:0x1906, libSceVrTracker.sprx:fn_65c0:0x65d1,
+libSceVrTracker.sprx:fn_a5cb0:0xa5d05, libSceVrTracker.sprx:fn_a8650:0xa866f,
+libSceVrTracker.sprx:fn_a8b00:0xa8b29, libSceVrTracker.sprx:fn_a8bc0:0xa8bdc,
+libSceVrTracker.sprx:fn_a8c40:0xa8c65,
+libSceWebKit2Secure.sprx:fn_ec15a0:0xec15bc.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -60,14 +73,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 19 call site(s) in 10 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 19 call site(s) in 10 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 19 call site(s) in 11 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -77,37 +99,24 @@ the first 5 instruction(s) / 12 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 19 call site(s) in 11 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+return width held to: most callers read rax at 64 bits (29 call site(s) of
+system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the
+run reached follows a 64-bit write by the function's own code (ABI-18).
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int64_t: most callers read rax at 64 bits (29 call site(s) of system
-modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run
-reached follows a 64-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+not established \(em arity: the run returned without a use of any integer
+argument register, so nothing was established in either direction: arity
+unknown, which is a result, and not arity zero
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: No parameter is declared, and that is deliberate: this prototype has
+UNSPECIFIED arguments and claims nothing about them.
+It is not (void), which would claim there are none.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x1a698
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x1a690
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x1a698
 .El

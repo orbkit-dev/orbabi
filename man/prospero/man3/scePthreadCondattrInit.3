@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm scePthreadCondattrInit
-.Nd "not described"
+.Nd "Creates a condition variable attributes object"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,25 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadCondattrInit "void *"
+.Fn scePthreadCondattrInit "pthread_condattr_t *attr"
 .Sh DESCRIPTION
-Not described.
+Creates a condition variable attributes object.
+The function calls pthread_condattr_init with its arguments unchanged.
+The function converts an error number to an SCE error code.
+.Bl -tag -width Ds
+.It Fa "attr"
+Receives the attributes object.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x8002000C"
+There is no memory for the object.
+.El
 .Sh SEE ALSO
 .Xr pthread_condattr_init 3
 .Pp
@@ -42,7 +53,6 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadCondattrInit \(em NID m5-2bsNfv7s.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -51,8 +61,27 @@ arity floor 1 \(em the callee itself at 0x13d40.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 28 call site(s) in 6 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 28 call site(s):
+libSceAvSetting.sprx:fn_10ab0:0x10b92, libSceVdecsw.sprx:fn_3be0:0x3c90,
+libSceVdecsw.sprx:fn_3be0:0x3d2d, libSceVdecsw.sprx:fn_3be0:0x3d7b,
+libSceVdecsw.sprx:fn_3be0:0x3dc9, libSceVdecsw.sprx:fn_3be0:0x3e17,
+libSceVdecsw.sprx:fn_3be0:0x3e65, libSceVdecsw.sprx:fn_3be0:0x3eb3,
+libSceVdecsw.sprx:fn_3be0:0x3efd,
+libSceVideoNativeExtEssential.sprx:fn_13200:0x13385,
+libSceVideodec.sprx:fn_700:0x7ad, libSceVideodec.sprx:fn_700:0x847,
+libSceVideodec.sprx:fn_700:0x892, libSceVideodec.sprx:fn_700:0x8dd,
+libSceVideodec.sprx:fn_700:0x928, libSceVideodec.sprx:fn_700:0x976,
+libSceVideodec.sprx:fn_700:0x9c4, libSceVideodec.sprx:fn_700:0xa0e,
+libSceVideodec2.sprx:fn_4820:0x48d0, libSceVideodec2.sprx:fn_4820:0x496d,
+libSceVideodec2.sprx:fn_4820:0x49bb, libSceVideodec2.sprx:fn_4820:0x4a09,
+libSceVideodec2.sprx:fn_4820:0x4a57, libSceVideodec2.sprx:fn_4820:0x4aa5,
+libSceVideodec2.sprx:fn_4820:0x4af3, libSceVideodec2.sprx:fn_4820:0x4b3d,
+libSceVoice.sprx:fn_a820:0xa877, libSceVoice.sprx:fn_11ee0:0x11f37.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,14 +97,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 31 call site(s) in 6 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 31 call site(s) in 6 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 31 call site(s) in 6 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -85,39 +123,36 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 31 call site(s) in 6 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (42 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (42 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret
+the run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x13d55
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x13d44
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x13d4f
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x13d44
+.It
+param 0 (attr): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x13d44; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x13d44; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x13d44
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 1 integer
+argument(s), within the measured floor 1 .. ceiling 1, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x13d44
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

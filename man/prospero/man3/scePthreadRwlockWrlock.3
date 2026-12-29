@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm scePthreadRwlockWrlock
-.Nd "not described"
+.Nd "Locks the read-write lock *rwlock for writing and waits without a time limit until it is free"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,26 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadRwlockWrlock "void *"
+.Fn scePthreadRwlockWrlock "void **rwlock"
 .Sh DESCRIPTION
-Not described.
+Locks the read-write lock *rwlock for writing and waits without a time limit
+until it is free.
+When *rwlock is NULL, the function creates the lock first.
+It converts a failure to an SCE error code.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
+An error of the kernel during the wait comes back as 0x80020000 + the error
+number.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020016"
+*rwlock is 1.
+.It Bq Er "0x8002000C"
+*rwlock is NULL and there is no memory for the new lock.
+.El
 .Sh SEE ALSO
 .Xr pthread_rwlock_wrlock 3
 .Pp
@@ -42,7 +54,6 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadRwlockWrlock \(em NID mqdNorrB+gI.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -51,8 +62,14 @@ arity floor 1 \(em the callee itself at 0x14500.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 3 call site(s) in 3 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 3 call site(s):
+libSceRemoteplay.sprx:fn_2dd0:0x2e15, libSceSharePlay.sprx:fn_1480:0x14c5,
+libSceSocialScreen.sprx:fn_a00:0xa40.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,14 +85,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 3 call site(s) in 3 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 3 call site(s) in 3 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 3 call site(s) in 3 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -85,32 +111,31 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 3 call site(s) in 3 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+return width held to: most callers read rax at 32 bits (27 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28).
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (27 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
+not established \(em end: the run did not return: it ended fault at 0xaf80.
+Nothing past that point was reached, so every absence below is also bounded by
+where the run stopped
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x1450f
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14504
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x14509
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0xb1e2
+.It
+param 0 (rwlock): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x14504; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x14504
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

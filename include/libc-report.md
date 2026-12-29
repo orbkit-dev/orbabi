@@ -8,7 +8,7 @@ WARNING: "Agrees" means no measured fact contradicts the page. A fact nothing me
 
 Trees: FreeBSD 11 @ 5ed7eb0d97ba, FreeBSD 9 @ 4e26149e5c0c.
 
-489 exports: 343 agree with every tree that has a page, 0 disagree with at least one, 146 have no page in any tree.
+1084 exports: 343 agree with every tree that has a page, 0 disagree with at least one, 741 have no page in any tree.
 
 ## Where the libc exports differ from FreeBSD 11
 
@@ -134,9 +134,3593 @@ None.
 - FreeBSD 11 @ 5ed7eb0d97ba: no manual page
 - FreeBSD 9 @ 4e26149e5c0c: no manual page
 
+## libSceNpManager
+
+121 exports without the sce prefix, measured in `libSceNpManager/core.json` (libSceNpManager.sprx from /system/common/lib/libSceNpManager.sprx, firmware 11.00).
+
+### `_ZN3sce2np10NpOnlineId13GetNpOnlineIdERKNS0_4UserEP13SceNpOnlineId`
+
+- NID `o1azI8TGjbc`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineId13GetNpOnlineIdERKNS0_4UserEPS1_`
+
+- NID `1GRQfw+bhcE`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineId16SetNpOnlineIdStrEPKc`
+
+- NID `Icc9+aRUQfQ`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineId5ClearEv`
+
+- NID `-QlrD62pWME`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdC1ERK13SceNpOnlineId`
+
+- NID `oGASj6Qjq7M`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdC1ERKS1_`
+
+- NID `dgSWiLGbjuY`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdC1Ev`
+
+- NID `YYfLHMi0+2M`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdC2ERK13SceNpOnlineId`
+
+- NID `mt2Be6qsnsw`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdC2ERKS1_`
+
+- NID `gPux+0B5N9I`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdC2Ev`
+
+- NID `gBeifc27nO4`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdD0Ev`
+
+- NID `kUsK6ZtqofM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdD1Ev`
+
+- NID `UyUHeYA21sg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np10NpOnlineIdD2Ev`
+
+- NID `YcMKsqoMBtg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np11NpHttpTrans13GetResultCodeEPNS0_6HandleE`
+
+- NID `7I2lZS0DRjA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np11NpHttpTrans21SetRequestAccessTokenEPNS0_6HandleE`
+
+- NID `WoaqjY1ccEo`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np11NpHttpTrans24BuildAuthorizationHeaderERKNS0_13NpAccessTokenEPcm`
+
+- NID `mCqfLfIWWuo`; measured: integer floor 3, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np11NpHttpTransC2EP16SceNpAllocatorEx`
+
+- NID `JDYbbgccPDE`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np11NpHttpTransD0Ev`
+
+- NID `Yd7V7lM4bSA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np11NpHttpTransD1Ev`
+
+- NID `7OiI1ObT1QU`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np11NpHttpTransD2Ev`
+
+- NID `D5qJmwMlccI`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpHttpClient4InitEii`
+
+- NID `CvGog64+vCk`; measured: integer floor 3, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpHttpClientC1EP16SceNpAllocatorEx`
+
+- NID `QvqOkNK5ThU`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpHttpClientC2EP16SceNpAllocatorEx`
+
+- NID `t+T8UG8jats`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpHttpClientD0Ev`
+
+- NID `FjbLZy95ts4`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpHttpClientD1Ev`
+
+- NID `kR3ed2pAvV8`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpHttpClientD2Ev`
+
+- NID `9Uew6b9Pp8U`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleToken5ClearEv`
+
+- NID `zAvqfrR2f7c`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleTokenC1ERKS1_`
+
+- NID `xQM94RIreRc`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleTokenC1Ev`
+
+- NID `j6oWzyuDal4`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleTokenC2ERKS1_`
+
+- NID `oDMQ96CSgKE`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleTokenC2Ev`
+
+- NID `+3JWTVP4NUc`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleTokenD0Ev`
+
+- NID `SyxdUakD7HU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleTokenD1Ev`
+
+- NID `+fA-tpNvZNg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np12NpTitleTokenD2Ev`
+
+- NID `43B0VnF0P7E`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessToken14GetAccessTokenEPNS0_6HandleERKNS0_4UserEPS1_`
+
+- NID `jjpTY0fRA44`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessToken5ClearEv`
+
+- NID `Y5eglu1FrsE`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenC1ERK16SceNpAccessToken`
+
+- NID `FMoSUe3Uac4`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenC1ERKS1_`
+
+- NID `MwAYknEWfAU`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenC1Ev`
+
+- NID `h8d3tfMiyhc`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenC2ERK16SceNpAccessToken`
+
+- NID `h0EenX2eWyA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenC2ERKS1_`
+
+- NID `CNJoUbqVaFc`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenC2Ev`
+
+- NID `2lzWy2xmnhY`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenD0Ev`
+
+- NID `SFZYbH7eOnk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenD1Ev`
+
+- NID `0SfP+1+7aB4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np13NpAccessTokenD2Ev`
+
+- NID `u9tBiSNnvn8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client10EndRequestEii`
+
+- NID `D3ucpMtsmEw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client11InitServiceEi`
+
+- NID `tpXVNSFwJRs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client11TermServiceEi`
+
+- NID `UvDQq9+QMuI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client11WaitRequestEiij`
+
+- NID `huJ-2GzzNXs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client12AbortRequestEii`
+
+- NID `EPEUMPT+9XI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client12BeginRequestEii`
+
+- NID `HhtuEAftVvk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client13CreateRequestEimPKvPi`
+
+- NID `t5cZhzOEeDM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client13DeleteRequestEii`
+
+- NID `aFpR2VzmSqA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client13GetIpmiClientEv`
+
+- NID `hKTdrR1+dN0`; measured: integer floor -, ceiling 0; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client13PollEventFlagEijmjPm`
+
+- NID `ZDocIq+2jbI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np3ipc14service_client14PollEventQueueEiPvm`
+
+- NID `fs2BaxmsAZg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpId5ClearEv`
+
+- NID `HSh8IJaDD7o`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdC1ERK7SceNpId`
+
+- NID `6WTgpKqUxRo`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdC1ERKS1_`
+
+- NID `SuCCD+AZwCc`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdC1Ev`
+
+- NID `YU-PxwZq21U`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdC2ERK7SceNpId`
+
+- NID `ZHZ6QZ8xHLE`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdC2ERKS1_`
+
+- NID `qBlMzJbMa7c`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdC2Ev`
+
+- NID `OIdCMA7vGHA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdD0Ev`
+
+- NID `lUXyFGSFXKo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdD1Ev`
+
+- NID `WcfJXQ2NFP4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4NpIdD2Ev`
+
+- NID `ya+s8zGxVQQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4User5ClearEv`
+
+- NID `GtMgx4YcBuo`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4User7GetUserEiPS1_`
+
+- NID `bwwspVgS4hQ`; measured: integer floor 2, ceiling 2; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserC1ERKS1_`
+
+- NID `rgtbpTzx0RA`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserC1Ei`
+
+- NID `Z4wnPrd9jIE`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserC1Ev`
+
+- NID `S7Afe0llsL8`; measured: integer floor 1, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserC2ERKS1_`
+
+- NID `YvL0D8Vg6VM`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserC2Ei`
+
+- NID `i2KGykoRA-4`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserC2Ev`
+
+- NID `F-AkFa9cABI`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserD0Ev`
+
+- NID `HhKQodH164k`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserD1Ev`
+
+- NID `gQFyT9aIsOk`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np4UserD2Ev`
+
+- NID `itBuc3IIDaY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np8NpTicket5ClearEv`
+
+- NID `BI3Wo2RpVmA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np8NpTicketD0Ev`
+
+- NID `KjXpVcQXaYc`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np8NpTicketD1Ev`
+
+- NID `AIMCjPPVWZM`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2np8NpTicketD2Ev`
+
+- NID `JL4zz6ehIWE`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npeqERK13SceNpOnlineIdRKNS0_10NpOnlineIdE`
+
+- NID `-WGPScpDMWA`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npeqERKNS0_10NpOnlineIdERK13SceNpOnlineId`
+
+- NID `m3jEtGAP9jE`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npeqERKNS0_10NpOnlineIdES3_`
+
+- NID `KGitZXuSY7U`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npeqERKNS0_4UserERKi`
+
+- NID `0qjYM9bp5vs`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npeqERKNS0_4UserES3_`
+
+- NID `-BgzebSMaVY`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npneERK13SceNpOnlineIdRKNS0_10NpOnlineIdE`
+
+- NID `-lWtMfBycrg`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npneERKNS0_10NpOnlineIdERK13SceNpOnlineId`
+
+- NID `d-nucrQRJZg`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npneERKNS0_10NpOnlineIdES3_`
+
+- NID `pt8E9JYqZm4`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npneERKNS0_4UserERKi`
+
+- NID `XlGEzCqlHpI`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZN3sce2npneERKNS0_4UserES3_`
+
+- NID `ta8lASAxro4`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np10NpOnlineId7IsEmptyEv`
+
+- NID `IIBBieYYH6M`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np12NpTitleToken6GetStrEv`
+
+- NID `lDCWWROsrEg`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np13NpAccessToken7IsEmptyEv`
+
+- NID `2lvOARTF5x0`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np4User10IsLoggedInEv`
+
+- NID `noJm52uLN00`; measured: integer floor 1, ceiling 1; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np4User12GetAccountIdEPm`
+
+- NID `f2K8i7KU20k`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np4User12HasAccountIdEPb`
+
+- NID `2hiV0v27kcY`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np4User25GetAccountIdFromRegistoryEPm`
+
+- NID `GZ2YtnlAzH4`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np4User7IsEmptyEv`
+
+- NID `IyT41iG8Ync`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np4User7IsGuestEv`
+
+- NID `JwpT2LYSxrg`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np4User9GetUserIdEv`
+
+- NID `td8GJFROaEA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np8NpTicket13GetTicketDataEv`
+
+- NID `ox2Ie98lPAQ`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZNK3sce2np8NpTicket13GetTicketSizeEv`
+
+- NID `fs1TCWwTYCA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZThn16_N3sce2np11NpHttpTransD0Ev`
+
+- NID `i80IWKzGrCE`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZThn16_N3sce2np11NpHttpTransD1Ev`
+
+- NID `rbsJZPsEjN8`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZThn8_N3sce2np11NpHttpTransD0Ev`
+
+- NID `YudSGKQqqnI`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_ZThn8_N3sce2np11NpHttpTransD1Ev`
+
+- NID `mHE2Hk9Ki80`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpIpcCreateMemoryFromKernel`
+
+- NID `pHLjntY0psg`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpIpcCreateMemoryFromPool`
+
+- NID `UdhQmx64-uM`; measured: integer floor 3, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpIpcDestroyMemory`
+
+- NID `hyuye+88uPo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpIpcFreeImpl`
+
+- NID `VY8Xji9cAFA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpIpcGetNpMemAllocator`
+
+- NID `V38nfJwXYhg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpIpcMallocImpl`
+
+- NID `VBZtcFn7+aY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpIpcReallocImpl`
+
+- NID `TyACAxDH3Uw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpManagerCreateMemoryFromKernel`
+
+- NID `fHGhS3uP52k`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpManagerCreateMemoryFromPool`
+
+- NID `v8+25H9WIX4`; measured: integer floor 3, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpManagerDestroyMemory`
+
+- NID `4uhgVNAqiag`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpManagerFreeImpl`
+
+- NID `8JX-S2ADen4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpManagerGetNpMemAllocator`
+
+- NID `ukEeOizCkIU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpManagerMallocImpl`
+
+- NID `p0TfCdPEcsk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `_sceNpManagerReallocImpl`
+
+- NID `PIYEFT1iG0Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+## libScePigletv2VSH
+
+302 exports without the sce prefix, measured in `libScePigletv2VSH/core.json` (libScePigletv2VSH.sprx from /system/common/lib/libScePigletv2VSH.sprx, firmware 11.00).
+
+### `_OrbisTextureImage2DCanvas`
+
+- NID `B62IAjtQimk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglBindAPI`
+
+- NID `yCo3HzKQSts`; measured: integer floor 1, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglBindTexImage`
+
+- NID `EdefUaKYEPE`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglChooseConfig`
+
+- NID `fesoNJCZpSA`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglCopyBuffers`
+
+- NID `rP9VyAtSJ08`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglCreateContext`
+
+- NID `0oZKK6QmW-k`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglCreatePbufferFromClientBuffer`
+
+- NID `RqcWVDCXZcY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglCreatePbufferSurface`
+
+- NID `GGIG9nj2zXk`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglCreatePixmapSurface`
+
+- NID `tcVQcBMJato`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglCreateWindowSurface`
+
+- NID `PSqt1KLK7o0`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglDestroyContext`
+
+- NID `vrBLBaiUr5g`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglDestroySurface`
+
+- NID `9TB8RLYXg+g`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetConfigAttrib`
+
+- NID `5O92iRi6Hk4`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetConfigs`
+
+- NID `xg5Kn1Zto4k`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetCurrentContext`
+
+- NID `7Nm1o42CbJ8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetCurrentDisplay`
+
+- NID `13Y3oJ7jRHQ`; measured: integer floor -, ceiling 4; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetCurrentSurface`
+
+- NID `LP5RvgCb3AA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetDisplay`
+
+- NID `Z7pNCsK2dAs`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetError`
+
+- NID `Pu5Yd9+FY9Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglGetProcAddress`
+
+- NID `1Ml5nNkeImU`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglInitialize`
+
+- NID `KJmeNzmA6UM`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglMakeCurrent`
+
+- NID `D947DWfj9tY`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglQueryAPI`
+
+- NID `GpgGEmVl9Ck`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglQueryContext`
+
+- NID `6CQ7RFmBjnQ`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglQueryString`
+
+- NID `mwSvDt0dHF8`; measured: integer floor 1, ceiling 2; float ceiling 0; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglQuerySurface`
+
+- NID `SR9U4-+eibc`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglReleaseTexImage`
+
+- NID `UEiVB1s+wBw`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglReleaseThread`
+
+- NID `mNDMTLdRYR8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglSurfaceAttrib`
+
+- NID `0cZxCTXvyPs`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglSwapBuffers`
+
+- NID `51YpII41z34`; measured: integer floor 1, ceiling 4; float ceiling 0; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglSwapInterval`
+
+- NID `1h8m1KuIR9o`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglTerminate`
+
+- NID `ConU-nXswn8`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglWaitClient`
+
+- NID `Q6OKS0BRf0A`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglWaitGL`
+
+- NID `xf-XRFu56-8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `eglWaitNative`
+
+- NID `hGmiwXj3cKU`; measured: integer floor 1, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glActiveTexture`
+
+- NID `y20mWUHGzj8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glAttachShader`
+
+- NID `uVdONJ4yNrc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBeginQuery`
+
+- NID `CNx0ylkWoCg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBeginQueryEXT`
+
+- NID `UkvXd2jt++I`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBeginTransformFeedback`
+
+- NID `2w3bo8DF4vM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindAttribLocation`
+
+- NID `lY7qdFGr0go`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindBuffer`
+
+- NID `nl8lQxwAceM`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindBufferBase`
+
+- NID `UFb4eVjw-Sw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindBufferRange`
+
+- NID `v3Qv1I3P7x4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindFramebuffer`
+
+- NID `vWkaB9NZpGA`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindRenderbuffer`
+
+- NID `lGJTnZqchvA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindSampler`
+
+- NID `9G2LYp3FlE4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindTexture`
+
+- NID `I9IXZ61WkD0`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindTransformFeedback`
+
+- NID `5a4nrywbfZc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBindVertexArray`
+
+- NID `f8f0+hYyOb0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBlendColor`
+
+- NID `ey9N5U-C0hw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBlendEquation`
+
+- NID `HFIXBmlQmXI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBlendEquationSeparate`
+
+- NID `3yQipX6ypKM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBlendFunc`
+
+- NID `39BK09X7zLY`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBlendFuncSeparate`
+
+- NID `En8ghzCM0HM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBlitFramebuffer`
+
+- NID `M27ezF1iANs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBufferData`
+
+- NID `hKN5OJIT5ko`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glBufferSubData`
+
+- NID `9rH9n8530IU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCheckFramebufferStatus`
+
+- NID `-HAzeV7vL-Q`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClear`
+
+- NID `KOJ4+zzhpAg`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClearBufferfi`
+
+- NID `J06J7hH+9bs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClearBufferfv`
+
+- NID `g-C5shOvH1Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClearBufferiv`
+
+- NID `Untg89NcROM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClearBufferuiv`
+
+- NID `5CL3pzRNzJ4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClearColor`
+
+- NID `Pkhe5Qcq++0`; measured: integer floor -, ceiling 1; float ceiling 4; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClearDepthf`
+
+- NID `s5sv2KhvlxE`; measured: integer floor -, ceiling 1; float ceiling 1; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClearStencil`
+
+- NID `QBcAfwrr094`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glClientWaitSync`
+
+- NID `UKSkPc4YLt8`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glColorMask`
+
+- NID `XQZkyJMxI18`; measured: integer floor -, ceiling 4; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCompileShader`
+
+- NID `zyebgmQUnWY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCompressedTexImage2D`
+
+- NID `KZ0xIC-Ev2c`; measured: integer floor 1, ceiling -; float ceiling 0; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCompressedTexImage3D`
+
+- NID `AoKQpye80kU`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCompressedTexSubImage2D`
+
+- NID `XZB2-9dSghM`; measured: integer floor 2, ceiling -; float ceiling 0; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCompressedTexSubImage3D`
+
+- NID `igpSrATXmAY`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCopyBufferSubData`
+
+- NID `l1PatT2jaok`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCopyTexImage2D`
+
+- NID `yyJshE4eV3U`; measured: integer floor 3, ceiling -; float ceiling 0; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCopyTexSubImage2D`
+
+- NID `MnlqH3VAJxU`; measured: integer floor -, ceiling -; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCopyTexSubImage3D`
+
+- NID `piWdZNlOTLo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCreateProgram`
+
+- NID `q0iQ6QttHjQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCreateShader`
+
+- NID `0TyJ6AxRs5w`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glCullFace`
+
+- NID `bUxXBzkgul0`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteBuffers`
+
+- NID `mPRFA5CE48g`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteFramebuffers`
+
+- NID `3xsE3RDNnQw`; measured: integer floor -, ceiling -; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteProgram`
+
+- NID `oOigDJBsN2c`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteQueries`
+
+- NID `OHKoGVZ7xKA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteQueriesEXT`
+
+- NID `d38bTmxILUQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteRenderbuffers`
+
+- NID `CWnGG3DOIt8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteSamplers`
+
+- NID `dI1Y-XIAEqU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteShader`
+
+- NID `r5IsX1dPwUk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteSync`
+
+- NID `eelf17HNGa4`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteTextures`
+
+- NID `tZ1lckB5o2A`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteTransformFeedbacks`
+
+- NID `uUjwGu7aZuU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDeleteVertexArrays`
+
+- NID `En+dYUM8u7U`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDepthFunc`
+
+- NID `FyhlwO6-+sM`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDepthMask`
+
+- NID `aN1B2MP3kLU`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDepthRangef`
+
+- NID `B-mNueVFgAw`; measured: integer floor -, ceiling 1; float ceiling 2; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDetachShader`
+
+- NID `RJtXkpCVfmA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDisable`
+
+- NID `pwl29nuNnqI`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDisableVertexAttribArray`
+
+- NID `BpP68iXiK5I`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawArrays`
+
+- NID `19N0joauSsE`; measured: integer floor -, ceiling 3; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawArraysInstanced`
+
+- NID `XS1XH14cemc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawArraysInstancedEXT`
+
+- NID `F35Uj-GMte0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawBuffers`
+
+- NID `GrLInwUuV2k`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawElements`
+
+- NID `Xe-vzCJeV3Y`; measured: integer floor -, ceiling 4; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawElementsInstanced`
+
+- NID `5I0ZSvxhRmc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawElementsInstancedEXT`
+
+- NID `3Ns42AD8UGI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glDrawRangeElements`
+
+- NID `camy5cvmZII`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glEnable`
+
+- NID `TIdn+yGbJlo`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glEnableVertexAttribArray`
+
+- NID `sA3IshgN8u8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glEndQuery`
+
+- NID `wA0LYGRV2KQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glEndQueryEXT`
+
+- NID `U6+U2AYUe7Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glEndTransformFeedback`
+
+- NID `1ELoOr5IBlM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFenceSync`
+
+- NID `PdWicphhWgg`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFinish`
+
+- NID `APjMbicny1Q`; measured: integer floor -, ceiling 0; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFlush`
+
+- NID `VPgPm-9j054`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFlushMappedBufferRange`
+
+- NID `wGn8sX26Fds`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFramebufferRenderbuffer`
+
+- NID `YjT8GrH5bsM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFramebufferTexture2D`
+
+- NID `326-26W1Ht4`; measured: integer floor -, ceiling 5; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFramebufferTextureLayer`
+
+- NID `NHxpE45ygfQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glFrontFace`
+
+- NID `4Pd54jvwVhY`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenBuffers`
+
+- NID `4p8IUn5CM0I`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenFramebuffers`
+
+- NID `6OfeCf-u4bg`; measured: integer floor -, ceiling -; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenQueries`
+
+- NID `h0slGrL6pBs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenQueriesEXT`
+
+- NID `R+lZMziFVTQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenRenderbuffers`
+
+- NID `ZggLwqNsGIk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenSamplers`
+
+- NID `B3wg5t9bCdk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenTextures`
+
+- NID `OR6-CZL+oOw`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenTransformFeedbacks`
+
+- NID `+mwnHP7Lou8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenVertexArrays`
+
+- NID `Ai5yrljUSjI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGenerateMipmap`
+
+- NID `nmUsbuL3Rc0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetActiveAttrib`
+
+- NID `kF-yS5OChO8`; measured: integer floor -, ceiling -; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetActiveUniform`
+
+- NID `tY7yQOR9-8s`; measured: integer floor -, ceiling -; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetActiveUniformBlockName`
+
+- NID `KDPOldWSEtc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetActiveUniformBlockiv`
+
+- NID `-+8sSDc61uU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetActiveUniformsiv`
+
+- NID `Os1rxlZYt-Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetAttachedShaders`
+
+- NID `Bc3rL5ELD-A`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetAttribLocation`
+
+- NID `beY9ZJv5-dU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetBooleanv`
+
+- NID `tm+Ktm7aelA`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetBufferParameteri64v`
+
+- NID `5T6TphmcgVQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetBufferParameteriv`
+
+- NID `TgsW7eXEdpA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetBufferPointerv`
+
+- NID `D0n924iO0Yw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetError`
+
+- NID `uyjjXGqy-Ek`; measured: integer floor -, ceiling 0; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetFloatv`
+
+- NID `Gfzd1R86ep8`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetFragDataLocation`
+
+- NID `wGe2stW-CTw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetFramebufferAttachmentParameteriv`
+
+- NID `sw2+TzZR71g`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetInteger64i_v`
+
+- NID `R3grMrGyJho`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetInteger64v`
+
+- NID `4e-JjxDUlb8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetIntegeri_v`
+
+- NID `gTD5beqJ81U`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetIntegerv`
+
+- NID `-CyF1XyqmaQ`; measured: integer floor -, ceiling 4; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetInternalformativ`
+
+- NID `56f34U0xe8c`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetProgramBinary`
+
+- NID `1p5uDHGLvd4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetProgramInfoLog`
+
+- NID `uVoPGNUyeZU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetProgramiv`
+
+- NID `m-7cQfah6KY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetQueryObjecti64vEXT`
+
+- NID `zyTMmUiR2tQ`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetQueryObjectivEXT`
+
+- NID `CqW1XfJDqNs`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetQueryObjectui64vEXT`
+
+- NID `WIGwUmVdp+Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetQueryObjectuiv`
+
+- NID `rJWnDO35mR8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetQueryObjectuivEXT`
+
+- NID `go0QBZdmPKk`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetQueryiv`
+
+- NID `yiOOLA2vkLA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetRenderbufferParameteriv`
+
+- NID `jzjrS8gGNdY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetSamplerParameterfv`
+
+- NID `CWOI5J2vrQo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetSamplerParameteriv`
+
+- NID `r-OiMbqJuEQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetShaderInfoLog`
+
+- NID `Yo4iw4JYCTI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetShaderPrecisionFormat`
+
+- NID `DRwo4pgCHKk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetShaderSource`
+
+- NID `2-+fJU7sdx8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetShaderiv`
+
+- NID `sfRsq9Yq2Y8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetString`
+
+- NID `xqbiS7PMrSE`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetStringi`
+
+- NID `OOI5nqLihBw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetSynciv`
+
+- NID `j1qEC6CZgpQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetTexParameterfv`
+
+- NID `mPN01lKHg0g`; measured: integer floor -, ceiling 3; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetTexParameteriv`
+
+- NID `Vov9fE6FD1c`; measured: integer floor -, ceiling 3; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetTransformFeedbackVarying`
+
+- NID `5dfVNhCZFxE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetUniformBlockIndex`
+
+- NID `MyyhVXryovc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetUniformIndices`
+
+- NID `Ok3Hu4DWmpU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetUniformLocation`
+
+- NID `UMeDmpCpF40`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetUniformfv`
+
+- NID `q3nWOTJHIM4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetUniformiv`
+
+- NID `ArYdZGEUW8w`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetUniformuiv`
+
+- NID `C3vniWm8dNw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetVertexAttribIiv`
+
+- NID `x8npgO9yaNE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetVertexAttribIuiv`
+
+- NID `LVLwSxJwwnw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetVertexAttribPointerv`
+
+- NID `ffv6I7TFVP4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetVertexAttribfv`
+
+- NID `yyAMU7O65qY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glGetVertexAttribiv`
+
+- NID `gaFx7Axnsuo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glHint`
+
+- NID `SCdKl+0EnuQ`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glInsertEventMarkerColorSCE`
+
+- NID `YdGQOl6bp50`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glInsertEventMarkerEXT`
+
+- NID `w2aPcrilqmg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glInvalidateFramebuffer`
+
+- NID `I+2QnmhN3xc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glInvalidateSubFramebuffer`
+
+- NID `+caGEFeVZd8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsBuffer`
+
+- NID `nd-xdRd4+BU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsEnabled`
+
+- NID `Cu07x4fIYO0`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsFramebuffer`
+
+- NID `S7VZWmI1u04`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsProgram`
+
+- NID `1hulS01us-4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsQuery`
+
+- NID `Ads7t69vHBk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsQueryEXT`
+
+- NID `5HIn4jxKwu8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsRenderbuffer`
+
+- NID `fVpuh+UJ4Qo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsSampler`
+
+- NID `SOMZ080N0wA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsShader`
+
+- NID `g-XVEn-57y8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsSync`
+
+- NID `2m41tMRyPpc`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsTexture`
+
+- NID `p8hjICuQP74`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsTransformFeedback`
+
+- NID `VBNYE1MPf4I`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glIsVertexArray`
+
+- NID `G2U3S-VCv-c`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glLineWidth`
+
+- NID `nMoFUeBjzrU`; measured: integer floor -, ceiling 1; float ceiling 1; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glLinkProgram`
+
+- NID `ON26vhraMMU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glMapBufferRange`
+
+- NID `V6fVkEahkLM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glPauseTransformFeedback`
+
+- NID `VXxylRE34KU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glPigletGetShaderBinarySCE`
+
+- NID `PWEUl-4tXqg`; measured: integer floor 3, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glPixelStorei`
+
+- NID `GNZpcrnC7uE`; measured: integer floor -, ceiling 2; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glPolygonOffset`
+
+- NID `LJ9eQ5Z7Wmo`; measured: integer floor -, ceiling 1; float ceiling 2; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glPopGroupMarkerEXT`
+
+- NID `3QC1YQvFxEw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glProgramBinary`
+
+- NID `mr4YjdpfVFg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glProgramParameteri`
+
+- NID `0kYe0bK58zk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glPushGroupMarkerColorSCE`
+
+- NID `xaQHq4LK5zQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glPushGroupMarkerEXT`
+
+- NID `fo7GYqkkHBA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glQueryCounterEXT`
+
+- NID `RWc9kPMyEYU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glReadBuffer`
+
+- NID `68Xne9xAk7s`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glReadPixels`
+
+- NID `tPHxFS+55pY`; measured: integer floor -, ceiling -; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glReleaseShaderCompiler`
+
+- NID `9TZg6EG5ncM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glRenderbufferStorage`
+
+- NID `2jKVW2uBSw8`; measured: integer floor 3, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glRenderbufferStorageMultisample`
+
+- NID `4M5OQvD2uE8`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glResumeTransformFeedback`
+
+- NID `CAypDWjJScU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glSampleCoverage`
+
+- NID `LFLRtqqi4AQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glSamplerParameterf`
+
+- NID `fbiTO9gjGSE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glSamplerParameterfv`
+
+- NID `gAT2BtxphDM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glSamplerParameteri`
+
+- NID `AsueLb+3C4k`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glSamplerParameteriv`
+
+- NID `9h3QG13-rQQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glScissor`
+
+- NID `GmP2ZgUoTPo`; measured: integer floor -, ceiling 4; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glShaderBinary`
+
+- NID `yFJY7Te6ZRQ`; measured: integer floor -, ceiling 5; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glShaderSource`
+
+- NID `2PuCkkEw9eE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glStencilFunc`
+
+- NID `hZarPUiZevM`; measured: integer floor -, ceiling 3; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glStencilFuncSeparate`
+
+- NID `6z5ySLhOFQE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glStencilMask`
+
+- NID `jGo2URP56tE`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glStencilMaskSeparate`
+
+- NID `1Tw-GwQJvug`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glStencilOp`
+
+- NID `t8HI9sZ4TSM`; measured: integer floor -, ceiling 3; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glStencilOpSeparate`
+
+- NID `mTcFOuWRrhw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexImage2D`
+
+- NID `52+a3D15aw4`; measured: integer floor 4, ceiling -; float ceiling 0; not variadic; 4 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexImage3D`
+
+- NID `zJ8P2q3ZflM`; measured: integer floor 1, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexParameterf`
+
+- NID `1dtq0xFWSNU`; measured: integer floor -, ceiling 2; float ceiling 1; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexParameterfv`
+
+- NID `ehXUKUtch8M`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexParameteri`
+
+- NID `Kzbvd9G7ieE`; measured: integer floor -, ceiling 3; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexParameteriv`
+
+- NID `6e64qI81ak8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexStorage2D`
+
+- NID `LGiUQAdAxTQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexStorage2DEXT`
+
+- NID `xiH4YdjKEYc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexStorage3D`
+
+- NID `-y-tRnUpuVE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexSubImage2D`
+
+- NID `3DK2dxDedi0`; measured: integer floor 4, ceiling -; float ceiling 0; not variadic; 4 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTexSubImage3D`
+
+- NID `jCksK8VIzyE`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTextureStorage2DEXT`
+
+- NID `rTb6vWn9eL0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glTransformFeedbackVaryings`
+
+- NID `jQlQ4IR95YU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform1f`
+
+- NID `POq8+5-inHY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform1fv`
+
+- NID `Dn1NY1xs7Zw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform1i`
+
+- NID `hR59aDWzHPw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform1iv`
+
+- NID `DqJyaSqqTng`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform1ui`
+
+- NID `XkZ7aJ4mICw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform1uiv`
+
+- NID `4vHxgXZ9HV8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform2f`
+
+- NID `e5HOpV5feq8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform2fv`
+
+- NID `U6zCblLII4w`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform2i`
+
+- NID `qC8BIIGtfNk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform2iv`
+
+- NID `416vjcKYsfo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform2ui`
+
+- NID `-4nCkJB-Wpk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform2uiv`
+
+- NID `GE+2k2MFilI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform3f`
+
+- NID `I82nyOgGKjY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform3fv`
+
+- NID `4hwL0vHb1Jw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform3i`
+
+- NID `zmymoDNsdKM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform3iv`
+
+- NID `vdV5zDWJ9Q8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform3ui`
+
+- NID `rP1Z5VoDsWw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform3uiv`
+
+- NID `RUbJ1HDWEHs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform4f`
+
+- NID `H8Dp8lwh8QQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform4fv`
+
+- NID `tZSQ+VFbsxE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform4i`
+
+- NID `YWItHEulIAI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform4iv`
+
+- NID `WS+7Pxb5gNg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform4ui`
+
+- NID `aOKKRhOYzyU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniform4uiv`
+
+- NID `Dm9kHKVv-GI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformBlockBinding`
+
+- NID `qSbpBon7f2s`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix2fv`
+
+- NID `oaqISo2f6rk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix2x3fv`
+
+- NID `3DtWT550eGM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix2x4fv`
+
+- NID `kOZTCBZCk4g`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix3fv`
+
+- NID `7w09iXWXQZc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix3x2fv`
+
+- NID `4MR1gw+ffTs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix3x4fv`
+
+- NID `b-YdE60Z8tw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix4fv`
+
+- NID `v8-KyLvjWKw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix4x2fv`
+
+- NID `6II7YIgxbSU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUniformMatrix4x3fv`
+
+- NID `rD1uDD2rEso`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUnmapBuffer`
+
+- NID `1hAznJNzbI8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glUseProgram`
+
+- NID `ADsMyXKjHVo`; measured: integer floor -, ceiling 1; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glValidateProgram`
+
+- NID `Yymje0BT12Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib1f`
+
+- NID `vSCc5IpzQ-w`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib1fv`
+
+- NID `syWd-JCitpo`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib2f`
+
+- NID `JEt20zWYCIE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib2fv`
+
+- NID `tqnmnBCbNZI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib3f`
+
+- NID `SOZzgxqVHIY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib3fv`
+
+- NID `qU9JeLiphww`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib4f`
+
+- NID `ub4yceOLlbQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttrib4fv`
+
+- NID `Ig0Ts6ju8rQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribDivisor`
+
+- NID `rSW2hZt1Oo4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribDivisorEXT`
+
+- NID `KGXoebAph80`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribI4i`
+
+- NID `xMlxiPxwrAw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribI4iv`
+
+- NID `VWq4YfFcCz0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribI4ui`
+
+- NID `n79wW64CUh8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribI4uiv`
+
+- NID `rhmQ142bvvU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribIPointer`
+
+- NID `Cyw+pgg2YcI`; measured: integer floor 5, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glVertexAttribPointer`
+
+- NID `Yk0ofesYP1U`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glViewport`
+
+- NID `idWUOMHlXf0`; measured: integer floor -, ceiling 4; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `glWaitSync`
+
+- NID `Ab0R4oOE-DY`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+## libSceScreenShot
+
+1 exports without the sce prefix, measured in `libSceScreenShot/core.json` (libSceScreenShot.sprx from /system/common/lib/libSceScreenShot.sprx, firmware 11.00).
+
+### `_Z5dummyv`
+
+- NID `AS45QoYHjc4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+## libSceSsl
+
+169 exports without the sce prefix, measured in `libSceSsl/core.json` (libSceSsl.sprx from /system/common/lib/libSceSsl.sprx, firmware 11.00).
+
+### `CA_MGMT_allocCertDistinguishedName`
+
+- NID `Pgt0gg14ewU`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_certDistinguishedNameCompare`
+
+- NID `wJ5jCpkCv-c`; measured: integer floor 3, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_convertKeyBlobToPKCS8Key`
+
+- NID `Vc2tb-mWu78`; measured: integer floor 6, ceiling -; not variadic; 4 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_convertKeyDER`
+
+- NID `IizpdlgPdpU`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_convertKeyPEM`
+
+- NID `Y-5sBnpVclY`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_convertPKCS8KeyToKeyBlob`
+
+- NID `jb6LuBv9weg`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_convertProtectedPKCS8KeyToKeyBlob`
+
+- NID `ExsvtKwhWoM`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_decodeCertificate`
+
+- NID `AvoadUUK03A`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_enumAltName`
+
+- NID `S0DCFBqmhQY`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_enumCrl`
+
+- NID `Xt+SprLPiVQ`; measured: integer floor 4, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractAllCertDistinguishedName`
+
+- NID `4HzS6Vkd-uU`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractBasicConstraint`
+
+- NID `W80mmhRKtH8`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractCertASN1Name`
+
+- NID `7+F9pr5g26Q`; measured: integer floor 6, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractCertTimes`
+
+- NID `KsvuhF--f6k`; measured: integer floor 4, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractKeyBlobEx`
+
+- NID `Md+HYkCBZB4`; measured: integer floor 4, ceiling -; not variadic; 4 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractKeyBlobTypeEx`
+
+- NID `rFiChDgHkGQ`; measured: integer floor 4, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractPublicKeyInfo`
+
+- NID `9bKYzKP6kYU`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractSerialNum`
+
+- NID `xXCqbDBx6mA`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_extractSignature`
+
+- NID `xakUpzS9qv0`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_free`
+
+- NID `m7EXDQRv7NU`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_freeCertDistinguishedName`
+
+- NID `64t1HKepy1Q`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_freeCertDistinguishedNameOnStack`
+
+- NID `d7AAqdK2IDo`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_freeCertificate`
+
+- NID `PysF6pUcK-o`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_freeKeyBlob`
+
+- NID `ipLIammTj2Q`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_freeSearchDetails`
+
+- NID `C05CUtDViqU`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_getCertSignAlgoType`
+
+- NID `tq511UiaNlE`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_keyBlobToDER`
+
+- NID `1e46hRscIE8`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_keyBlobToPEM`
+
+- NID `5U2j47T1l70`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_makeKeyBlobEx`
+
+- NID `+oCOy8+4at8`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_rawVerifyOID`
+
+- NID `YMbRl6PNq5U`; measured: integer floor 6, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_reorderChain`
+
+- NID `O+JTn8Dwan8`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_returnCertificatePrints`
+
+- NID `he6CvWiX3iM`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_verifyCertWithKeyBlob`
+
+- NID `w5ZBRGN1lzY`; measured: integer floor 3, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CA_MGMT_verifySignature`
+
+- NID `5e5rj-coUv8`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_CompSubjectAltNames`
+
+- NID `FXCfp5CwcPk`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_CompSubjectAltNames2`
+
+- NID `szJ8gsZdoHE`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_CompSubjectAltNamesExact`
+
+- NID `1aewkTBcGEY`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_CompSubjectCommonName`
+
+- NID `gdWmmelQC1k`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_CompSubjectCommonName2`
+
+- NID `6Z-n6acrhTs`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_ComputeBufferHash`
+
+- NID `p12OhhUCGEE`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_GetCertTime`
+
+- NID `oNJNApmHV+M`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_addCertAuthority`
+
+- NID `N+UDju8zxtE`; measured: integer floor 4, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_addIdentity`
+
+- NID `pIZfvPaYmrs`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_addIdentityNakedKey`
+
+- NID `D6QBgLq-nlc`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_addIdentityPSK`
+
+- NID `uAHc6pgeFaQ`; measured: integer floor 3, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_addIdentityWithCertificateChain`
+
+- NID `xdxuhUkYalI`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_addTrustPoint`
+
+- NID `OcZJcxANLfw`; measured: integer floor 4, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_createStore`
+
+- NID `gu0eRZMqTu8`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_findCertBySubject`
+
+- NID `s1tJ1zBkky4`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_findIdentityByTypeFirst`
+
+- NID `4aXDehFZLDA`; measured: integer floor 3, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_findIdentityByTypeNext`
+
+- NID `K-g87UhrYQ8`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_findIdentityCertChainFirst`
+
+- NID `ULOVCAVPJE4`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_findIdentityCertChainNext`
+
+- NID `uS9P+bSWOC0`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_findPskByIdentity`
+
+- NID `k3RI-YRkW-M`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_releaseStore`
+
+- NID `AloU5nLupdU`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_traversePskListHead`
+
+- NID `gAHkf68L6+0`; measured: integer floor 6, ceiling -; not variadic; 6 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_STORE_traversePskListNext`
+
+- NID `w2CtqF+x7og`; measured: integer floor 6, ceiling -; not variadic; 5 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_VerifyCertificatePolicies`
+
+- NID `wdl-XapuxKU`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_VerifyCertificatePolicies2`
+
+- NID `BQah1z-QS-w`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_VerifyValidityTime`
+
+- NID `CAgB8oEGwsY`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_VerifyValidityTime2`
+
+- NID `3wferxuMV6Y`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_VerifyValidityTimeWithConf`
+
+- NID `UO2a3+5CCCs`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_checkCertificateIssuer`
+
+- NID `6nH53ruuckc`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_checkCertificateIssuer2`
+
+- NID `MB3EExhoaJQ`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_checkCertificateIssuerSerialNumber`
+
+- NID `sDUV9VsqJD8`; measured: integer floor 6, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_decryptRSASignature`
+
+- NID `5G+Z9vXPWYU`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_decryptRSASignatureBuffer`
+
+- NID `WZCBPnvf0fw`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_enumerateAltName`
+
+- NID `AvjnXHAa7G0`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_enumerateAltName2`
+
+- NID `goUd71Bv0lk`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_enumerateCRL`
+
+- NID `tf3dP8kVauc`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_enumerateCRL2`
+
+- NID `noRFMfbcI-g`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_enumerateCRLAux`
+
+- NID `Xy4cdu44Xr0`; measured: integer floor 6, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractAllDistinguishedNames`
+
+- NID `2FPKT8OxHxo`; measured: integer floor 6, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractDistinguishedNames`
+
+- NID `xyd+kSAhtSw`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractDistinguishedNames2`
+
+- NID `BQIv6mcPFRM`; measured: integer floor 5, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractDistinguishedNamesFromName`
+
+- NID `nxcdqUGDgW8`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractRSAKey`
+
+- NID `u82YRvIENeo`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractSerialNum`
+
+- NID `HBWarJFXoCM`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractSerialNum2`
+
+- NID `8Lemumnt1-8`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractValidityTime`
+
+- NID `JhanUiHOg-M`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_extractValidityTime2`
+
+- NID `6ocfVwswH-E`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertExtension`
+
+- NID `8FqgR3V7gHs`; measured: integer floor 6, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertSignAlgoType`
+
+- NID `Pt3o1t+hh1g`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateExtensions`
+
+- NID `sRIARmcXPHE`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateExtensions2`
+
+- NID `ABAA2f3PM8k`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateIssuerSerialNumber`
+
+- NID `CATkBsr20tY`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateIssuerSerialNumber2`
+
+- NID `JpnKObUJsxQ`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateKeyUsage`
+
+- NID `jp75ki1UzRU`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateKeyUsage2`
+
+- NID `prSVrFdvQiU`; measured: integer floor 5, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateSubject`
+
+- NID `8+UPqcEgsYg`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getCertificateSubject2`
+
+- NID `X-rqVhPnKJI`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getNumberOfChild`
+
+- NID `GCPUCV9k1Mg`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getRSASignatureAlgo`
+
+- NID `lCB1AE4xSkE`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getSignatureItem`
+
+- NID `+7U74Zy7gKg`; measured: integer floor 4, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getSubjectCommonName`
+
+- NID `hOABTkhp6NM`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_getSubjectCommonName2`
+
+- NID `3CECWZfBTVg`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_isRootCertificate`
+
+- NID `OP-VhFdtkmo`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_isRootCertificate2`
+
+- NID `0iwGE4M4DU8`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_rawVerifyOID`
+
+- NID `pWg3+mTkoTI`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_rawVerifyOID2`
+
+- NID `HofoEUZ5mOM`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_setKeyFromSubjectPublicKeyInfo`
+
+- NID `w2lGr-89zLc`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_setKeyFromSubjectPublicKeyInfoCert`
+
+- NID `OeGeb9Njons`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_validateCertificate`
+
+- NID `GTSbNvpE1fQ`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_validateCertificateWithConf`
+
+- NID `j6Wk8AtmVQM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CERT_verifySignature`
+
+- NID `GPRMLcwyslw`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CRYPTO_initAsymmetricKey`
+
+- NID `PRWr3-ytpdg`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `CRYPTO_uninitAsymmetricKey`
+
+- NID `cW7VCIMCh9A`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `GC_createInstanceIDs`
+
+- NID `u+brAYVFGUs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `MOCANA_freeMocana`
+
+- NID `uBqy-2-dQ-A`; measured: integer floor 1, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `MOCANA_initMocana`
+
+- NID `U3NHH12yORo`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `RSA_verifySignature`
+
+- NID `pBwtarKd7eg`; measured: integer floor 6, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_acceptConnection`
+
+- NID `dCRcdgdoIEI`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_closeConnection`
+
+- NID `KI5jhdvg2S8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_connect`
+
+- NID `hk+NcQTQlqI`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_connectCommon`
+
+- NID `rKD5kXcvN0E`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_getRecvBuffer`
+
+- NID `Fxq5MuWRkSw`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_getSendBuffer`
+
+- NID `vCpt1jyL6C4`; measured: integer floor 4, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_init`
+
+- NID `wZp1hBtjV1I`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_initServer`
+
+- NID `P+O-4XCIODs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_recvMessage`
+
+- NID `GfDzwBDRl3M`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_recvMessage2`
+
+- NID `oM5w6Fb4TWM`; measured: integer floor 6, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_sendMessage`
+
+- NID `dim5NDlc7Vs`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_sendMessagePending`
+
+- NID `Qq0o-+hobOI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ASYNC_start`
+
+- NID `y+ZFCsZYNME`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_acceptConnection`
+
+- NID `26lYor6xrR4`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_acceptConnectionCommon`
+
+- NID `iHBiYOSciqY`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_assignCertificateStore`
+
+- NID `budJurAYNHc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_closeConnection`
+
+- NID `5g9cNS3IFCk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_connect`
+
+- NID `i9AvJK-l5Jk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_connectWithCfgParam`
+
+- NID `mgs+n71u35Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_enableCiphers`
+
+- NID `4hPwsDmVKZc`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_findConnectionInstance`
+
+- NID `yUd2ukhZLJI`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getCipherInfo`
+
+- NID `J7LWSdYo0Zg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getClientRandom`
+
+- NID `kRb0lquIrj0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getClientSessionInfo`
+
+- NID `sSD8SHia8Zc`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getCookie`
+
+- NID `eT7n5lcEYCc`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getNextSessionId`
+
+- NID `2Irwf6Oqt4E`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getSSLTLSVersion`
+
+- NID `ElUzZAXIvY0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getServerRandom`
+
+- NID `s9qIeprVILk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getSessionCache`
+
+- NID `NRoSvM1VPm8`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getSessionFlags`
+
+- NID `dHosoPLXaMw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getSessionInfo`
+
+- NID `7QgvTqUGFlU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getSessionStatus`
+
+- NID `ufoBDuHGOlM`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_getSocketId`
+
+- NID `EAoybreRrGU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_init`
+
+- NID `Wi9eDU54UCU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_initServerCert`
+
+- NID `xIFe7m4wqX4`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_initiateRehandshake`
+
+- NID `BSqmh5B4KTg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_ioctl`
+
+- NID `zlMZOG3VDYg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_isSessionSSL`
+
+- NID `fje5RYUa+2g`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_lockSessionCacheMutex`
+
+- NID `IKENWUUd8bk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_lookupAlert`
+
+- NID `n6-12LafAeA`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_negotiateConnection`
+
+- NID `H4Z3ShBNjSA`; measured: integer floor 2, ceiling -; not variadic; 2 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_recv`
+
+- NID `9PTAJclcW50`; measured: integer floor 5, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_recvPending`
+
+- NID `NrZz0ZgQrao`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_releaseTables`
+
+- NID `SHInb+l58Bs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_retrieveServerNameList`
+
+- NID `f0MBRCQeOEg`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_rngFun`
+
+- NID `6J0PLGaYl0Y`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_send`
+
+- NID `MoaZ6-hDS-k`; measured: integer floor 4, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_sendAlert`
+
+- NID `H02lfd0hCG0`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_sendPending`
+
+- NID `nXlhepw9ztI`; measured: integer floor 3, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_setCookie`
+
+- NID `Bf0pzkQc6CU`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_setServerCert`
+
+- NID `dSP1n53RtVw`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_setServerNameList`
+
+- NID `kNIvrkD-XJk`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_setSessionFlags`
+
+- NID `pbTq-nEsN1w`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_shutdown`
+
+- NID `-UDxVMs9h9M`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_sslSettings`
+
+- NID `nH9FVvfZhCs`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `SSL_validateCertParam`
+
+- NID `2Bd7UoCRhQ8`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `VLONG_freeVlongQueue`
+
+- NID `wcVuyTUr5ys`; measured: integer floor 2, ceiling -; not variadic; 1 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `getCertSigAlgo`
+
+- NID `pOmcRglskbI`; measured: integer floor 4, ceiling -; not variadic; 3 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+## libSceSysCore
+
+1 exports without the sce prefix, measured in `libSceSysCore/core.json` (libSceSysCore.sprx from /system/common/lib/libSceSysCore.sprx, firmware 11.00).
+
+### `_sceApplicationGetAppId`
+
+- NID `e-ODUaoHXiY`; measured: integer floor 2, ceiling -; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
 ## libkernel
 
-472 exports without the sce prefix, measured in `libkernel/core.json` (libkernel.sprx from /system/common/lib/libkernel.sprx, firmware 11.00).
+473 exports without the sce prefix, measured in `libkernel/core.json` (libkernel.sprx from /system/common/lib/libkernel.sprx, firmware 11.00).
 
 ### `__Ux86_64_setcontext`
 
@@ -257,6 +3841,12 @@ None.
 ### `__sys_dynlib_load_prx`
 
 - NID `nZHk+lpqwVQ`; measured: integer floor -, ceiling 4; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- FreeBSD 11 @ 5ed7eb0d97ba: no manual page
+- FreeBSD 9 @ 4e26149e5c0c: no manual page
+
+### `__sys_dynlib_unload_prx`
+
+- NID `GQli4UAXTfQ`; measured: integer floor -, ceiling 3; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: no manual page
 - FreeBSD 9 @ 4e26149e5c0c: no manual page
 

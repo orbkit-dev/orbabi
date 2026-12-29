@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm sceKernelFsync
-.Nd "not described"
+.Nd "Writes the changed data of a file from memory to the storage device"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,12 +16,20 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelFsync "int64_t"
+.Fn sceKernelFsync "int32_t fd"
 .Sh DESCRIPTION
-Not described.
+Writes the changed data of a file from memory to the storage device.
+The function passes its arguments to fsync unchanged and converts a failure to
+an SCE error code.
+.Bl -tag -width Ds
+.It Fa "fd"
+File descriptor.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -42,7 +50,6 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 sceKernelFsync \(em NID fTx66l5iWIA.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -51,8 +58,13 @@ arity floor 1 \(em the callee itself at 0xdf40.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 2 call site(s) in 2 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 2 call site(s):
+libSceAgc.sprx:fn_12370:0x12423, libSceNpCommon.sprx:fn_c270:0xc28f.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,14 +80,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 2 call site(s) in 2 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 2 call site(s) in 2 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em the errno-wrapper template at 0x16230.
+.It
+stack ceiling method: the prologue and the failure path read from the
+instruction stream: push rbp; mov rbp,rsp; a direct call with no argument
+register written first; test eax,eax; js to a call of the errno function, mov
+ecx,[rax], lea eax,[rcx-0x7ffe0000], test ecx,ecx, cmove eax,ecx.
+This exact shape and no looser one, and the errno function an export whose NID
+is __error's (ABI-92)
 .It
 variadic: no.
 .It
@@ -85,34 +106,34 @@ the first 14 instruction(s) / 35 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, the errno-wrapper template at 0x16230.
-.It
-stack ceiling method: the prologue and the failure path read from the
-instruction stream: push rbp; mov rbp,rsp; a direct call with no argument
-register written first; test eax,eax; js to a call of the errno function, mov
-ecx,[rax], lea eax,[rcx-0x7ffe0000], test ecx,ecx, cmove eax,ecx.
-This exact shape and no looser one, and the errno function an export whose NID
-is __error's (ABI-92)
-.It
-returns int32_t: the errno-wrapper template returns eax: on success the callee's
-result, else 0x80020000 | errno read through __error, NID 9BcDykPmo1I (ABI-43,
-ABI-92; every argument goes to the function at 0xdf40).
-.It
-return method: the prologue and the failure path read from the instruction
-stream: push rbp; mov rbp,rsp; a direct call with no argument register written
-first; test eax,eax; js to a call of the errno function, mov ecx,[rax], lea
-eax,[rcx-0x7ffe0000], test ecx,ecx, cmove eax,ecx.
-This exact shape and no looser one, and the errno function an export whose NID
-is __error's (ABI-92)
+return width held to: the errno-wrapper template returns eax: on success the
+callee's result, else 0x80020000 | errno read through __error, NID 9BcDykPmo1I
+(ABI-43, ABI-92; every argument goes to the function at 0xdf40).
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-38, ABI-43,
 ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x16239
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x16234
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x16246
+.It
+param 0 (fd): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x16234; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x16234; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x16234
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 1 integer
+argument(s), within the measured floor 1 .. ceiling 1, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x16234
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-wrapper template, ABI-43.

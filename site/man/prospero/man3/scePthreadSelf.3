@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm scePthreadSelf
-.Nd "not described"
+.Nd "Returns the calling thread"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -15,12 +15,16 @@ NID
 .Sy "aI+OeCz8xrQ" .
 .Sh SYNOPSIS
 .In prospero/libkernel.h
-.Ft "int64_t"
-.Fn scePthreadSelf "void"
+.Ft "void *"
+.Fn scePthreadSelf
 .Sh DESCRIPTION
-Not described.
+Returns the calling thread.
+The function only jumps to pthread_self.
+.Pp
+The arguments are not known.
 .Sh RETURN VALUES
 The return value is 64 bits wide.
+The thread structure of the calling thread.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -41,12 +45,51 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadSelf \(em NID aI+OeCz8xrQ.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
 arity ceiling 0 \(em 79 call site(s) in 6 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 79 call site(s):
+libSceHttp2.sprx:fn_e0:0x11f, libSceHttp2.sprx:fn_1c0:0x1f5,
+libSceHttp2.sprx:fn_280:0x2bb, libSceHttp2.sprx:fn_350:0x390,
+libSceHttp2.sprx:fn_430:0x46d, libSceHttp2.sprx:fn_510:0x54f,
+libSceHttp2.sprx:fn_5f0:0x626, libSceHttp2.sprx:fn_6b0:0x6e5,
+libSceHttp2.sprx:fn_770:0x7aa, libSceHttp2.sprx:fn_840:0x87b,
+libSceHttp2.sprx:fn_910:0x945, libSceHttp2.sprx:fn_9d0:0xa05,
+libSceHttp2.sprx:fn_a90:0xace, libSceHttp2.sprx:fn_bb0:0xbf2,
+libSceHttp2.sprx:fn_d10:0xd51, libSceHttp2.sprx:fn_e00:0xe3b,
+libSceHttp2.sprx:fn_ed0:0xf0d, libSceHttp2.sprx:fn_fb0:0xfed,
+libSceHttp2.sprx:fn_1090:0x10d3, libSceHttp2.sprx:fn_1180:0x11bd,
+libSceHttp2.sprx:fn_1260:0x12a5, libSceHttp2.sprx:fn_1350:0x138d,
+libSceHttp2.sprx:fn_1430:0x1475, libSceHttp2.sprx:fn_1520:0x156d,
+libSceHttp2.sprx:fn_1670:0x16a5, libSceHttp2.sprx:fn_1730:0x176b,
+libSceHttp2.sprx:fn_1800:0x183b, libSceHttp2.sprx:fn_18d0:0x1905,
+libSceHttp2.sprx:fn_1990:0x19cb, libSceHttp2.sprx:fn_1a60:0x1a98,
+libSceHttp2.sprx:fn_1b40:0x1b78, libSceHttp2.sprx:fn_1c20:0x1c61,
+libSceHttp2.sprx:fn_1d10:0x1d51, libSceHttp2.sprx:fn_1e00:0x1e45,
+libSceHttp2.sprx:fn_1ee0:0x1f20, libSceHttp2.sprx:fn_1fc0:0x2000,
+libSceHttp2.sprx:fn_20a0:0x20dd, libSceHttp2.sprx:fn_2180:0x21b5,
+libSceHttp2.sprx:fn_2240:0x227a, libSceHttp2.sprx:fn_2310:0x234a,
+libSceHttp2.sprx:fn_23e0:0x241a, libSceHttp2.sprx:fn_24b0:0x24eb,
+libSceHttp2.sprx:fn_2580:0x25c1, libSceHttp2.sprx:fn_2670:0x26a8,
+libSceHttp2.sprx:fn_2740:0x277f, libSceHttp2.sprx:fn_2830:0x2865,
+libSceHttp2.sprx:fn_28f0:0x2931, libSceHttp2.sprx:fn_29e0:0x2a18,
+libSceHttp2.sprx:fn_2ac0:0x2afb, libSceHttp2.sprx:fn_2ba0:0x2bd0,
+libSceHttp2.sprx:fn_2c60:0x2c98, libSceHttp2.sprx:fn_2d40:0x2d81,
+libSceHttp2.sprx:fn_2e30:0x2e68, libSceHttp2.sprx:fn_2f10:0x2f48,
+libSceHttp2.sprx:fn_2ff0:0x3028, libSceHttp2.sprx:fn_30d0:0x3108,
+libSceHttp2.sprx:fn_31b0:0x31e8, libSceHttp2.sprx:fn_3290:0x32d1,
+libSceHttp2.sprx:fn_3380:0x33ba, libSceHttp2.sprx:fn_3450:0x348b,
+libSceHttp2.sprx:fn_3520:0x355b, libSceHttp2.sprx:fn_35f0:0x3638,
+libSceHttp2.sprx:fn_3700:0x3740, libSceHttp2.sprx:fn_37e0:0x3824,
+libSceHttp2.sprx:fn_38c0:0x3904, libSceHttp2.sprx:fn_39a0:0x39e7,
+libSceHttp2.sprx:fn_3aa0:0x3ae4, libSceHttp2.sprx:fn_3b80:0x3bc7,
+libSceHttp2.sprx:fn_3c80:0x3cba, libSceHttp2.sprx:fn_3d50:0x3d8a,
+libSceHttp2.sprx:fn_3e20:0x3e5a, libSceSsl.sprx:fn_e20:0xe64,
+libSceSsl.sprx:fn_1160:0x11a3, libSceSsl.sprx:fn_2b40:0x2b7f,
+libSceSsl.sprx:fn_2f70:0x2fb4, libSceTextToSpeech2.sprx:fn_13cf0:0x13dfe,
+libSceTtsEngine.sprx:fn_24a0:0x25ae, libSceVnaWebsocket.sprx:fn_2670:0x276e,
+libwebrtc.sprx:fn_3a20f0:0x3a2114.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -62,14 +105,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 89 call site(s) in 8 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 89 call site(s) in 8 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 83 call site(s) in 8 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -79,30 +131,27 @@ the first 1 instruction(s) / 5 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 83 call site(s) in 8 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+return width held to: most callers read rax at 64 bits (114 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28).
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
+not established \(em arity: the run returned without a use of any integer
+argument register, so nothing was established in either direction: arity
+unknown, which is a result, and not arity zero
 .It
-returns int64_t: most callers read rax at 64 bits (114 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
+not established \(em end: the run did not return: it ended exception at 0x78d7.
+Nothing past that point was reached, so every absence below is also bounded by
+where the run stopped
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: No parameter is declared, and that is deliberate: this prototype has
+UNSPECIFIED arguments and claims nothing about them.
+It is not (void), which would claim there are none.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x14790
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14790
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0xb755
 .El

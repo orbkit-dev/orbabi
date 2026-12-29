@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm sceKernelGetProcessTime
-.Nd "not described"
+.Nd "Returns the time of clock 15 in microseconds"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,11 +16,17 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int64_t"
-.Fn sceKernelGetProcessTime "void"
+.Fn sceKernelGetProcessTime
 .Sh DESCRIPTION
-Not described.
+Returns the time of clock 15 in microseconds.
+The function reads the clock with clock_gettime and drops the part of the time
+below one microsecond.
+It does not check the result of clock_gettime.
+.Pp
+The arguments are not known.
 .Sh RETURN VALUES
 The return value is 64 bits wide.
+Time in microseconds.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -37,12 +43,22 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 sceKernelGetProcessTime \(em NID 4J2sUJmuHZQ.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
 arity ceiling 0 \(em 19 call site(s) in 13 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 19 call site(s):
+libSceCommonDialog.sprx:fn_a30:0xa48, libSceCommonDialog.sprx:fn_1040:0x107e,
+libSceContentExport.sprx:fn_3fe0:0x4056, libSceHmd2.sprx:fn_14f00:0x1503a,
+libSceHmd2.sprx:fn_15140:0x151ff, libSceMbus.sprx:fn_44f0:0x452f,
+libSceNpMatching2.sprx:fn_7fd0:0x81ed, libSceShare.native.sprx:fn_2fb0:0x310a,
+libSceSystemLogger2.sprx:fn_225b0:0x225e6,
+libSceTextToSpeech2.sprx:fn_13cf0:0x13df6, libSceTtsEngine.sprx:fn_24a0:0x25a6,
+libSceUgcServiceS3.sprx:fn_d5d0:0xd835,
+libSceVideoOutSecondary.sprx:fn_1200:0x122b,
+libSceVrTracker.sprx:fn_dd110:0xdd13c, libSceVrTracker.sprx:fn_ddfd0:0xddfe9,
+libSceVrTracker.sprx:fn_de480:0xde575, libSceVrTracker2.sprx:fn_2ec90:0x2ecca,
+libSceVrTracker2.sprx:fn_31290:0x312c3, libSceVrTracker2.sprx:fn_31290:0x312fd.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -58,14 +74,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 30 call site(s) in 16 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 30 call site(s) in 16 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 39 call site(s) in 18 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -75,37 +100,24 @@ the first 28 instruction(s) / 102 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 39 call site(s) in 18 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+return width held to: most callers read rax at 64 bits (168 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret
+the run reached follows a 64-bit write by the function's own code (ABI-18).
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int64_t: most callers read rax at 64 bits (168 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
-reached follows a 64-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+not established \(em arity: the run returned without a use of any integer
+argument register, so nothing was established in either direction: arity
+unknown, which is a result, and not arity zero
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: No parameter is declared, and that is deliberate: this prototype has
+UNSPECIFIED arguments and claims nothing about them.
+It is not (void), which would claim there are none.
+.It
+source of the returns: model-reading claude-opus-5-5 libkernel.sprx 0x154a7
+.It
+source of the doc: model-reading claude-opus-5-5 libkernel.sprx 0x15474
+.It
+source of the returns_doc: model-reading claude-opus-5-5 libkernel.sprx 0x15493
 .El

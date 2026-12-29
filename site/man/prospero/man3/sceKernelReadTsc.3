@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm sceKernelReadTsc
-.Nd "not described"
+.Nd "Reads the processor's time-stamp counter with rdtsc and returns it as one 64-bit value, the high half from edx and the low half from eax"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -15,12 +15,16 @@ NID
 .Sy "-2IRUCO--PM" .
 .Sh SYNOPSIS
 .In prospero/libkernel.h
-.Ft "int64_t"
-.Fn sceKernelReadTsc "void"
+.Ft "uint64_t"
+.Fn sceKernelReadTsc
 .Sh DESCRIPTION
-Not described.
+Reads the processor's time-stamp counter with rdtsc and returns it as one 64-bit
+value, the high half from edx and the low half from eax.
+.Pp
+The arguments are not known.
 .Sh RETURN VALUES
 The return value is 64 bits wide.
+The current value of the time-stamp counter.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -37,12 +41,20 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 sceKernelReadTsc \(em NID -2IRUCO--PM.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
 arity ceiling 0 \(em 15 call site(s) in 8 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 15 call site(s):
+libSceHmd2.sprx:fn_1c970:0x1c9ab, libSceNpMatching2.sprx:fn_ebe0:0xebee,
+libSceNpSessionSignaling.sprx:fn_ac30:0xac3e,
+libSceNpSessionSignalingCrossplay.sprx:fn_97e0:0x97ee,
+libSceNpSignaling.sprx:fn_9f60:0x9f6e, libSceRudp.sprx:fn_43e0:0x4400,
+libSceRudp.sprx:fn_43e0:0x440c, libSceVideoOutSecondary.sprx:fn_1150:0x11d2,
+libSceVideoOutSecondary.sprx:fn_1200:0x1234,
+libSceVrTracker.sprx:fn_5320:0x5331, libSceVrTracker.sprx:fn_d1d80:0xd1dd6,
+libSceVrTracker.sprx:fn_d4720:0xd473f, libSceVrTracker.sprx:fn_d4bf0:0xd4c19,
+libSceVrTracker.sprx:fn_d4ca0:0xd4cbc, libSceVrTracker.sprx:fn_d4d10:0xd4d35.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -58,14 +70,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 15 call site(s) in 8 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 15 call site(s) in 8 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 14 call site(s) in 8 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -75,37 +96,24 @@ the first 5 instruction(s) / 12 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 14 call site(s) in 8 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+return width held to: most callers read rax at 64 bits (30 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret
+the run reached follows a 64-bit write by the function's own code (ABI-18).
 .It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int64_t: most callers read rax at 64 bits (30 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
-reached follows a 64-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+not established \(em arity: the run returned without a use of any integer
+argument register, so nothing was established in either direction: arity
+unknown, which is a result, and not arity zero
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: No parameter is declared, and that is deliberate: this prototype has
+UNSPECIFIED arguments and claims nothing about them.
+It is not (void), which would claim there are none.
+.It
+source of the returns: model-reading claude-opus-5-5 libkernel.sprx 0x1c2a8
+.It
+source of the doc: model-reading claude-opus-5-5 libkernel.sprx 0x1c2a0
+.It
+source of the returns_doc: model-reading claude-opus-5-5 libkernel.sprx 0x1c2a8
 .El

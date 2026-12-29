@@ -475,13 +475,13 @@ ps5,13.60,/dev/hid,true,open,0x0,13,eboot.bin,0x2e5480,,
 ps5,13.60,/dev/hid,true,open,0x0,13,eboot.bin,0xdae50,,
 ps5,13.60,/dev/hid,true,open,0x0,13,eboot.bin,0xe7090,,
 ps5,13.60,/dev/hid,true,open,0x0,13,libSceHidControl.sprx,0xd0,Y1WkAv+vINM,
-ps5,13.60,/dev/hid,true,open,0x0,13,libSceKeyboard.sprx,0x1520,6zKouhabgjM,
-ps5,13.60,/dev/hid,true,open,0x0,13,libSceKeyboard.sprx,0xd0,wadT3QBCGY0,
+ps5,13.60,/dev/hid,true,open,0x0,13,libSceKeyboard.sprx,0x1520,6zKouhabgjM,sceKeyboardMbusInit
+ps5,13.60,/dev/hid,true,open,0x0,13,libSceKeyboard.sprx,0xd0,wadT3QBCGY0,sceKeyboardInit
 ps5,13.60,/dev/hid,true,open,0x0,13,libSceMouse.sprx,0x3170,1FeceR5YhAo,
 ps5,13.60,/dev/hid,true,open,0x0,13,libSceMouse.sprx,0xd0,Qs0wWulgl7U,
 ps5,13.60,/dev/hid,true,open,0x0,13,libSceMove.sprx,0xd0,j1ITE-EoJmE,
-ps5,13.60,/dev/hid,true,open,0x0,13,libScePad.sprx,0xbc0,hv1luiJrqQM,
-ps5,13.60,/dev/hid,true,open,0x0,13,libScePad.sprx,0xce00,CfwUlQtCFi4,
+ps5,13.60,/dev/hid,true,open,0x0,13,libScePad.sprx,0xbc0,hv1luiJrqQM,scePadInit
+ps5,13.60,/dev/hid,true,open,0x0,13,libScePad.sprx,0xce00,CfwUlQtCFi4,scePadMbusInit
 ps5,13.60,/dev/hmd2_cmd,true,open,0x2,1,libSceHmd2.sprx,0x2aed0,,
 ps5,13.60,/dev/hmd2_dfu,true,open,0x2,2,libSceHmd2.sprx,0x2df30,JYXAuQFnPyw,
 ps5,13.60,/dev/hmd2_dfu,true,open,0x2,2,libSceHmd2.sprx,0x2e220,GSThagVyW5U,
@@ -627,7 +627,7 @@ ps5,13.60,/dev/icc_hdmi,true,open,0x10000;0x10002,6,libkernel_sys.sprx,0x279e0,u
 ps5,13.60,/dev/icc_hdmi,true,open,0x10000;0x10002,6,libkernel_sys.sprx,0x27a50,j6bGtwZkxOQ,
 ps5,13.60,/dev/icc_hdmi,true,open,0x10000;0x10002,6,libkernel_web.sprx,0x2f8e0,,
 ps5,13.60,/dev/icc_hdmi,true,open,0x10000;0x10002,6,libkernel_web.sprx,0x2f950,,
-ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x24df0,iBQ2omlTuls,
+ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x24df0,iBQ2omlTuls,sceKernelIccSetBuzzer
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x24e90,eV6oaavMeI0,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x24f40,UhDIvuRtbHc,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x24fe0,8uGeBlkKoDE,
@@ -641,7 +641,7 @@ ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x256c0,98LV9dS2Fvw,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x25730,Eye1lgCj9yo,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel.sprx,0x257a0,7Q-U-8yN1Hk,
-ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_sys.sprx,0x25b00,iBQ2omlTuls,
+ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_sys.sprx,0x25b00,iBQ2omlTuls,sceKernelIccSetBuzzer
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_sys.sprx,0x25ba0,eV6oaavMeI0,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_sys.sprx,0x25c50,UhDIvuRtbHc,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_sys.sprx,0x25cf0,8uGeBlkKoDE,
@@ -661,7 +661,7 @@ ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x148e0,SOWF3EWyJlo,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x18320,8uGeBlkKoDE,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x18a50,Eye1lgCj9yo,
-ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x19160,iBQ2omlTuls,
+ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x19160,iBQ2omlTuls,sceKernelIccSetBuzzer
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x1ace0,7Q-U-8yN1Hk,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x3190,qWoGe2XqwVw,
 ps5,13.60,/dev/icc_indicator,true,open,0x10000;0x10001;0x10002,42,libkernel_web.sprx,0x6ea0,eV6oaavMeI0,
@@ -1031,7 +1031,7 @@ ps5,13.60,/dev/rng,true,open,0x0,10,eboot.bin,0x242a70,,
 ps5,13.60,/dev/rng,true,open,0x0,10,eboot.bin,0xddde0,,
 ps5,13.60,/dev/rng,true,open,0x0,10,libSceAbstractTwitter.sprx,0x10ac0,,
 ps5,13.60,/dev/rng,true,open,0x0,10,libSceNpWebApi2.sprx,0x1b5d0,,
-ps5,13.60,/dev/rng,true,open,0x0,10,libSceRandom.sprx,0xd0,PI7jIZj4pcE,
+ps5,13.60,/dev/rng,true,open,0x0,10,libSceRandom.sprx,0xd0,PI7jIZj4pcE,sceRandomGetRandomNumber
 ps5,13.60,/dev/rng,true,open,0x0,10,libSceSsl.sprx,0xf1c10,,
 ps5,13.60,/dev/rnps,true,open,0x2,3,SceShellCore.elf,0x1958990,,
 ps5,13.60,/dev/rnps,true,open,0x2,3,libNativeExtensions.sprx,0x5e9c0,,

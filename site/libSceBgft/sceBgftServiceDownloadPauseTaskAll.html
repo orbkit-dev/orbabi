@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sceBgftServiceDownloadPauseTaskAll · orbatlas</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/orbkit-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/orbkit-32.png">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><img src="../assets/orbkit-logo.svg" width="18" height="20" alt=""><span>orbatlas</span><span class="dim">docs</span></a>
+<span class="grow"></span>
+<label class="search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.2"></circle><path d="M9.2 9.2L12.5 12.5"></path></svg><input id="search" type="search" aria-label="Search the docs" placeholder="Search functions, structures, NIDs" autocomplete="off"><kbd>/</kbd></label>
+<a class="button" href="../orbis-headers.tar.gz" download>↓ Download headers</a>
+</header>
+<div id="results" class="results" hidden></div>
+<div class="layout">
+<nav class="side" aria-label="Libraries and functions">
+<div class="head">PS4 · Libraries</div>
+<ul>
+<li><a href="../libSceAppContent/index.html"><i class="dot"></i><span class="n">libSceAppContent</span><span class="faint">61%</span></a></li>
+<li><a href="../libSceAppInstUtil/index.html"><i class="dot"></i><span class="n">libSceAppInstUtil</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceAudioOut/index.html"><i class="dot"></i><span class="n">libSceAudioOut</span><span class="faint">29%</span></a></li>
+<li><a href="../libSceAudiodec/index.html"><i class="dot"></i><span class="n">libSceAudiodec</span><span class="faint">44%</span></a></li>
+<li><a href="../libSceBgft/index.html"><i class="dot"></i><span class="n">libSceBgft</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceCamera/index.html"><i class="dot"></i><span class="n">libSceCamera</span><span class="faint">24%</span></a></li>
+<li><a href="../libSceCommonDialog/index.html"><i class="dot"></i><span class="n">libSceCommonDialog</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceErrorDialog/index.html"><i class="dot"></i><span class="n">libSceErrorDialog</span><span class="faint">63%</span></a></li>
+<li><a href="../libSceGnmDriver/index.html"><i class="dot"></i><span class="n">libSceGnmDriver</span><span class="faint">30%</span></a></li>
+<li><a href="../libSceHttp/index.html"><i class="dot"></i><span class="n">libSceHttp</span><span class="faint">35%</span></a></li>
+<li><a href="../libSceIme/index.html"><i class="dot"></i><span class="n">libSceIme</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceImeDialog/index.html"><i class="dot"></i><span class="n">libSceImeDialog</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceJpegDec/index.html"><i class="dot"></i><span class="n">libSceJpegDec</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceJpegEnc/index.html"><i class="dot"></i><span class="n">libSceJpegEnc</span><span class="faint">40%</span></a></li>
+<li><a href="../libSceKeyboard/index.html"><i class="dot"></i><span class="n">libSceKeyboard</span><span class="faint">60%</span></a></li>
+<li><a href="../libSceMouse/index.html"><i class="dot"></i><span class="n">libSceMouse</span><span class="faint">33%</span></a></li>
+<li><a href="../libSceMsgDialog/index.html"><i class="dot"></i><span class="n">libSceMsgDialog</span><span class="faint">70%</span></a></li>
+<li><a href="../libSceNet/index.html"><i class="dot"></i><span class="n">libSceNet</span><span class="faint">30%</span></a></li>
+<li><a href="../libSceNetCtl/index.html"><i class="dot"></i><span class="n">libSceNetCtl</span><span class="faint">30%</span></a></li>
+<li><a href="../libSceNpManager/index.html"><i class="dot"></i><span class="n">libSceNpManager</span><span class="faint">25%</span></a></li>
+<li><a href="../libSceNpTrophy/index.html"><i class="dot"></i><span class="n">libSceNpTrophy</span><span class="faint">32%</span></a></li>
+<li><a href="../libScePad/index.html"><i class="dot"></i><span class="n">libScePad</span><span class="faint">40%</span></a></li>
+<li><a href="../libScePigletv2VSH/index.html"><i class="dot"></i><span class="n">libScePigletv2VSH</span><span class="faint">23%</span></a></li>
+<li><a href="../libScePngDec/index.html"><i class="dot"></i><span class="n">libScePngDec</span><span class="faint">36%</span></a></li>
+<li><a href="../libScePngEnc/index.html"><i class="dot"></i><span class="n">libScePngEnc</span><span class="faint">40%</span></a></li>
+<li><a href="../libSceRandom/index.html"><i class="dot"></i><span class="n">libSceRandom</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceRegMgr/index.html"><i class="dot"></i><span class="n">libSceRegMgr</span><span class="faint">28%</span></a></li>
+<li><a href="../libSceRtc/index.html"><i class="dot"></i><span class="n">libSceRtc</span><span class="faint">41%</span></a></li>
+<li><a href="../libSceSaveData/index.html"><i class="dot"></i><span class="n">libSceSaveData</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceScreenShot/index.html"><i class="dot"></i><span class="n">libSceScreenShot</span><span class="faint">75%</span></a></li>
+<li><a href="../libSceShellUIUtil/index.html"><i class="dot"></i><span class="n">libSceShellUIUtil</span><span class="faint">30%</span></a></li>
+<li><a href="../libSceSsl/index.html"><i class="dot"></i><span class="n">libSceSsl</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceSysCore/index.html"><i class="dot"></i><span class="n">libSceSysCore</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceSysUtil/index.html"><i class="dot"></i><span class="n">libSceSysUtil</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceSysmodule/index.html"><i class="dot"></i><span class="n">libSceSysmodule</span><span class="faint">41%</span></a></li>
+<li><a href="../libSceSystemService/index.html"><i class="dot"></i><span class="n">libSceSystemService</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceUsbd/index.html"><i class="dot"></i><span class="n">libSceUsbd</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceUserService/index.html"><i class="dot"></i><span class="n">libSceUserService</span><span class="faint">25%</span></a></li>
+<li><a href="../libSceVideoOut/index.html"><i class="dot"></i><span class="n">libSceVideoOut</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceZlib/index.html"><i class="dot"></i><span class="n">libSceZlib</span><span class="faint">78%</span></a></li>
+<li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">31%</span></a></li>
+<li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
+</ul>
+<div class="head">PS4 · Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">57</span></a></li>
+</ul>
+<div class="head">PS4 · libSceBgft · manual pages</div>
+<ul class="functions">
+<li><a href="../libSceBgft/sceBgftServiceDownloadFindActivePatchTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadFindActivePatchTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadFindActivePupTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadFindActivePupTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadFindTaskByContentId.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadFindTaskByContentId</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadGetProgress.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadGetProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadPauseTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadPauseTask</span></a></li>
+<li><a class="here" href="../libSceBgft/sceBgftServiceDownloadPauseTaskAll.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadPauseTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadResumeTask.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceDownloadResumeTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadResumeTaskAll.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceDownloadResumeTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStartTask.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceDownloadStartTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStartTaskAll.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceDownloadStartTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStopTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadStopTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStopTaskAll.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadStopTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDebugDownloadRegisterPkg.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDebugDownloadRegisterPkg</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadFindActiveGameAndGameAcTask.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceIntDownloadFindActiveGameAndGameAcTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadFindActiveTask.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceIntDownloadFindActiveTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetGameAndGameAcProgress.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceIntDownloadGetGameAndGameAcProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetPatchProgress.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceIntDownloadGetPatchProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetPlayGoProgress.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceIntDownloadGetPlayGoProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetProgress.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadGetProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetTaskInfo.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceIntDownloadGetTaskInfo</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadPauseTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadPauseTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadRegisterTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadRegisterTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadRegisterTaskByStorageEx.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadRegisterTaskByStorageEx</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadRegisterTaskStore.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadRegisterTaskStore</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadReregisterTaskPatch.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadReregisterTaskPatch</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadResumeTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadResumeTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadStartTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadStartTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadStopTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadStopTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadUnregisterTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadUnregisterTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntInit.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntInit</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntGetTaskInfoValueInt.html"><i class="dot g-untouched"></i><span class="n">sceBgftServiceIntGetTaskInfoValueInt</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntGetTaskInfoValueString.html"><i class="dot g-untouched"></i><span class="n">sceBgftServiceIntGetTaskInfoValueString</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntTerm.html"><i class="dot g-exhausted"></i><span class="n">sceBgftServiceIntTerm</span></a></li>
+</ul>
+<div class="head">PS5 · Libraries</div>
+<ul>
+<li><a href="../libSceAgc/index.html"><i class="dot"></i><span class="n">libSceAgc</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceAgcDriver/index.html"><i class="dot"></i><span class="n">libSceAgcDriver</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceAppContent/index.html"><i class="dot"></i><span class="n">libSceAppContent</span><span class="faint">71%</span></a></li>
+<li><a href="../libSceAppInstUtil/index.html"><i class="dot"></i><span class="n">libSceAppInstUtil</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceAudioOut/index.html"><i class="dot"></i><span class="n">libSceAudioOut</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceAudiodec/index.html"><i class="dot"></i><span class="n">libSceAudiodec</span><span class="faint">44%</span></a></li>
+<li><a href="../libSceBgft/index.html"><i class="dot"></i><span class="n">libSceBgft</span><span class="faint">35%</span></a></li>
+<li><a href="../libSceCamera/index.html"><i class="dot"></i><span class="n">libSceCamera</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceCommonDialog/index.html"><i class="dot"></i><span class="n">libSceCommonDialog</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceErrorDialog/index.html"><i class="dot"></i><span class="n">libSceErrorDialog</span><span class="faint">80%</span></a></li>
+<li><a href="../libSceGnmDriver/index.html"><i class="dot"></i><span class="n">libSceGnmDriver</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceHttp/index.html"><i class="dot"></i><span class="n">libSceHttp</span><span class="faint">35%</span></a></li>
+<li><a href="../libSceIme/index.html"><i class="dot"></i><span class="n">libSceIme</span><span class="faint">17%</span></a></li>
+<li><a href="../libSceImeDialog/index.html"><i class="dot"></i><span class="n">libSceImeDialog</span><span class="faint">57%</span></a></li>
+<li><a href="../libSceJpegDec/index.html"><i class="dot"></i><span class="n">libSceJpegDec</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceJpegEnc/index.html"><i class="dot"></i><span class="n">libSceJpegEnc</span><span class="faint">28%</span></a></li>
+<li><a href="../libSceKeyboard/index.html"><i class="dot"></i><span class="n">libSceKeyboard</span><span class="faint">63%</span></a></li>
+<li><a href="../libSceMouse/index.html"><i class="dot"></i><span class="n">libSceMouse</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceMsgDialog/index.html"><i class="dot"></i><span class="n">libSceMsgDialog</span><span class="faint">77%</span></a></li>
+<li><a href="../libSceNet/index.html"><i class="dot"></i><span class="n">libSceNet</span><span class="faint">30%</span></a></li>
+<li><a href="../libSceNetCtl/index.html"><i class="dot"></i><span class="n">libSceNetCtl</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceNpManager/index.html"><i class="dot"></i><span class="n">libSceNpManager</span><span class="faint">25%</span></a></li>
+<li><a href="../libSceNpTrophy/index.html"><i class="dot"></i><span class="n">libSceNpTrophy</span><span class="faint">27%</span></a></li>
+<li><a href="../libScePad/index.html"><i class="dot"></i><span class="n">libScePad</span><span class="faint">61%</span></a></li>
+<li><a href="../libScePngDec/index.html"><i class="dot"></i><span class="n">libScePngDec</span><span class="faint">36%</span></a></li>
+<li><a href="../libScePngEnc/index.html"><i class="dot"></i><span class="n">libScePngEnc</span><span class="faint">40%</span></a></li>
+<li><a href="../libSceRandom/index.html"><i class="dot"></i><span class="n">libSceRandom</span><span class="faint">42%</span></a></li>
+<li><a href="../libSceRegMgr/index.html"><i class="dot"></i><span class="n">libSceRegMgr</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceRtc/index.html"><i class="dot"></i><span class="n">libSceRtc</span><span class="faint">42%</span></a></li>
+<li><a href="../libSceSaveData/index.html"><i class="dot"></i><span class="n">libSceSaveData</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceScreenShot/index.html"><i class="dot"></i><span class="n">libSceScreenShot</span><span class="faint">74%</span></a></li>
+<li><a href="../libSceSsl/index.html"><i class="dot"></i><span class="n">libSceSsl</span><span class="faint">35%</span></a></li>
+<li><a href="../libSceSysCore/index.html"><i class="dot"></i><span class="n">libSceSysCore</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceSysUtil/index.html"><i class="dot"></i><span class="n">libSceSysUtil</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceSysmodule/index.html"><i class="dot"></i><span class="n">libSceSysmodule</span><span class="faint">43%</span></a></li>
+<li><a href="../libSceSystemService/index.html"><i class="dot"></i><span class="n">libSceSystemService</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceUsbd/index.html"><i class="dot"></i><span class="n">libSceUsbd</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceUserService/index.html"><i class="dot"></i><span class="n">libSceUserService</span><span class="faint">20%</span></a></li>
+<li><a href="../libSceVideoOut/index.html"><i class="dot"></i><span class="n">libSceVideoOut</span><span class="faint">28%</span></a></li>
+<li><a href="../libSceZlib/index.html"><i class="dot"></i><span class="n">libSceZlib</span><span class="faint">78%</span></a></li>
+<li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">30%</span></a></li>
+<li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
+</ul>
+<div class="head">PS5 · Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">49</span></a></li>
+</ul>
+<div class="head">PS5 · libSceBgft · manual pages</div>
+<ul class="functions">
+<li><a href="../libSceBgft/sceBgftServiceDownloadFindActivePatchTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadFindActivePatchTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadFindActivePupTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadFindActivePupTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadFindTaskByContentId.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadFindTaskByContentId</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadGetProgress.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadGetProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadPauseTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadPauseTask</span></a></li>
+<li><a class="here" href="../libSceBgft/sceBgftServiceDownloadPauseTaskAll.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadPauseTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadResumeTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadResumeTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadResumeTaskAll.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadResumeTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStartTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadStartTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStartTaskAll.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadStartTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStopTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadStopTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceDownloadStopTaskAll.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceDownloadStopTaskAll</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadFindActiveGameAndGameAcTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadFindActiveGameAndGameAcTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadFindActiveTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadFindActiveTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetGameAndGameAcProgress.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadGetGameAndGameAcProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetPlayGoProgress.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadGetPlayGoProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadGetProgress.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadGetProgress</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadPauseTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadPauseTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadRegisterTaskByStorageEx.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadRegisterTaskByStorageEx</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadResumeTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadResumeTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadStartTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadStartTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadStopTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadStopTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntDownloadUnregisterTask.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntDownloadUnregisterTask</span></a></li>
+<li><a href="../libSceBgft/sceBgftServiceIntInit.html"><i class="dot g-in-progress"></i><span class="n">sceBgftServiceIntInit</span></a></li>
+</ul>
+
+</nav>
+<main>
+<div class="crumbs"><a href="../index.html">libraries</a><span class="sep">/</span><a href="index.html">libSceBgft</a><span class="sep">/</span>manual<span class="sep">/</span>sceBgftServiceDownloadPauseTaskAll(3)</div>
+<h1>sceBgftServiceDownloadPauseTaskAll<span class="section">(3)</span></h1>
+<div class="platforms side-by-side">
+<section class="platform" id="ps4">
+<h2 class="platform">PS4 · firmware 11.00</h2>
+<div class="chips"><span class="chip g-in-progress">89% established · in progress</span><span class="chip">NID neETvp+lxow</span><a class="chip" href="../include/orbis/libSceBgft.h">#include &lt;orbis/libSceBgft.h&gt;</a><span class="chip">measured since firmware 11.00</span></div>
+<div class="note">Rendered from <code>man/orbis/man3/sceBgftServiceDownloadPauseTaskAll.3</code> by the pinned mandoc (<code>-T html</code>): the page <code>man sceBgftServiceDownloadPauseTaskAll</code> shows, less its EVIDENCE, which is below. Every fact on it is a measurement of the image or a person's choice from <code>names/</code>; Evidence says where each came from.</div>
+<div class="manual">
+<table class="head">
+  <tr>
+    <td class="head-ltitle">SCEBGFTSERVICEDOWNLOADPAUSETASKALL(3)</td>
+    <td class="head-vol">Library Functions Manual</td>
+    <td class="head-rtitle">SCEBGFTSERVICEDOWNLOADPAUSETASKALL(3)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp"><code class="Nm">sceBgftServiceDownloadPauseTaskAll</code>
+    &#x2014; <span class="Nd">Pauses all download tasks</span></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LIBRARY"><a class="permalink" href="#LIBRARY">LIBRARY</a></h1>
+<p class="Pp">Library
+    <a class="permalink" href="#libSceBgft"><b class="Sy" id="libSceBgft">libSceBgft</b></a>,
+    module <span class="Pa">/system/common/lib/libSceBgft.sprx</span>, NID
+    <a class="permalink" href="#neETvp+lxow"><b class="Sy" id="neETvp+lxow">neETvp+lxow</b></a>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><code class="In">#include
+    &lt;<a class="In" href="../include/orbis/libSceBgft.h">orbis/libSceBgft.h</a>&gt;</code></p>
+<p class="Pp"><var class="Ft"><a class="type" href="../types/int32_t.html">int32_t</a></var>
+  <br/>
+  <code class="Fn">sceBgftServiceDownloadPauseTaskAll</code>(<var class="Fa" style="white-space: nowrap;">void</var>);</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Pauses all download tasks. The function sends the request to the
+    download service and waits for the result.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="RETURN_VALUES"><a class="permalink" href="#RETURN_VALUES">RETURN
+  VALUES</a></h1>
+<p class="Pp">0 on success. A negative error code on failure. When the library
+    has a client, this is the result of the request to the service.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ERRORS"><a class="permalink" href="#ERRORS">ERRORS</a></h1>
+<dl class="Bl-tag">
+  <dt id="0x80990002">[<a class="permalink" href="#0x80990002"><code class="Er">0x80990002</code></a>]</dt>
+  <dd>The library has no client: sceBgftServiceInit or sceBgftServiceIntInit did
+      not make one, or sceBgftServiceTerm or sceBgftServiceIntTerm removed
+    it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp">No page is referenced.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="HISTORY"><a class="permalink" href="#HISTORY">HISTORY</a></h1>
+<p class="Pp">ps4libdoc's firmware dumps first list the export in 3.00
+    (3.00-9.00). The dumps have gaps, so that bounds from above when it
+    appeared; it does not date it. This page describes firmware 11.00, the image
+    measured.</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">September 28, 2026</td>
+    <td class="foot-os">PS4</td>
+  </tr>
+</table>
+
+</div>
+<details class="evidence" id="evidence">
+<summary>Evidence</summary>
+<p class="dim">Where each fact on the page came from: the image, the firmware, the method and the task. The declaration in <code>orbis/libSceBgft.h</code> links here; the manual page's EVIDENCE lists the same.</p>
+<ul>
+<li>sceBgftServiceDownloadPauseTaskAll — NID neETvp+lxow.</li>
+<li>variadic: no.</li>
+<li>variadic method: prologue read with atlas-probe&#39;s disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 2 instruction(s) / 12 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule</li>
+<li>not established — arity: the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero</li>
+<li>not established — ceiling: no call site in the caller corpus (system modules, /system/common/lib, firmware 11.00): nothing bounds the arity from above</li>
+<li>image libSceBgft.sprx, firmware 11.00, sha256 6c2f79512e0a…. ABI-6.</li>
+<li>⚠ Every parameter name and type below, and the return type, are choices from names/libSceBgft.yaml. Nothing here measures a name or a return type.</li>
+<li>source of the returns: model-reading claude-opus-5-6 libSceBgft.sprx 0x337</li>
+<li>source of the doc: model-reading claude-opus-5-6 libSceBgft.sprx 0x7bf0</li>
+<li>source of the errors: model-reading claude-opus-5-6 libSceBgft.sprx 0x7be3</li>
+<li>source of the returns_doc: model-reading claude-opus-5-6 libSceBgft.sprx 0x7bf0</li>
+<li>⚠ ARITY CHOSEN BY A PERSON: names/libSceBgft.yaml gives 0 integer argument(s), within the measured no floor .. no ceiling, which do not fix the number alone. The list below is declared on that choice (decision-39); the bounds above stay the measurement.</li>
+<li>source of the arity: model-reading claude-opus-5-6 libSceBgft.sprx 0x337</li>
+<li>No float or stack argument: this follows from the argument count chosen, 0, a person&#39;s reading that the function takes no argument, not from a measurement (orbatlas decision-15).</li>
+</ul>
+</details>
+<aside class="aside">
+<div class="card"><div class="head">Established</div><div><span class="big">89%</span> <span class="dim">8 of 9</span></div><div class="bar"><i style="width: 89%"></i></div><div><i class="dot g-in-progress"></i>in progress</div><div class="dim">written by a person: 5 of 5</div><div class="dim">✓ no contradiction</div></div>
+<div class="card"><div class="head">Still open</div><ul><li><span>return width</span> <span class="dim">— no callers in any corpus: only from a console run or a new corpus; sourced (model-reading), not measured</span></li></ul></div>
+<div class="card"><div class="head">Availability</div><dl class="facts"><dt>exists since</dt><dd>11.00</dd><dt>as declared since</dt><dd>11.00</dd><dt>minimum SDK</dt><dd>not known</dd><dt>SDK gates</dt><dd>0</dd><dt>ps4libdoc</dt><dd>3.00-9.00</dd></dl></div>
+<div class="card"><div class="head">Types</div><ul class="plain"><li><a href="../types/int32_t.html">int32_t</a></li></ul></div>
+<div class="card"><div class="head">Download</div><ul class="plain"><li><a href="../include/orbis/libSceBgft.h">orbis/libSceBgft.h</a></li><li><a href="../man/orbis/man3/sceBgftServiceDownloadPauseTaskAll.3">sceBgftServiceDownloadPauseTaskAll.3</a></li></ul></div>
+</aside></section>
+<section class="platform" id="ps5">
+<h2 class="platform">PS5 · firmware 13.60</h2>
+<div class="chips"><span class="chip g-in-progress">89% established · in progress</span><span class="chip">NID neETvp+lxow</span><a class="chip" href="../include/prospero/libSceBgft.h">#include &lt;prospero/libSceBgft.h&gt;</a><span class="chip">measured since firmware 13.60</span></div>
+<div class="note">Rendered from <code>man/prospero/man3/sceBgftServiceDownloadPauseTaskAll.3</code> by the pinned mandoc (<code>-T html</code>): the page <code>man sceBgftServiceDownloadPauseTaskAll</code> shows, less its EVIDENCE, which is below. Every fact on it is a measurement of the image or a person's choice from <code>names/</code>; Evidence says where each came from.</div>
+<div class="manual">
+<table class="head">
+  <tr>
+    <td class="head-ltitle">SCEBGFTSERVICEDOWNLOADPAUSETASKALL(3)</td>
+    <td class="head-vol">Library Functions Manual</td>
+    <td class="head-rtitle">SCEBGFTSERVICEDOWNLOADPAUSETASKALL(3)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp"><code class="Nm">sceBgftServiceDownloadPauseTaskAll</code>
+    &#x2014; <span class="Nd">Pauses all download tasks</span></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LIBRARY"><a class="permalink" href="#LIBRARY">LIBRARY</a></h1>
+<p class="Pp">Library
+    <a class="permalink" href="#libSceBgft"><b class="Sy" id="libSceBgft">libSceBgft</b></a>,
+    module <span class="Pa">/system/common/lib/libSceBgft.sprx</span>, NID
+    <a class="permalink" href="#neETvp+lxow"><b class="Sy" id="neETvp+lxow">neETvp+lxow</b></a>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><code class="In">#include
+    &lt;<a class="In" href="../include/prospero/libSceBgft.h">prospero/libSceBgft.h</a>&gt;</code></p>
+<p class="Pp"><var class="Ft"><a class="type" href="../types/int32_t.html">int32_t</a></var>
+  <br/>
+  <code class="Fn">sceBgftServiceDownloadPauseTaskAll</code>(<var class="Fa" style="white-space: nowrap;">void</var>);</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Pauses all download tasks. The function sends the request to the
+    download service, with the number 0 as its option, and waits for the
+  result.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="RETURN_VALUES"><a class="permalink" href="#RETURN_VALUES">RETURN
+  VALUES</a></h1>
+<p class="Pp">0 on success. A negative error code on failure. When the library
+    has a client, this is the result of the request to the service.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ERRORS"><a class="permalink" href="#ERRORS">ERRORS</a></h1>
+<dl class="Bl-tag">
+  <dt id="0x80990002">[<a class="permalink" href="#0x80990002"><code class="Er">0x80990002</code></a>]</dt>
+  <dd>The library has no client: sceBgftServiceInit or sceBgftServiceIntInit did
+      not make one, or sceBgftServiceTerm or sceBgftServiceIntTerm removed
+    it.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp">No page is referenced.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="HISTORY"><a class="permalink" href="#HISTORY">HISTORY</a></h1>
+<p class="Pp">This page describes firmware 13.60, the image measured.</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">September 28, 2026</td>
+    <td class="foot-os">PS5</td>
+  </tr>
+</table>
+
+</div>
+<details class="evidence" id="evidence-ps5">
+<summary>Evidence</summary>
+<p class="dim">Where each fact on the page came from: the image, the firmware, the method and the task. The declaration in <code>prospero/libSceBgft.h</code> links here; the manual page's EVIDENCE lists the same.</p>
+<ul>
+<li>sceBgftServiceDownloadPauseTaskAll — NID neETvp+lxow.</li>
+<li>variadic: no.</li>
+<li>variadic method: prologue read with atlas-probe&#39;s disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 2 instruction(s) / 12 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule</li>
+<li>not established — arity: the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero</li>
+<li>not established — ceiling: no call site in the caller corpus (system modules, /system/common/lib, PS5 firmware 13.60): nothing bounds the arity from above</li>
+<li>image libSceBgft.sprx, firmware 13.60, sha256 dad38551fb53…. ABI-6.</li>
+<li>⚠ Every parameter name and type below, and the return type, are choices from names/ps5/libSceBgft.yaml. Nothing here measures a name or a return type.</li>
+<li>source of the returns: model-reading claude-opus-5-6 libSceBgft.sprx 0x1e7</li>
+<li>source of the returns_doc: model-reading claude-opus-5-6 libSceBgft.sprx 0x62c2</li>
+<li>source of the errors: model-reading claude-opus-5-6 libSceBgft.sprx 0x62b3</li>
+<li>source of the doc: model-reading claude-opus-5-6 libSceBgft.sprx 0x62c0</li>
+<li>⚠ ARITY CHOSEN BY A PERSON: names/ps5/libSceBgft.yaml gives 0 integer argument(s), within the measured no floor .. no ceiling, which do not fix the number alone. The list below is declared on that choice (decision-39); the bounds above stay the measurement.</li>
+<li>source of the arity: model-reading claude-opus-5-6 libSceBgft.sprx 0x1e7</li>
+<li>No float or stack argument: this follows from the argument count chosen, 0, a person&#39;s reading that the function takes no argument, not from a measurement (orbatlas decision-15).</li>
+</ul>
+</details>
+<aside class="aside">
+<div class="card"><div class="head">Established</div><div><span class="big">89%</span> <span class="dim">8 of 9</span></div><div class="bar"><i style="width: 89%"></i></div><div><i class="dot g-in-progress"></i>in progress</div><div class="dim">written by a person: 5 of 5</div><div class="dim">✓ no contradiction</div></div>
+<div class="card"><div class="head">Still open</div><ul><li><span>return width</span> <span class="dim">— no callers in any corpus: only from a console run or a new corpus; sourced (model-reading), not measured</span></li></ul></div>
+<div class="card"><div class="head">Availability</div><dl class="facts"><dt>exists since</dt><dd>13.60</dd><dt>as declared since</dt><dd>13.60</dd><dt>minimum SDK</dt><dd>not known</dd><dt>SDK gates</dt><dd>0</dd><dt>ps4libdoc&#39;s PS4 dumps</dt><dd>3.00-9.00</dd></dl></div>
+<div class="card"><div class="head">Types</div><ul class="plain"><li><a href="../types/int32_t.html">int32_t</a></li></ul></div>
+<div class="card"><div class="head">Download</div><ul class="plain"><li><a href="../include/prospero/libSceBgft.h">prospero/libSceBgft.h</a></li><li><a href="../man/prospero/man3/sceBgftServiceDownloadPauseTaskAll.3">sceBgftServiceDownloadPauseTaskAll.3</a></li></ul></div>
+</aside></section>
+</div>
+<div class="page-downloads"><span class="faint">PS4</span><a class="button" href="../include/orbis/libSceBgft.h" download>↓ libSceBgft.h</a><a class="button" href="../man/orbis/man3/sceBgftServiceDownloadPauseTaskAll.3" download>↓ sceBgftServiceDownloadPauseTaskAll.3</a><span class="faint">PS5</span><a class="button" href="../include/prospero/libSceBgft.h" download>↓ libSceBgft.h</a><a class="button" href="../man/prospero/man3/sceBgftServiceDownloadPauseTaskAll.3" download>↓ sceBgftServiceDownloadPauseTaskAll.3</a></div>
+</main>
+
+</div>
+<footer class="notice">
+<p>Released under the <a href="../UNLICENSE">Unlicense</a>, except third-party material such as FreeBSD manual text, which retains its own terms and notices.</p>
+<p><strong>orbatlas is not affiliated with or endorsed by Sony Interactive Entertainment.</strong> It declares the system API of a console Sony makes, from measurements of the console's own binaries; no code of Sony's is on this site.</p>
+<p>Export names from <a href="https://github.com/idc/ps4libdoc">ps4libdoc</a> and <a href="https://github.com/claimore22/ps5rs">ps5rs</a>, each kept only where it hashes to its NID. References to FreeBSD manual pages link to <a href="https://man.freebsd.org/">man.freebsd.org</a>. The sections marked FreeBSD’s in the manuals (DESCRIPTION, RETURN VALUES and ERRORS) are copied from those pages; the headers carry their one-line descriptions. Their notices are in <a href="../LICENSE-FreeBSD">LICENSE-FreeBSD</a>, with the source pages and pinned commits. Built by <code>atlas-cli site</code> (decision-34).</p>
+</footer>
+</body>
+</html>

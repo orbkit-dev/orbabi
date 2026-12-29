@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm scePthreadCondDestroy
-.Nd "not described"
+.Nd "Destroys the condition variable *cond and frees its memory"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,21 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadCondDestroy "void *"
+.Fn scePthreadCondDestroy "pthread_cond_t *cond"
 .Sh DESCRIPTION
-Not described.
+Destroys the condition variable *cond and frees its memory.
+If *cond was never initialized, the function does nothing and returns 0. The
+function converts a failure to an SCE error code.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020016"
+The condition variable is already destroyed.
+.El
 .Sh SEE ALSO
 .Xr pthread_cond_destroy 3
 .Pp
@@ -42,7 +49,6 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadCondDestroy \(em NID g+PZd2hiacg.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -51,8 +57,166 @@ arity floor 1 \(em the callee itself at 0x13e60.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 225 call site(s) in 12 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 225 call site(s):
+libSceAvPlayerStreaming.sprx:fn_178d0:0x17921, libSceEditMp4.sprx:fn_cb0:0xd09,
+libSceVdecSavc.sprx:fn_6da0:0x6ddf, libSceVdecSavc.sprx:fn_6e10:0x6e4f,
+libSceVdecSavc.sprx:fn_6e80:0x6ebf, libSceVdecSavc.sprx:fn_7d50:0x7d8f,
+libSceVdecSavc.sprx:fn_7dc0:0x7df0, libSceVdecSavc.sprx:fn_7e20:0x7e50,
+libSceVdecSavc.sprx:fn_7e80:0x7ebf, libSceVdecSavc.sprx:fn_7ef0:0x7f20,
+libSceVdecSavc.sprx:fn_7f50:0x7f80, libSceVdecSavc.sprx:fn_7fb0:0x7fef,
+libSceVdecSavc.sprx:fn_8020:0x8050, libSceVdecSavc.sprx:fn_8080:0x80b0,
+libSceVdecSavc.sprx:fn_baf0:0xbb2f, libSceVdecSavc.sprx:fn_bb60:0xbb9f,
+libSceVdecSavc.sprx:fn_bbd0:0xbc00, libSceVdecSavc.sprx:fn_bc30:0xbc60,
+libSceVdecSavc.sprx:fn_bc90:0xbccf, libSceVdecSavc.sprx:fn_bd00:0xbd3f,
+libSceVdecSavc.sprx:fn_bd70:0xbda0, libSceVdecSavc.sprx:fn_bdd0:0xbe00,
+libSceVdecSavc.sprx:fn_ec80:0xece8, libSceVdecSavc.sprx:fn_ec80:0xecfe,
+libSceVdecSavc.sprx:fn_ed40:0xed7f, libSceVdecSavc.sprx:fn_edb0:0xee18,
+libSceVdecSavc.sprx:fn_edb0:0xee2e, libSceVdecSavc.sprx:fn_fb00:0xfb3f,
+libSceVdecSavc.sprx:fn_fb70:0xfba0, libSceVdecSavc.sprx:fn_fbd0:0xfc00,
+libSceVdecSavc2.native.sprx:fn_228b0:0x228e0,
+libSceVdecSavc2.native.sprx:fn_22910:0x22940,
+libSceVdecSavc2.native.sprx:fn_22970:0x229a0,
+libSceVdecSavc2.native.sprx:fn_229d0:0x22a00,
+libSceVdecSavc2.native.sprx:fn_22a70:0x22aaf,
+libSceVdecSavc2.native.sprx:fn_22ae0:0x22b1f,
+libSceVdecSavc2.native.sprx:fn_22b50:0x22b80,
+libSceVdecSavc2.native.sprx:fn_22bb0:0x22be0,
+libSceVdecSavc2.native.sprx:fn_22c10:0x22c4f,
+libSceVdecSavc2.native.sprx:fn_22c80:0x22cbf,
+libSceVdecSavc2.native.sprx:fn_22cf0:0x22d20,
+libSceVdecSavc2.native.sprx:fn_22d50:0x22d80,
+libSceVdecSavc2.native.sprx:fn_22db0:0x22def,
+libSceVdecSavc2.native.sprx:fn_22e20:0x22e5f,
+libSceVdecSavc2.native.sprx:fn_22e90:0x22ec0,
+libSceVdecSavc2.native.sprx:fn_22ef0:0x22f20,
+libSceVdecSavc2.native.sprx:fn_22f50:0x22f8f,
+libSceVdecSavc2.native.sprx:fn_22fc0:0x22fff,
+libSceVdecSavc2.native.sprx:fn_23030:0x23060,
+libSceVdecSavc2.native.sprx:fn_23090:0x230c0,
+libSceVdecSavc2.native.sprx:fn_248c0:0x248ff,
+libSceVdecSavc2.native.sprx:fn_24930:0x2496f,
+libSceVdecSavc2.native.sprx:fn_249a0:0x249d0,
+libSceVdecSavc2.native.sprx:fn_24a00:0x24a30,
+libSceVdecSavc2.native.sprx:fn_24a60:0x24a9f,
+libSceVdecSavc2.native.sprx:fn_24ad0:0x24b0f,
+libSceVdecSavc2.native.sprx:fn_24b40:0x24b70,
+libSceVdecSavc2.native.sprx:fn_24ba0:0x24bd0,
+libSceVdecSavc2.native.sprx:fn_24c00:0x24c3f,
+libSceVdecSavc2.native.sprx:fn_24c70:0x24caf,
+libSceVdecSavc2.native.sprx:fn_24ce0:0x24d10,
+libSceVdecSavc2.native.sprx:fn_24d40:0x24d70,
+libSceVdecSavc2.native.sprx:fn_25ea0:0x25f25,
+libSceVdecSavc2.sprx:fn_25040:0x25070, libSceVdecSavc2.sprx:fn_250a0:0x250d0,
+libSceVdecSavc2.sprx:fn_25100:0x25130, libSceVdecSavc2.sprx:fn_25160:0x25190,
+libSceVdecSavc2.sprx:fn_25200:0x2523f, libSceVdecSavc2.sprx:fn_25270:0x252af,
+libSceVdecSavc2.sprx:fn_252e0:0x25310, libSceVdecSavc2.sprx:fn_25340:0x25370,
+libSceVdecSavc2.sprx:fn_253a0:0x253df, libSceVdecSavc2.sprx:fn_25410:0x2544f,
+libSceVdecSavc2.sprx:fn_25480:0x254b0, libSceVdecSavc2.sprx:fn_254e0:0x25510,
+libSceVdecSavc2.sprx:fn_25540:0x2557f, libSceVdecSavc2.sprx:fn_255b0:0x255ef,
+libSceVdecSavc2.sprx:fn_25620:0x25650, libSceVdecSavc2.sprx:fn_25680:0x256b0,
+libSceVdecSavc2.sprx:fn_256e0:0x2571f, libSceVdecSavc2.sprx:fn_25750:0x2578f,
+libSceVdecSavc2.sprx:fn_257c0:0x257f0, libSceVdecSavc2.sprx:fn_25820:0x25850,
+libSceVdecSavc2.sprx:fn_26ab0:0x26aef, libSceVdecSavc2.sprx:fn_26b20:0x26b5f,
+libSceVdecSavc2.sprx:fn_26b90:0x26bc0, libSceVdecSavc2.sprx:fn_26bf0:0x26c20,
+libSceVdecSavc2.sprx:fn_26c50:0x26c8f, libSceVdecSavc2.sprx:fn_26cc0:0x26cff,
+libSceVdecSavc2.sprx:fn_26d30:0x26d60, libSceVdecSavc2.sprx:fn_26d90:0x26dc0,
+libSceVdecSavc2.sprx:fn_26df0:0x26e2f, libSceVdecSavc2.sprx:fn_26e60:0x26e9f,
+libSceVdecSavc2.sprx:fn_26ed0:0x26f00, libSceVdecSavc2.sprx:fn_26f30:0x26f60,
+libSceVdecSavc2.sprx:fn_280d0:0x2814f,
+libSceVdecShevc.native.sprx:fn_26df0:0x26e7f,
+libSceVdecShevc.native.sprx:fn_26df0:0x26ed4,
+libSceVdecShevc.native.sprx:fn_2a920:0x2a950,
+libSceVdecShevc.native.sprx:fn_2a980:0x2a9b0,
+libSceVdecShevc.native.sprx:fn_2a9e0:0x2aa10,
+libSceVdecShevc.native.sprx:fn_2aa40:0x2aa70,
+libSceVdecShevc.native.sprx:fn_2d610:0x2d64f,
+libSceVdecShevc.native.sprx:fn_2d680:0x2d6bf,
+libSceVdecShevc.native.sprx:fn_2d6f0:0x2d720,
+libSceVdecShevc.native.sprx:fn_2d750:0x2d780,
+libSceVdecShevc.native.sprx:fn_2d7b0:0x2d7ef,
+libSceVdecShevc.native.sprx:fn_2d820:0x2d85f,
+libSceVdecShevc.native.sprx:fn_2d890:0x2d8c0,
+libSceVdecShevc.native.sprx:fn_2d8f0:0x2d920,
+libSceVdecShevc.native.sprx:fn_2d950:0x2d98f,
+libSceVdecShevc.native.sprx:fn_2d9c0:0x2d9ff,
+libSceVdecShevc.native.sprx:fn_2da30:0x2da60,
+libSceVdecShevc.native.sprx:fn_2da90:0x2dac0,
+libSceVdecShevc.native.sprx:fn_2daf0:0x2db2f,
+libSceVdecShevc.native.sprx:fn_2db60:0x2db9f,
+libSceVdecShevc.native.sprx:fn_2dbd0:0x2dc00,
+libSceVdecShevc.native.sprx:fn_2dc30:0x2dc60,
+libSceVdecShevc.native.sprx:fn_2dc90:0x2dccf,
+libSceVdecShevc.native.sprx:fn_2dd00:0x2dd3f,
+libSceVdecShevc.native.sprx:fn_2dd70:0x2dda0,
+libSceVdecShevc.native.sprx:fn_2ddd0:0x2de00,
+libSceVdecShevc.native.sprx:fn_2de30:0x2de6f,
+libSceVdecShevc.native.sprx:fn_2dea0:0x2dedf,
+libSceVdecShevc.native.sprx:fn_2df10:0x2df40,
+libSceVdecShevc.native.sprx:fn_2df70:0x2dfa0,
+libSceVdecShevc.native.sprx:fn_2fb40:0x2fb7f,
+libSceVdecShevc.native.sprx:fn_2fbb0:0x2fbef,
+libSceVdecShevc.native.sprx:fn_2fc20:0x2fc50,
+libSceVdecShevc.native.sprx:fn_2fc80:0x2fcb0,
+libSceVdecShevc.native.sprx:fn_2fce0:0x2fd1f,
+libSceVdecShevc.native.sprx:fn_2fd50:0x2fd8f,
+libSceVdecShevc.native.sprx:fn_2fdc0:0x2fdf0,
+libSceVdecShevc.native.sprx:fn_2fe20:0x2fe50,
+libSceVdecShevc.native.sprx:fn_2fe80:0x2febf,
+libSceVdecShevc.native.sprx:fn_2fef0:0x2ff2f,
+libSceVdecShevc.native.sprx:fn_2ff60:0x2ff90,
+libSceVdecShevc.native.sprx:fn_2ffc0:0x2fff0,
+libSceVdecShevc.native.sprx:fn_30020:0x3005f,
+libSceVdecShevc.native.sprx:fn_30090:0x300cf,
+libSceVdecShevc.native.sprx:fn_30100:0x30130,
+libSceVdecShevc.native.sprx:fn_30160:0x30190,
+libSceVdecShevc.native.sprx:fn_32390:0x323fb,
+libSceVdecShevc.sprx:fn_279e0:0x27a1d, libSceVdecShevc.sprx:fn_279e0:0x27a3c,
+libSceVdecShevc.sprx:fn_279e0:0x27a5b, libSceVdecShevc.sprx:fn_279e0:0x27a7a,
+libSceVdecShevc.sprx:fn_279e0:0x27a99, libSceVdecShevc.sprx:fn_279e0:0x27b3c,
+libSceVdecShevc.sprx:fn_279e0:0x27b5b, libSceVdecShevc.sprx:fn_279e0:0x27b7a,
+libSceVdecShevc.sprx:fn_279e0:0x27b99, libSceVdecShevc.sprx:fn_279e0:0x27bb8,
+libSceVdecShevc.sprx:fn_279e0:0x27bd7, libSceVdecShevc.sprx:fn_2b1b0:0x2b1e0,
+libSceVdecShevc.sprx:fn_2b210:0x2b240, libSceVdecShevc.sprx:fn_2b270:0x2b2a0,
+libSceVdecShevc.sprx:fn_2b2d0:0x2b300, libSceVdecShevc.sprx:fn_2d380:0x2d3bf,
+libSceVdecShevc.sprx:fn_2d3f0:0x2d42f, libSceVdecShevc.sprx:fn_2d460:0x2d490,
+libSceVdecShevc.sprx:fn_2d4c0:0x2d4f0, libSceVdecShevc.sprx:fn_2d520:0x2d55f,
+libSceVdecShevc.sprx:fn_2d590:0x2d5cf, libSceVdecShevc.sprx:fn_2d600:0x2d630,
+libSceVdecShevc.sprx:fn_2d660:0x2d690, libSceVdecShevc.sprx:fn_2d6c0:0x2d6ff,
+libSceVdecShevc.sprx:fn_2d730:0x2d76f, libSceVdecShevc.sprx:fn_2d7a0:0x2d7d0,
+libSceVdecShevc.sprx:fn_2d800:0x2d830, libSceVdecShevc.sprx:fn_2d860:0x2d89f,
+libSceVdecShevc.sprx:fn_2d8d0:0x2d90f, libSceVdecShevc.sprx:fn_2d940:0x2d970,
+libSceVdecShevc.sprx:fn_2d9a0:0x2d9d0, libSceVdecShevc.sprx:fn_2da00:0x2da3f,
+libSceVdecShevc.sprx:fn_2da70:0x2daaf, libSceVdecShevc.sprx:fn_2dae0:0x2db10,
+libSceVdecShevc.sprx:fn_2db40:0x2db70, libSceVdecShevc.sprx:fn_2dba0:0x2dbdf,
+libSceVdecShevc.sprx:fn_2dc10:0x2dc4f, libSceVdecShevc.sprx:fn_2dc80:0x2dcb0,
+libSceVdecShevc.sprx:fn_2dce0:0x2dd10, libSceVdecShevc.sprx:fn_2f900:0x2f93f,
+libSceVdecShevc.sprx:fn_2f970:0x2f9af, libSceVdecShevc.sprx:fn_2f9e0:0x2fa10,
+libSceVdecShevc.sprx:fn_2fa40:0x2fa70, libSceVdecShevc.sprx:fn_2faa0:0x2fadf,
+libSceVdecShevc.sprx:fn_2fb10:0x2fb4f, libSceVdecShevc.sprx:fn_2fb80:0x2fbb0,
+libSceVdecShevc.sprx:fn_2fbe0:0x2fc10, libSceVdecShevc.sprx:fn_2fc40:0x2fc7f,
+libSceVdecShevc.sprx:fn_2fcb0:0x2fcef, libSceVdecShevc.sprx:fn_2fd20:0x2fd50,
+libSceVdecShevc.sprx:fn_2fd80:0x2fdb0, libSceVdecShevc.sprx:fn_2fde0:0x2fe1f,
+libSceVdecShevc.sprx:fn_2fe50:0x2fe8f, libSceVdecShevc.sprx:fn_2fec0:0x2fef0,
+libSceVdecShevc.sprx:fn_2ff20:0x2ff50, libSceVdecShevc.sprx:fn_315d0:0x3163b,
+libSceVdecSvp9.native.sprx:fn_36cb0:0x36d28, libSceVdecsw.sprx:fn_3200:0x321c,
+libSceVdecsw.sprx:fn_3200:0x3228, libSceVdecsw.sprx:fn_3200:0x3234,
+libSceVdecsw.sprx:fn_3200:0x3240, libSceVdecsw.sprx:fn_3200:0x324c,
+libSceVdecsw.sprx:fn_3200:0x3258, libSceVdecsw.sprx:fn_3200:0x3264,
+libSceVdecsw.sprx:fn_3200:0x3270,
+libSceVideoRecording.native.sprx:fn_68c0:0x694b,
+libSceVideodec.sprx:fn_ad0:0xae6, libSceVideodec.sprx:fn_ad0:0xaef,
+libSceVideodec.sprx:fn_ad0:0xaf8, libSceVideodec.sprx:fn_ad0:0xb01,
+libSceVideodec.sprx:fn_ad0:0xb0d, libSceVideodec.sprx:fn_ad0:0xb19,
+libSceVideodec.sprx:fn_ad0:0xb25, libSceVideodec.sprx:fn_ad0:0xb31,
+libSceVideodec2.sprx:fn_3300:0x331c, libSceVideodec2.sprx:fn_3300:0x3328,
+libSceVideodec2.sprx:fn_3300:0x3334, libSceVideodec2.sprx:fn_3300:0x3340,
+libSceVideodec2.sprx:fn_3300:0x334c, libSceVideodec2.sprx:fn_3300:0x3358,
+libSceVideodec2.sprx:fn_3300:0x3364, libSceVideodec2.sprx:fn_3300:0x3370.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,14 +232,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 226 call site(s) in 12 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 226 call site(s) in 12 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 226 call site(s) in 12 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -85,39 +258,36 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 226 call site(s) in 12 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (432 call site(s) of system
-modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (432 call site(s) of
+system modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret
+the run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x13e6f
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x13e64
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x13e69
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x52eb
+.It
+param 0 (cond): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x13e64; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x13e64
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 1 integer
+argument(s), within the measured floor 1 .. ceiling 1, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x13e64
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

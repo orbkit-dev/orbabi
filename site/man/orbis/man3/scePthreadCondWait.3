@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm scePthreadCondWait
-.Nd "not described"
+.Nd "Releases *mutex and waits without a time limit until another thread wakes the condition variable *cond"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,29 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadCondWait "void *" "void *"
+.Fn scePthreadCondWait "pthread_cond_t *cond" "pthread_mutex_t *mutex"
 .Sh DESCRIPTION
-Not described.
+Releases *mutex and waits without a time limit until another thread wakes the
+condition variable *cond.
+The function locks the mutex again before it returns.
+The calling thread must hold the mutex.
+The wait is a cancellation point.
+When *cond is NULL, the function creates the variable first.
+It converts a failure to an SCE error code.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020001"
+The calling thread does not hold the mutex, or *mutex is NULL or 1.
+.It Bq Er "0x80020016"
+The condition variable or the mutex is already destroyed.
+.It Bq Er "0x8002000C"
+There is not enough memory to create the condition variable.
+.El
 .Sh SEE ALSO
 .Xr pthread_cond_wait 3
 .Pp
@@ -44,7 +59,6 @@ links.
 .Bl -bullet
 .It
 scePthreadCondWait \(em NID WKAXJ4XBPQ4.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -53,8 +67,41 @@ arity floor 2 \(em the callee itself at 0x138c0.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 2 \(em 55 call site(s) in 5 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 55 call site(s):
+libSceVdecSavc.sprx:fn_c240:0xc2a6, libSceVdecSavc.sprx:fn_d9f0:0xda46,
+libSceVdecSavc.sprx:fn_dad0:0xdb26, libSceVdecSavc.sprx:fn_dbb0:0xdc06,
+libSceVdecSavc.sprx:fn_e160:0xe206, libSceVdecSavc.sprx:fn_f020:0xf076,
+libSceVdecSavc.sprx:fn_f1b0:0xf216, libSceVdecSavc.sprx:fn_f4a0:0xf546,
+libSceVdecSavc.sprx:fn_100e0:0x10186, libSceVdecSavc.sprx:fn_1aaa0:0x1ab46,
+libSceVdecSavc.sprx:fn_1b550:0x1b5d6, libSceVdecSavc.sprx:fn_1c110:0x1c186,
+libSceVdecSavc.sprx:fn_1c250:0x1c2e6, libSceVdecSavc2.sprx:fn_28920:0x289a6,
+libSceVdecSavc2.sprx:fn_2c6e0:0x2c7d6, libSceVdecSavc2.sprx:fn_30660:0x306f6,
+libSceVdecSavc2.sprx:fn_308b0:0x308f6, libSceVdecSavc2.sprx:fn_30950:0x30986,
+libSceVdecSavc2.sprx:fn_309e0:0x30a26, libSceVdecSavc2.sprx:fn_30ff0:0x333e6,
+libSceVdecSavc2.sprx:fn_33490:0x33576, libSceVdecSavc2.sprx:fn_36e70:0x36eb6,
+libSceVdecSavc2.sprx:fn_3f0d0:0x3f1f6, libSceVdecSavc2.sprx:fn_41600:0x41656,
+libSceVdecSavc2.sprx:fn_416d0:0x41716, libSceVdecSavc2.sprx:fn_41900:0x41946,
+libSceVdecSavc2.sprx:fn_41ce0:0x41d16, libSceVdecSavc2.sprx:fn_41d80:0x41db6,
+libSceVdecSavc2.sprx:fn_41ea0:0x41ed6, libSceVdecSavc2.sprx:fn_422d0:0x42336,
+libSceVdecShevc.sprx:fn_296d0:0x29756, libSceVdecShevc.sprx:fn_297c0:0x29916,
+libSceVdecShevc.sprx:fn_30ea0:0x30fa6, libSceVdecShevc.sprx:fn_34640:0x346d6,
+libSceVdecShevc.sprx:fn_34810:0x34856, libSceVdecShevc.sprx:fn_348b0:0x348e6,
+libSceVdecShevc.sprx:fn_34940:0x34986, libSceVdecShevc.sprx:fn_354b0:0x35e26,
+libSceVdecShevc.sprx:fn_35ed0:0x35f76, libSceVdecShevc.sprx:fn_3a420:0x3a466,
+libSceVdecShevc.sprx:fn_3e290:0x3e391, libSceVdecShevc.sprx:fn_41ec0:0x41fe6,
+libSceVdecShevc.sprx:fn_44a50:0x44aa6, libSceVdecShevc.sprx:fn_44b30:0x44b76,
+libSceVdecShevc.sprx:fn_44d70:0x44db6, libSceVdecShevc.sprx:fn_45ca0:0x45cd6,
+libSceVdecShevc.sprx:fn_45d40:0x45d76, libSceVdecShevc.sprx:fn_45e60:0x45f56,
+libSceVdecShevc.sprx:fn_4eb10:0x4eb56, libSceVdecShevc.sprx:fn_52ec0:0x53026,
+libSceVdecShevc.sprx:fn_7e990:0x7e9f6,
+libSceVideoCoreInterface.sprx:fn_2790:0x2893,
+libSceVideoCoreInterface.sprx:fn_3be0:0x3c83, libSceVoice.sprx:fn_73e0:0x7445,
+libSceVoice.sprx:fn_e4e0:0xe57b.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -70,14 +117,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 59 call site(s) in 9 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 59 call site(s) in 9 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 59 call site(s) in 9 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -87,39 +143,40 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 59 call site(s) in 9 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (75 call site(s) of system
-modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (75 call site(s) of
+system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the
+run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x138cf
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x138c4
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x138c9
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x138c9
+.It
+param 0 (cond): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x138c4; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x138c4
+.It
+param 1 (mutex): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x138c4; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x138c4
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 2 integer
+argument(s), within the measured floor 2 .. ceiling 2, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x138c4
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.

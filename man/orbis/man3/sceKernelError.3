@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceKernelError
-.Nd "not described"
+.Nd "Converts an error number to a kernel error code by adding 0x80020000"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,11 +16,14 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelError "int64_t"
+.Fn sceKernelError "int32_t error"
 .Sh DESCRIPTION
-Not described.
+Converts an error number to a kernel error code by adding 0x80020000.
+Zero stays zero.
+The value is not checked.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+0 when error is 0, otherwise error + 0x80020000.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -39,7 +42,6 @@ links.
 .Bl -bullet
 .It
 sceKernelError \(em NID D4yla3vx4tY.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -48,11 +50,16 @@ arity floor 1 \(em the callee itself at 0x14e50.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 of that floor the other uses in registers give 0, and reads as an operand, a
 move alone not counted, the rest: argument 0 read at 0x14e50, 64 bits (ABI-130).
 .It
 arity ceiling 1 \(em 1 call site(s) in 1 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 1 call site(s):
+libSceVideoRecording.sprx:fn_43050:0x430e2.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -68,14 +75,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 2 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 2 call site(s) in 1 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 2 call site(s) in 1 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -85,40 +101,24 @@ the first 4 instruction(s) / 12 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 2 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (170 call site(s) of system
-modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
-.It
-the class of parameter(s) 0 is what callers passed, not a use in the function
-(170 call site(s) of system modules, /system/common/lib, firmware 11.00).
+return width held to: most callers read rax at 32 bits (170 call site(s) of
+system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the
+run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-130,
-ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ABI-31, ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x14e50
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14e50
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x14e58
+.It
+param 0 (error): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x14e56; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x14e50
 .El

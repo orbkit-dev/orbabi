@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm scePthreadAttrDestroy
-.Nd "not described"
+.Nd "Destroys the thread attributes object *attr: frees its memory and sets *attr to NULL"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,14 +16,22 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadAttrDestroy "void *"
+.Fn scePthreadAttrDestroy "pthread_attr_t *attr"
 .Sh DESCRIPTION
-Not described.
+Destroys the thread attributes object *attr: frees its memory and sets *attr to
+NULL.
+The function passes attr to pthread_attr_destroy unchanged and converts a
+failure to an SCE error code.
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020016"
+attr or *attr is NULL.
+.El
 .Sh SEE ALSO
 .Xr pthread_attr_destroy 3
 .Pp
@@ -44,7 +52,6 @@ orbis/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadAttrDestroy \(em NID 62KCwEMmzcM.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -53,8 +60,61 @@ arity floor 1 \(em the callee itself at 0x133e0.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 94 call site(s) in 17 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 94 call site(s):
+libSceCompanionHttpd.sprx:fn_ea40:0xeae9, libSceDepth.sprx:fn_2e180:0x2e1d0,
+libSceDtcpIp.sprx:fn_a10:0xac6, libSceDtcpIp.sprx:fn_2dd0:0x2e9f,
+libSceHmd.sprx:fn_43e0:0x44d0, libSceHttp.sprx:fn_182e0:0x18397,
+libSceHttp2.sprx:fn_830:0x8a3, libSceHttp2.sprx:fn_910:0x974,
+libSceHttp2.sprx:fn_9d0:0xa39, libSceHttp2.sprx:fn_aa0:0xb13,
+libSceHttp2.sprx:fn_b80:0xbef, libSceHttp2.sprx:fn_c50:0xcc2,
+libSceHttp2.sprx:fn_d30:0xd94, libSceHttp2.sprx:fn_df0:0xe54,
+libSceHttp2.sprx:fn_eb0:0xf19, libSceHttp2.sprx:fn_f80:0xfe9,
+libSceHttp2.sprx:fn_1050:0x10b4, libSceHttp2.sprx:fn_1110:0x1174,
+libSceHttp2.sprx:fn_11d0:0x1241, libSceHttp2.sprx:fn_12e0:0x1358,
+libSceHttp2.sprx:fn_1430:0x149f, libSceHttp2.sprx:fn_1510:0x1579,
+libSceHttp2.sprx:fn_15e0:0x164f, libSceHttp2.sprx:fn_16b0:0x171f,
+libSceHttp2.sprx:fn_1780:0x17f3, libSceHttp2.sprx:fn_1860:0x18cf,
+libSceHttp2.sprx:fn_1940:0x19bc, libSceHttp2.sprx:fn_1a40:0x1aaf,
+libSceHttp2.sprx:fn_1b20:0x1b9c, libSceHttp2.sprx:fn_1c20:0x1c9f,
+libSceHttp2.sprx:fn_1d60:0x1dc4, libSceHttp2.sprx:fn_1e20:0x1e89,
+libSceHttp2.sprx:fn_1ef0:0x1f59, libSceHttp2.sprx:fn_1fc0:0x2024,
+libSceHttp2.sprx:fn_2080:0x20e7, libSceHttp2.sprx:fn_2150:0x21bf,
+libSceHttp2.sprx:fn_2230:0x229f, libSceHttp2.sprx:fn_2310:0x2388,
+libSceHttp2.sprx:fn_2400:0x2473, libSceHttp2.sprx:fn_24e0:0x2553,
+libSceHttp2.sprx:fn_25c0:0x262f, libSceHttp2.sprx:fn_2690:0x26f4,
+libSceHttp2.sprx:fn_2750:0x27b9, libSceHttp2.sprx:fn_2820:0x2889,
+libSceHttp2.sprx:fn_28f0:0x2959, libSceHttp2.sprx:fn_29c0:0x2a29,
+libSceHttp2.sprx:fn_2a90:0x2aff, libSceHttp2.sprx:fn_2b70:0x2bd7,
+libSceHttp2.sprx:fn_2c40:0x2ca9, libSceHttp2.sprx:fn_2d20:0x2d84,
+libSceHttp2.sprx:fn_2de0:0x2e4f, libSceHttp2.sprx:fn_2ec0:0x2f27,
+libSceHttp2.sprx:fn_2f90:0x2ff9, libSceHttp2.sprx:fn_3060:0x30be,
+libSceHttp2.sprx:fn_3110:0x3177, libSceHttp2.sprx:fn_31e0:0x324c,
+libSceHttp2.sprx:fn_32d0:0x3337, libSceHttp2.sprx:fn_33a0:0x3407,
+libSceHttp2.sprx:fn_3470:0x34d7, libSceHttp2.sprx:fn_3540:0x35a7,
+libSceHttp2.sprx:fn_3610:0x3677, libSceHttp2.sprx:fn_36e0:0x374f,
+libSceHttp2.sprx:fn_37c0:0x3829, libSceHttp2.sprx:fn_3890:0x38f9,
+libSceHttp2.sprx:fn_3960:0x39dc, libSceHttp2.sprx:fn_3a60:0x3ad2,
+libSceHttp2.sprx:fn_3b40:0x3bb7, libSceHttp2.sprx:fn_3c20:0x3c97,
+libSceHttp2.sprx:fn_3d00:0x3d7b, libSceHttp2.sprx:fn_3df0:0x3e67,
+libSceHttp2.sprx:fn_3ed0:0x3f4b, libSceHttp2.sprx:fn_3fc0:0x4029,
+libSceHttp2.sprx:fn_4090:0x40f9, libSceHttp2.sprx:fn_4540:0x4601,
+libSceHttpCache.sprx:fn_31360:0x313c6, libSceMove.sprx:fn_260:0x490,
+libSceNKWeb.sprx:fn_c610:0xc694, libSceNKWeb.sprx:fn_19120:0x19196,
+libSceNKWeb.sprx:fn_1f300:0x1f373, libSceNKWeb.sprx:fn_1f300:0x1f3c0,
+libSceNpCommon.sprx:fn_7600:0x76e8, libSceNpMatching2.sprx:fn_375a0:0x3764a,
+libSceNpMatching2.sprx:fn_3a520:0x3a5ca, libSceSsl2.sprx:fn_16a0:0x1716,
+libSceSsl2.sprx:fn_19e0:0x1a53, libSceSsl2.sprx:fn_3650:0x36cb,
+libSceVdecSavc2.sprx:fn_42090:0x42136, libSceVdecShevc.sprx:fn_46440:0x464d9,
+libSceVideoCoreServerInterface.sprx:fn_2e80:0x2ebf,
+libSceVideoNativeExtEssential.sprx:fn_12870:0x129ca,
+libSceVideoNativeExtEssential.sprx:fn_12a30:0x12b97,
+libSceWeb.sprx:fn_ea970:0xea9e6, libSceWeb.sprx:fn_f0b50:0xf0bc3,
+libSceWeb.sprx:fn_f0b50:0xf0c10.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -70,14 +130,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 94 call site(s) in 17 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 94 call site(s) in 17 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 94 call site(s) in 17 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -87,39 +156,28 @@ the first 8 instruction(s) / 22 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 94 call site(s) in 17 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (124 call site(s) of system
-modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
+return width held to: most callers read rax at 32 bits (124 call site(s) of
+system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the
+run reached follows a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x133ef
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x133e4
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x133e9
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x133e9
+.It
+param 0 (attr): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x133e4; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x133e4
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-return forwarder, ABI-71.
