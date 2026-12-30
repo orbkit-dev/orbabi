@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libScePngEnc.h
 .Ft "int32_t"
-.Fn scePngEncEncode "void *handle" "const void *param" "void *output_information"
+.Fn scePngEncEncode "void *handle" "const void *param" "ScePngEncOutputInfo *output_information"
 .Sh DESCRIPTION
 Encodes an image in memory as a PNG file.
 .Bl -tag -width Ds
@@ -129,10 +129,10 @@ libScePngEnc.sprx 0x284; source of the name: model-reading claude-opus-5-6
 libScePngEnc.sprx 0x4ba; source of the doc: model-reading claude-opus-5-6
 libScePngEnc.sprx 0x4ba
 .It
-param 2 (output_information): source of the type: model-reading claude-opus-5-6
-libScePngEnc.sprx 0x567; source of the name: model-reading claude-opus-5-6
+param 2 (output_information): source of the name: model-reading claude-opus-5-6
 libScePngEnc.sprx 0x57c; source of the doc: model-reading claude-opus-5-6
-libScePngEnc.sprx 0x57c
+libScePngEnc.sprx 0x57c; source of the type: model-reading claude-opus-5-6
+libScePngEnc.sprx 0x567
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libScePngEnc.yaml gives 3 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the

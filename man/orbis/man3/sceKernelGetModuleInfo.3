@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelGetModuleInfo "int32_t handle" "void *info"
+.Fn sceKernelGetModuleInfo "int32_t handle" "SceKernelModuleInfo *info"
 .Sh DESCRIPTION
 Describes a loaded module.
 The function makes system call 593 and holds the lock of the module list during
@@ -33,8 +33,8 @@ On success the kernel sets the field to 0; on failure it does not change it.
 +0x008: the file name of the module, a text that ends with a zero. +0x108: the
 segments, 16 bytes each, with space for four: the address, 64 bits, the size, 32
 bits, and the protection, 32 bits. +0x148: the number of segments, 32 bits.
-+0x14C: 16 bytes that were different for each of the five modules in the run,
-which does not explain them. +0x15C: four bytes that were 0.
++0x14C: the first 20 bytes of the dynamic data in the module's file, which are
+different for each module.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -168,8 +168,8 @@ libkernel.sprx 0x2c94e; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x2c94e; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x2c94e
 .It
-param 1 (info): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x2c950; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+param 1 (info): source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x2c950; source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x2c950; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x2c950
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 2 integer

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceHttp.h
 .Ft "int32_t"
-.Fn sceHttpGetCookieStats "int32_t context_id" "void *stats"
+.Fn sceHttpGetCookieStats "int32_t context_id" "SceHttpCookieStats *stats"
 .Sh DESCRIPTION
 Gets values about the cookies of a context.
 .Bl -tag -width Ds
@@ -97,9 +97,9 @@ libSceHttp.sprx 0x159ae; source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x159ae; source of the doc: model-reading claude-opus-5-6
 libSceHttp.sprx 0x159ae
 .It
-param 1 (stats): source of the type: model-reading claude-opus-5-6
-libSceHttp.sprx 0x159ae; source of the name: model-reading claude-opus-5-6
+param 1 (stats): source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x159ae; source of the doc: model-reading claude-opus-5-6
+libSceHttp.sprx 0x159ae; source of the type: model-reading claude-opus-5-6
 libSceHttp.sprx 0x159ae
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceHttp.yaml gives 2 integer

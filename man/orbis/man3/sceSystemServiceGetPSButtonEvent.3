@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceSystemService.h
 .Ft "int32_t"
-.Fn sceSystemServiceGetPSButtonEvent "const void *event" "void *button_event"
+.Fn sceSystemServiceGetPSButtonEvent "const void *event" "SceSystemServicePSButtonEvent *button_event"
 .Sh DESCRIPTION
 Copies an event of the type 0x20000001 or 0x20000002 from
 sceSystemServiceReceiveEvent to a smaller structure.
@@ -104,9 +104,9 @@ libSceSystemService.sprx 0x211f; source of the name: model-reading
 claude-opus-5-6 libSceSystemService.sprx 0x211f; source of the doc:
 model-reading claude-opus-5-6 libSceSystemService.sprx 0x211f
 .It
-param 1 (button_event): source of the type: model-reading claude-opus-5-6
-libSceSystemService.sprx 0x2133; source of the name: model-reading
-claude-opus-5-6 libSceSystemService.sprx 0x2133; source of the doc:
+param 1 (button_event): source of the name: model-reading claude-opus-5-6
+libSceSystemService.sprx 0x2133; source of the doc: model-reading
+claude-opus-5-6 libSceSystemService.sprx 0x2133; source of the type:
 model-reading claude-opus-5-6 libSceSystemService.sprx 0x2133
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceSystemService.yaml gives 2

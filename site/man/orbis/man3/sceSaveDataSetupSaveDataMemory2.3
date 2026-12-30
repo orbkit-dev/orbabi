@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceSaveData.h
 .Ft "int32_t"
-.Fn sceSaveDataSetupSaveDataMemory2 "const void *setup_param" "void *setup_result"
+.Fn sceSaveDataSetupSaveDataMemory2 "const SceSaveDataMemorySetupParam2 *setup_param" "void *setup_result"
 .Sh DESCRIPTION
 Prepares the save data memory.
 The function blocks the suspend of the application during the work.
@@ -115,9 +115,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceSaveData.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSaveData.sprx 0x2bdd5
 .It
-param 0 (setup_param): source of the type: model-reading claude-opus-5-6
-libSceSaveData.sprx 0x2bc84; source of the name: model-reading claude-opus-5-6
+param 0 (setup_param): source of the name: model-reading claude-opus-5-6
 libSceSaveData.sprx 0x2bc84; source of the doc: model-reading claude-opus-5-6
+libSceSaveData.sprx 0x2bc84; source of the type: model-reading claude-opus-5-6
 libSceSaveData.sprx 0x2bc84
 .It
 param 1 (setup_result): source of the type: model-reading claude-opus-5-6

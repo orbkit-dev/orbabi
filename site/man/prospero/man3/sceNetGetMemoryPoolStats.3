@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetGetMemoryPoolStats "int32_t pool_id" "void *stats"
+.Fn sceNetGetMemoryPoolStats "int32_t pool_id" "SceNetMemoryPoolStats *stats"
 .Sh DESCRIPTION
 Gets the use of a memory pool.
 .Bl -tag -width Ds
@@ -92,9 +92,9 @@ libSceNet.sprx 0x193b; source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x193b; source of the doc: model-reading claude-opus-5-6
 libSceNet.sprx 0x193b
 .It
-param 1 (stats): source of the type: model-reading claude-opus-5-6
-libSceNet.sprx 0x193b; source of the name: model-reading claude-opus-5-6
+param 1 (stats): source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x193b; source of the doc: model-reading claude-opus-5-6
+libSceNet.sprx 0x193b; source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0x193b
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceNet.yaml gives 2 integer

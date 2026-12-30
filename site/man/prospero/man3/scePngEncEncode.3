@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libScePngEnc.h
 .Ft "int32_t"
-.Fn scePngEncEncode "void *handle" "const void *param" "void *output_information"
+.Fn scePngEncEncode "void *handle" "const void *param" "ScePngEncOutputInfo *output_information"
 .Sh DESCRIPTION
 Encodes an image in memory as a PNG file.
 .Bl -tag -width Ds
@@ -127,10 +127,10 @@ libScePngEnc.sprx 0x25f; source of the name: model-reading claude-opus-5-6
 libScePngEnc.sprx 0x4ba; source of the doc: model-reading claude-opus-5-6
 libScePngEnc.sprx 0x4ba
 .It
-param 2 (output_information): source of the type: model-reading claude-opus-5-6
-libScePngEnc.sprx 0x57b; source of the name: model-reading claude-opus-5-6
+param 2 (output_information): source of the name: model-reading claude-opus-5-6
 libScePngEnc.sprx 0x58e; source of the doc: model-reading claude-opus-5-6
-libScePngEnc.sprx 0x58e
+libScePngEnc.sprx 0x58e; source of the type: model-reading claude-opus-5-6
+libScePngEnc.sprx 0x57b
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libScePngEnc.yaml gives 3 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the

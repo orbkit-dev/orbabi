@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libScePngDec.h
 .Ft "int32_t"
-.Fn scePngDecParseHeader "const void *param" "void *image_information"
+.Fn scePngDecParseHeader "const void *param" "ScePngDecImageInfo *image_information"
 .Sh DESCRIPTION
 Reads the header of a PNG image without a decoder.
 The function reads all the chunks before the image data.
@@ -112,10 +112,10 @@ libScePngDec.sprx 0x211; source of the name: model-reading claude-opus-5-6
 libScePngDec.sprx 0x228; source of the doc: model-reading claude-opus-5-6
 libScePngDec.sprx 0x228
 .It
-param 1 (image_information): source of the type: model-reading claude-opus-5-6
-libScePngDec.sprx 0x235; source of the name: model-reading claude-opus-5-6
+param 1 (image_information): source of the name: model-reading claude-opus-5-6
 libScePngDec.sprx 0x38c; source of the doc: model-reading claude-opus-5-6
-libScePngDec.sprx 0x38c
+libScePngDec.sprx 0x38c; source of the type: model-reading claude-opus-5-6
+libScePngDec.sprx 0x235
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libScePngDec.yaml gives 2 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the

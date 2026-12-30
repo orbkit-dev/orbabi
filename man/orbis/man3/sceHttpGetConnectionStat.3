@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceHttp.h
 .Ft "int32_t"
-.Fn sceHttpGetConnectionStat "int32_t connection_id" "void *stat"
+.Fn sceHttpGetConnectionStat "int32_t connection_id" "SceHttpConnectionStat *stat"
 .Sh DESCRIPTION
 Gets the state of a connection.
 The function waits while a request uses the connection.
@@ -25,8 +25,8 @@ The function waits while a request uses the connection.
 Connection id from sceHttpCreateConnection or sceHttpCreateConnectionWithURL.
 .It Fa "stat"
 Receives four values of 32 bits: 1 when the connection to the server is open,
-else 0; 1 when the library aborted the socket, else 0; the socket; and the id of
-the resolver.
+else 0; 1 when the library aborted the socket, else 0; the socket, or -1 when
+there is none; and the id of the resolver, or -1 when there is none.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -98,10 +98,10 @@ libSceHttp.sprx 0x1813a; source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x1813a; source of the doc: model-reading claude-opus-5-6
 libSceHttp.sprx 0x1813a
 .It
-param 1 (stat): source of the type: model-reading claude-opus-5-6
-libSceHttp.sprx 0x1813a; source of the name: model-reading claude-opus-5-6
+param 1 (stat): source of the name: model-reading claude-opus-5-6
+libSceHttp.sprx 0x1813a; source of the type: model-reading claude-opus-5-6
 libSceHttp.sprx 0x1813a; source of the doc: model-reading claude-opus-5-6
-libSceHttp.sprx 0x1813a
+libSceHttp.sprx 0x18164
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceHttp.yaml gives 2 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the

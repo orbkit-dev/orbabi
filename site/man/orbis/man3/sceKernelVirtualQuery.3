@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelVirtualQuery "const void *addr" "int32_t find_next" "void *info" "size_t info_size"
+.Fn sceKernelVirtualQuery "const void *addr" "int32_t find_next" "SceKernelVirtualQueryInfo *info" "size_t info_size"
 .Sh DESCRIPTION
 Writes a description of the virtual memory mapping at addr to info.
 The function passes the four arguments to system call 572 unchanged and converts
@@ -173,9 +173,10 @@ libkernel.sprx 0x181b4; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x181b4; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x181b4
 .It
-param 2 (info): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x181b4; source of the name: model-reading claude-opus-5-6 libkernel.sprx
-0x181b4; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x181b4
+param 2 (info): source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x181b4; source of the doc: model-reading claude-opus-5-6 libkernel.sprx
+0x181b4; source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x181b4
 .It
 param 3 (info_size): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x181b4; source of the name: model-reading claude-opus-5-6

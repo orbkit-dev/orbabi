@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceSaveData.h
 .Ft "int32_t"
-.Fn sceSaveDataSetSaveDataMemory2 "const void *set_param"
+.Fn sceSaveDataSetSaveDataMemory2 "const SceSaveDataMemorySetParam2 *set_param"
 .Sh DESCRIPTION
 Writes to the save data memory.
 While the memory is busy, the function waits.
@@ -103,9 +103,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceSaveData.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSaveData.sprx 0x2c37b
 .It
-param 0 (set_param): source of the type: model-reading claude-opus-5-6
-libSceSaveData.sprx 0x2c37b; source of the name: model-reading claude-opus-5-6
+param 0 (set_param): source of the name: model-reading claude-opus-5-6
 libSceSaveData.sprx 0x2c37b; source of the doc: model-reading claude-opus-5-6
+libSceSaveData.sprx 0x2c37b; source of the type: model-reading claude-opus-5-6
 libSceSaveData.sprx 0x2c37b
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceSaveData.yaml gives 1 integer

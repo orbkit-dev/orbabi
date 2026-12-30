@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSsl.h
 .Ft "int32_t"
-.Fn sceSslGetCaCerts "int32_t context_id" "void *ca_certs"
+.Fn sceSslGetCaCerts "int32_t context_id" "SceSslCaCerts *ca_certs"
 .Sh DESCRIPTION
 Gets the data of the CA certificates of the system that are for the SDK version
 of the program.
@@ -104,9 +104,9 @@ libSceSsl.sprx 0x226e; source of the name: model-reading claude-opus-5-6
 libSceSsl.sprx 0x226e; source of the doc: model-reading claude-opus-5-6
 libSceSsl.sprx 0x226e
 .It
-param 1 (ca_certs): source of the type: model-reading claude-opus-5-6
-libSceSsl.sprx 0x2280; source of the name: model-reading claude-opus-5-6
+param 1 (ca_certs): source of the name: model-reading claude-opus-5-6
 libSceSsl.sprx 0x2280; source of the doc: model-reading claude-opus-5-6
+libSceSsl.sprx 0x2280; source of the type: model-reading claude-opus-5-6
 libSceSsl.sprx 0x2280
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSsl.yaml gives 2 integer

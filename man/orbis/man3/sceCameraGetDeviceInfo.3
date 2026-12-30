@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceCamera.h
 .Ft "int32_t"
-.Fn sceCameraGetDeviceInfo "int32_t reserved" "void *information"
+.Fn sceCameraGetDeviceInfo "int32_t reserved" "SceCameraDeviceInfo *information"
 .Sh DESCRIPTION
 Gets a number of the camera device from its calibration data.
 .Bl -tag -width Ds
@@ -106,9 +106,9 @@ libSceCamera.sprx 0x6e54; source of the name: model-reading claude-opus-5-6
 libSceCamera.sprx 0x6e54; source of the doc: model-reading claude-opus-5-6
 libSceCamera.sprx 0x6e54
 .It
-param 1 (information): source of the type: model-reading claude-opus-5-6
-libSceCamera.sprx 0x6e69; source of the name: model-reading claude-opus-5-6
+param 1 (information): source of the name: model-reading claude-opus-5-6
 libSceCamera.sprx 0x6e69; source of the doc: model-reading claude-opus-5-6
+libSceCamera.sprx 0x6e69; source of the type: model-reading claude-opus-5-6
 libSceCamera.sprx 0x6e69
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceCamera.yaml gives 2 integer

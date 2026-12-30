@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceJpegDec.h
 .Ft "int32_t"
-.Fn sceJpegDecDecode "void *handle" "const void *param" "void *image_information"
+.Fn sceJpegDecDecode "void *handle" "const void *param" "SceJpegDecImageInfo *image_information"
 .Sh DESCRIPTION
 Decodes a JPEG image to memory.
 Some images need a coefficient memory; sceJpegDecParseHeader gives its size.
@@ -37,9 +37,10 @@ The address of the output must be a multiple of 4, except for the format 11.
 When the pitch is 0, the function uses the smallest one.
 .It Fa "image_information"
 Receives 36 bytes: the width at +0x0 and the height at +0x4, 32 bits each, the
-colour space at +0x8 and the number of components at +0xa, 16 bits each, four
-bytes for the components at +0xc, their four sampling factors at +0x10, one byte
-each with the horizontal factor in the upper 4 bits, the size of the coefficient
+colour space at +0x8 and the number of components at +0xa, 16 bits each, the
+identifiers of up to four components at +0xc, one byte each and 0 for a
+component that is not there, their four sampling factors at +0x10, one byte each
+with the horizontal factor in the upper 4 bits, the size of the coefficient
 memory that the image needs at +0x14, a value from 0 to 2 at +0x18, and the
 width and the height of the output at +0x1c and +0x20, 32 bits each.
 The size of the coefficient memory is 0 when the image needs none.
@@ -149,10 +150,10 @@ libSceJpegDec.sprx 0x46f; source of the name: model-reading claude-opus-5-6
 libSceJpegDec.sprx 0x4ff; source of the doc: model-reading claude-opus-5-6
 libSceJpegDec.sprx 0x4ff
 .It
-param 2 (image_information): source of the type: model-reading claude-opus-5-6
-libSceJpegDec.sprx 0x522; source of the name: model-reading claude-opus-5-6
-libSceJpegDec.sprx 0x62f; source of the doc: model-reading claude-opus-5-6
-libSceJpegDec.sprx 0x62f
+param 2 (image_information): source of the name: model-reading claude-opus-5-6
+libSceJpegDec.sprx 0x62f; source of the type: model-reading claude-opus-5-6
+libSceJpegDec.sprx 0x522; source of the doc: model-reading claude-opus-5-6
+libSceJpegDec.sprx 0x382
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceJpegDec.yaml gives 3 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the
