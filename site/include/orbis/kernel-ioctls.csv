@@ -22,7 +22,7 @@ ps4,11.00,0x80288012,in,40,0x80,,18,libkernel,ZB9HZnouJrc,,3,8,32
 ps4,11.00,0xc0044508,in_out,4,0x45,E,8,libkernel,4nAp4pZgV1A,,0,0,32
 ps4,11.00,0xc0044511,in_out,4,0x45,E,17,libkernel,A1zOC17L80g,,0,0,32
 ps4,11.00,0xc0088e09,in_out,8,0x8e,,9,libSceCamera,nnR7KAIDPv8,,0,0,32
-ps4,11.00,0xc008a502,in_out,8,0xa5,,2,libkernel,zzKyvoELf4I,,0,0,32
+ps4,11.00,0xc008a502,in_out,8,0xa5,,2,libkernel,zzKyvoELf4I,sceKernelGetSocSensorTemperature,0,0,32
 ps4,11.00,0xc010801a,in_out,16,0x80,,26,libkernel,4zUh1kGuaiw,,0,0,64
 ps4,11.00,0xc010801a,in_out,16,0x80,,26,libkernel,4zUh1kGuaiw,,1,8,32
 ps4,11.00,0xc0108e1f,in_out,16,0x8e,,31,libSceCamera,NVITuK83Z7o,,0,8,32
@@ -45,9 +45,9 @@ ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,cBp0Ad-24LA,,0,0,64
 ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,cBp0Ad-24LA,,1,8,64
 ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,cBp0Ad-24LA,,2,20,32
 ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,cBp0Ad-24LA,,3,16,32
-ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,k1jIkFHa9OU,,0,0,64
-ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,k1jIkFHa9OU,,1,8,64
-ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,k1jIkFHa9OU,,2,20,32
+ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,k1jIkFHa9OU,sceKernelProtectDirectMemory,0,0,64
+ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,k1jIkFHa9OU,sceKernelProtectDirectMemory,1,8,64
+ps4,11.00,0xc018800f,in_out,24,0x80,,15,libkernel,k1jIkFHa9OU,sceKernelProtectDirectMemory,2,20,32
 ps4,11.00,0xc02066b9,in_out,32,0x66,f,185,libkernel,FNigDX9ue0g,sceKernelLwfsWrite,1,0,64
 ps4,11.00,0xc02066b9,in_out,32,0x66,f,185,libkernel,FNigDX9ue0g,sceKernelLwfsWrite,2,8,64
 ps4,11.00,0xc0208004,in_out,32,0x80,,4,libkernel,BC+OG5m9+bw,sceKernelGetDirectMemoryType,0,0,64

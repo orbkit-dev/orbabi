@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScePadData · orbatlas</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/orbkit-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/orbkit-32.png">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><img src="../assets/orbkit-logo.svg" width="18" height="20" alt=""><span>orbatlas</span><span class="dim">docs</span></a>
+<span class="grow"></span>
+<label class="search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.2"></circle><path d="M9.2 9.2L12.5 12.5"></path></svg><input id="search" type="search" aria-label="Search the docs" placeholder="Search functions, structures, NIDs" autocomplete="off"><kbd>/</kbd></label>
+<a class="button" href="../orbis-headers.tar.gz" download>↓ Download headers</a>
+</header>
+<div id="results" class="results" hidden></div>
+<div class="layout">
+<nav class="side" aria-label="Libraries and functions">
+<div class="head">PS4 · Libraries</div>
+<ul>
+<li><a href="../libSceAppContent/index.html"><i class="dot"></i><span class="n">libSceAppContent</span><span class="faint">46%</span></a></li>
+<li><a href="../libSceAppInstUtil/index.html"><i class="dot"></i><span class="n">libSceAppInstUtil</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceAudioOut/index.html"><i class="dot"></i><span class="n">libSceAudioOut</span><span class="faint">30%</span></a></li>
+<li><a href="../libSceAudiodec/index.html"><i class="dot"></i><span class="n">libSceAudiodec</span><span class="faint">42%</span></a></li>
+<li><a href="../libSceBgft/index.html"><i class="dot"></i><span class="n">libSceBgft</span><span class="faint">35%</span></a></li>
+<li><a href="../libSceCamera/index.html"><i class="dot"></i><span class="n">libSceCamera</span><span class="faint">45%</span></a></li>
+<li><a href="../libSceCommonDialog/index.html"><i class="dot"></i><span class="n">libSceCommonDialog</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceErrorDialog/index.html"><i class="dot"></i><span class="n">libSceErrorDialog</span><span class="faint">61%</span></a></li>
+<li><a href="../libSceGnmDriver/index.html"><i class="dot"></i><span class="n">libSceGnmDriver</span><span class="faint">26%</span></a></li>
+<li><a href="../libSceHttp/index.html"><i class="dot"></i><span class="n">libSceHttp</span><span class="faint">48%</span></a></li>
+<li><a href="../libSceIme/index.html"><i class="dot"></i><span class="n">libSceIme</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceImeDialog/index.html"><i class="dot"></i><span class="n">libSceImeDialog</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceJpegDec/index.html"><i class="dot"></i><span class="n">libSceJpegDec</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceJpegEnc/index.html"><i class="dot"></i><span class="n">libSceJpegEnc</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceKeyboard/index.html"><i class="dot"></i><span class="n">libSceKeyboard</span><span class="faint">54%</span></a></li>
+<li><a href="../libSceMouse/index.html"><i class="dot"></i><span class="n">libSceMouse</span><span class="faint">68%</span></a></li>
+<li><a href="../libSceMsgDialog/index.html"><i class="dot"></i><span class="n">libSceMsgDialog</span><span class="faint">70%</span></a></li>
+<li><a href="../libSceNet/index.html"><i class="dot"></i><span class="n">libSceNet</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceNetCtl/index.html"><i class="dot"></i><span class="n">libSceNetCtl</span><span class="faint">39%</span></a></li>
+<li><a href="../libSceNpManager/index.html"><i class="dot"></i><span class="n">libSceNpManager</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceNpTrophy/index.html"><i class="dot"></i><span class="n">libSceNpTrophy</span><span class="faint">26%</span></a></li>
+<li><a href="../libScePad/index.html"><i class="dot"></i><span class="n">libScePad</span><span class="faint">37%</span></a></li>
+<li><a href="../libScePigletv2VSH/index.html"><i class="dot"></i><span class="n">libScePigletv2VSH</span><span class="faint">20%</span></a></li>
+<li><a href="../libScePngDec/index.html"><i class="dot"></i><span class="n">libScePngDec</span><span class="faint">28%</span></a></li>
+<li><a href="../libScePngEnc/index.html"><i class="dot"></i><span class="n">libScePngEnc</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceRandom/index.html"><i class="dot"></i><span class="n">libSceRandom</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceRegMgr/index.html"><i class="dot"></i><span class="n">libSceRegMgr</span><span class="faint">29%</span></a></li>
+<li><a href="../libSceRtc/index.html"><i class="dot"></i><span class="n">libSceRtc</span><span class="faint">40%</span></a></li>
+<li><a href="../libSceSaveData/index.html"><i class="dot"></i><span class="n">libSceSaveData</span><span class="faint">34%</span></a></li>
+<li><a href="../libSceScreenShot/index.html"><i class="dot"></i><span class="n">libSceScreenShot</span><span class="faint">73%</span></a></li>
+<li><a href="../libSceShellUIUtil/index.html"><i class="dot"></i><span class="n">libSceShellUIUtil</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceSsl/index.html"><i class="dot"></i><span class="n">libSceSsl</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceSysCore/index.html"><i class="dot"></i><span class="n">libSceSysCore</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceSysUtil/index.html"><i class="dot"></i><span class="n">libSceSysUtil</span><span class="faint">20%</span></a></li>
+<li><a href="../libSceSysmodule/index.html"><i class="dot"></i><span class="n">libSceSysmodule</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceSystemService/index.html"><i class="dot"></i><span class="n">libSceSystemService</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceUsbd/index.html"><i class="dot"></i><span class="n">libSceUsbd</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceUserService/index.html"><i class="dot"></i><span class="n">libSceUserService</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceVideoOut/index.html"><i class="dot"></i><span class="n">libSceVideoOut</span><span class="faint">34%</span></a></li>
+<li><a href="../libSceZlib/index.html"><i class="dot"></i><span class="n">libSceZlib</span><span class="faint">59%</span></a></li>
+<li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">35%</span></a></li>
+<li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
+</ul>
+<div class="head">PS4 · Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">84</span></a></li>
+</ul>
+<div class="head">PS5 · Libraries</div>
+<ul>
+<li><a href="../libSceAgc/index.html"><i class="dot"></i><span class="n">libSceAgc</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceAgcDriver/index.html"><i class="dot"></i><span class="n">libSceAgcDriver</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceAppContent/index.html"><i class="dot"></i><span class="n">libSceAppContent</span><span class="faint">71%</span></a></li>
+<li><a href="../libSceAppInstUtil/index.html"><i class="dot"></i><span class="n">libSceAppInstUtil</span><span class="faint">18%</span></a></li>
+<li><a href="../libSceAudioOut/index.html"><i class="dot"></i><span class="n">libSceAudioOut</span><span class="faint">29%</span></a></li>
+<li><a href="../libSceAudiodec/index.html"><i class="dot"></i><span class="n">libSceAudiodec</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceBgft/index.html"><i class="dot"></i><span class="n">libSceBgft</span><span class="faint">33%</span></a></li>
+<li><a href="../libSceCamera/index.html"><i class="dot"></i><span class="n">libSceCamera</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceCommonDialog/index.html"><i class="dot"></i><span class="n">libSceCommonDialog</span><span class="faint">20%</span></a></li>
+<li><a href="../libSceErrorDialog/index.html"><i class="dot"></i><span class="n">libSceErrorDialog</span><span class="faint">79%</span></a></li>
+<li><a href="../libSceGnmDriver/index.html"><i class="dot"></i><span class="n">libSceGnmDriver</span><span class="faint">26%</span></a></li>
+<li><a href="../libSceHttp/index.html"><i class="dot"></i><span class="n">libSceHttp</span><span class="faint">48%</span></a></li>
+<li><a href="../libSceIme/index.html"><i class="dot"></i><span class="n">libSceIme</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceImeDialog/index.html"><i class="dot"></i><span class="n">libSceImeDialog</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceJpegDec/index.html"><i class="dot"></i><span class="n">libSceJpegDec</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceJpegEnc/index.html"><i class="dot"></i><span class="n">libSceJpegEnc</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceKeyboard/index.html"><i class="dot"></i><span class="n">libSceKeyboard</span><span class="faint">52%</span></a></li>
+<li><a href="../libSceMouse/index.html"><i class="dot"></i><span class="n">libSceMouse</span><span class="faint">58%</span></a></li>
+<li><a href="../libSceMsgDialog.native/index.html"><i class="dot"></i><span class="n">libSceMsgDialog.native</span><span class="faint">74%</span></a></li>
+<li><a href="../libSceNet/index.html"><i class="dot"></i><span class="n">libSceNet</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceNetCtl/index.html"><i class="dot"></i><span class="n">libSceNetCtl</span><span class="faint">41%</span></a></li>
+<li><a href="../libSceNpManager/index.html"><i class="dot"></i><span class="n">libSceNpManager</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceNpTrophy/index.html"><i class="dot"></i><span class="n">libSceNpTrophy</span><span class="faint">21%</span></a></li>
+<li><a href="../libScePad/index.html"><i class="dot"></i><span class="n">libScePad</span><span class="faint">47%</span></a></li>
+<li><a href="../libScePngDec/index.html"><i class="dot"></i><span class="n">libScePngDec</span><span class="faint">30%</span></a></li>
+<li><a href="../libScePngEnc/index.html"><i class="dot"></i><span class="n">libScePngEnc</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceRandom/index.html"><i class="dot"></i><span class="n">libSceRandom</span><span class="faint">42%</span></a></li>
+<li><a href="../libSceRegMgr/index.html"><i class="dot"></i><span class="n">libSceRegMgr</span><span class="faint">24%</span></a></li>
+<li><a href="../libSceRtc/index.html"><i class="dot"></i><span class="n">libSceRtc</span><span class="faint">41%</span></a></li>
+<li><a href="../libSceSaveData_native/index.html"><i class="dot"></i><span class="n">libSceSaveData_native</span><span class="faint">44%</span></a></li>
+<li><a href="../libSceScreenShot/index.html"><i class="dot"></i><span class="n">libSceScreenShot</span><span class="faint">71%</span></a></li>
+<li><a href="../libSceSsl/index.html"><i class="dot"></i><span class="n">libSceSsl</span><span class="faint">50%</span></a></li>
+<li><a href="../libSceSysCore/index.html"><i class="dot"></i><span class="n">libSceSysCore</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceSysUtil/index.html"><i class="dot"></i><span class="n">libSceSysUtil</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceSysmodule/index.html"><i class="dot"></i><span class="n">libSceSysmodule</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceSystemService/index.html"><i class="dot"></i><span class="n">libSceSystemService</span><span class="faint">28%</span></a></li>
+<li><a href="../libSceUsbd/index.html"><i class="dot"></i><span class="n">libSceUsbd</span><span class="faint">39%</span></a></li>
+<li><a href="../libSceUserService/index.html"><i class="dot"></i><span class="n">libSceUserService</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceVideoOut/index.html"><i class="dot"></i><span class="n">libSceVideoOut</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceZlib/index.html"><i class="dot"></i><span class="n">libSceZlib</span><span class="faint">59%</span></a></li>
+<li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">34%</span></a></li>
+<li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
+</ul>
+<div class="head">PS5 · Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">73</span></a></li>
+</ul>
+
+</nav>
+<main>
+<div class="crumbs"><a href="../index.html">libraries</a><span class="sep">/</span><a href="index.html">types</a><span class="sep">/</span>ScePadData</div>
+<h1>ScePadData</h1>
+<div class="platforms">
+<section class="platform" id="ps4">
+<h2 class="platform">PS4 · firmware 11.00</h2>
+<div class="chips"><span class="chip">structure</span><span class="chip">120 bytes</span><span class="chip measured">measured</span></div>
+<p class="lede source">Measured: names/libScePad.yaml&#39;s structure, laid over the layouts its measurement libScePad/structures.json records. Every size and offset below is a measurement of the image, asserted by the header; every name and type is a person&#39;s choice, with its evidence.</p>
+<h2 id="fields">Fields</h2>
+<div class="table-wrap"><table class="rows">
+<thead><tr><th>offset</th><th>size</th><th>type</th><th>field</th></tr></thead>
+<tbody>
+<tr id="buttons"><td class="num">0</td><td class="num">4</td><td><code><a href="../types/uint32_t.html">uint32_t</a></code></td><td class="name"><code>buttons</code></td></tr>
+<tr id="left_stick_x"><td class="num">4</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>left_stick_x</code></td></tr>
+<tr id="left_stick_y"><td class="num">5</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>left_stick_y</code></td></tr>
+<tr id="right_stick_x"><td class="num">6</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>right_stick_x</code></td></tr>
+<tr id="right_stick_y"><td class="num">7</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>right_stick_y</code></td></tr>
+<tr id="l2_analog"><td class="num">8</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>l2_analog</code></td></tr>
+<tr id="r2_analog"><td class="num">9</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>r2_analog</code></td></tr>
+<tr id="unmeasured10"><td class="num">10</td><td class="num">2</td><td><code><a href="../types/uint8_t.html">uint8_t[2]</a></code></td><td class="name"><code>unmeasured10</code></td></tr>
+<tr id="orientation"><td class="num">12</td><td class="num">16</td><td><code>float[4]</code></td><td class="name"><code>orientation</code></td></tr>
+<tr id="acceleration"><td class="num">28</td><td class="num">12</td><td><code>float[3]</code></td><td class="name"><code>acceleration</code></td></tr>
+<tr id="angular_velocity"><td class="num">40</td><td class="num">12</td><td><code>float[3]</code></td><td class="name"><code>angular_velocity</code></td></tr>
+<tr id="touch_count"><td class="num">52</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>touch_count</code></td></tr>
+<tr id="unmeasured53"><td class="num">53</td><td class="num">23</td><td><code><a href="../types/uint8_t.html">uint8_t[23]</a></code></td><td class="name"><code>unmeasured53</code></td></tr>
+<tr id="connected"><td class="num">76</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>connected</code></td></tr>
+<tr id="unmeasured77"><td class="num">77</td><td class="num">3</td><td><code><a href="../types/uint8_t.html">uint8_t[3]</a></code></td><td class="name"><code>unmeasured77</code></td></tr>
+<tr id="timestamp"><td class="num">80</td><td class="num">8</td><td><code><a href="../types/uint64_t.html">uint64_t</a></code></td><td class="name"><code>timestamp</code></td></tr>
+<tr id="extension_data"><td class="num">88</td><td class="num">16</td><td><code><a href="../types/uint8_t.html">uint8_t[16]</a></code></td><td class="name"><code>extension_data</code></td></tr>
+<tr id="connection_count"><td class="num">104</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>connection_count</code></td></tr>
+<tr id="unmeasured105"><td class="num">105</td><td class="num">2</td><td><code><a href="../types/uint8_t.html">uint8_t[2]</a></code></td><td class="name"><code>unmeasured105</code></td></tr>
+<tr id="device_data_size"><td class="num">107</td><td class="num">1</td><td><code><a href="../types/uint8_t.html">uint8_t</a></code></td><td class="name"><code>device_data_size</code></td></tr>
+<tr id="device_data"><td class="num">108</td><td class="num">12</td><td><code><a href="../types/uint8_t.html">uint8_t[12]</a></code></td><td class="name"><code>device_data</code></td></tr>
+</tbody>
+</table></div>
+<h2 id="asserts">Asserts</h2>
+<p class="dim">What the header asserts of it, each a measurement the compiler holds the declaration to.</p>
+<pre class="asserts">_Static_assert(sizeof(ScePadData) == 120,
+               &quot;ScePadData is 120 bytes. console, two fills: the buffer filled with 0xAA and the call made, then filled &quot;
+               &quot;with 0x55 and the call made again; the extent is one past the last byte either call changed. A &quot;
+               &quot;deterministic value cannot equal both fills, so a byte unchanged in both was not written. ABI-8.&quot;);
+_Static_assert(offsetof(ScePadData, buttons) == 0,
+               &quot;ScePadData.buttons is at offset 0, where an access of 4 byte(s) begins, read in the code at 0x11b3 &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, left_stick_x) == 4,
+               &quot;ScePadData.left_stick_x is at offset 4, where an access of 1 byte(s) begins, read in the code at 0x11f2 &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, left_stick_y) == 5,
+               &quot;ScePadData.left_stick_y is at offset 5, where an access of 1 byte(s) begins, read in the code at 0x11fd &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, right_stick_x) == 6,
+               &quot;ScePadData.right_stick_x is at offset 6, where an access of 1 byte(s) begins, read in the code at 0x1208 &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, right_stick_y) == 7,
+               &quot;ScePadData.right_stick_y is at offset 7, where an access of 1 byte(s) begins, read in the code at 0x1213 &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, l2_analog) == 8,
+               &quot;ScePadData.l2_analog is at offset 8, where an access of 1 byte(s) begins, read in the code at 0x1229 &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, r2_analog) == 9,
+               &quot;ScePadData.r2_analog is at offset 9, where an access of 1 byte(s) begins, read in the code at 0x121e &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, unmeasured10) == 10,
+               &quot;ScePadData.unmeasured10 is at offset 10: no access established a type there, so it is filler, and its &quot;
+               &quot;place follows the fields declared before it. The 120-byte extent it lies inside was measured: console, &quot;
+               &quot;two fills: the buffer filled with 0xAA and the call made, then filled with 0x55 and the call made again; &quot;
+               &quot;the extent is one past the last byte either call changed. A deterministic value cannot equal both fills, &quot;
+               &quot;so a byte unchanged in both was not written. ABI-8.&quot;);
+_Static_assert(offsetof(ScePadData, orientation) == 12,
+               &quot;ScePadData.orientation is at offset 12, where an access of 32 byte(s) began. sigprobe: one access &quot;
+               &quot;through this pointer argument, aimed at a trapped region (reproduce). ABI-1.&quot;);
+_Static_assert(offsetof(ScePadData, acceleration) == 28,
+               &quot;ScePadData.acceleration is at offset 28, where an access of 4 byte(s) begins, read in the code at 0x1792 &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, angular_velocity) == 40,
+               &quot;ScePadData.angular_velocity is at offset 40, where an access of 4 byte(s) begins, read in the code at &quot;
+               &quot;0x17bf (fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, touch_count) == 52,
+               &quot;ScePadData.touch_count is at offset 52, where an access of 1 byte(s) begins, read in the code at 0x14cb &quot;
+               &quot;(fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, unmeasured53) == 53,
+               &quot;ScePadData.unmeasured53 is at offset 53: no access established a type there, so it is filler, and its &quot;
+               &quot;place follows the fields declared before it. The 120-byte extent it lies inside was measured: console, &quot;
+               &quot;two fills: the buffer filled with 0xAA and the call made, then filled with 0x55 and the call made again; &quot;
+               &quot;the extent is one past the last byte either call changed. A deterministic value cannot equal both fills, &quot;
+               &quot;so a byte unchanged in both was not written. ABI-8.&quot;);
+_Static_assert(offsetof(ScePadData, connected) == 76,
+               &quot;ScePadData.connected is at offset 76, where an access of 1 byte(s) began. sigprobe: one access through &quot;
+               &quot;this pointer argument, aimed at a trapped region (reproduce). ABI-1.&quot;);
+_Static_assert(offsetof(ScePadData, unmeasured77) == 77,
+               &quot;ScePadData.unmeasured77 is at offset 77: no access established a type there, so it is filler, and its &quot;
+               &quot;place follows the fields declared before it. The 120-byte extent it lies inside was measured: console, &quot;
+               &quot;two fills: the buffer filled with 0xAA and the call made, then filled with 0x55 and the call made again; &quot;
+               &quot;the extent is one past the last byte either call changed. A deterministic value cannot equal both fills, &quot;
+               &quot;so a byte unchanged in both was not written. ABI-8.&quot;);
+_Static_assert(offsetof(ScePadData, timestamp) == 80,
+               &quot;ScePadData.timestamp is at offset 80, where an access of 8 byte(s) begins, read in the code at 0xe40 &quot;
+               &quot;(fn_cf0), through the call at 0x20a2; no run saw it. atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, extension_data) == 88,
+               &quot;ScePadData.extension_data is at offset 88: no access established a type there, so it is filler, and its &quot;
+               &quot;place follows the fields declared before it. The 120-byte extent it lies inside was measured: console, &quot;
+               &quot;two fills: the buffer filled with 0xAA and the call made, then filled with 0x55 and the call made again; &quot;
+               &quot;the extent is one past the last byte either call changed. A deterministic value cannot equal both fills, &quot;
+               &quot;so a byte unchanged in both was not written. ABI-8.&quot;);
+_Static_assert(offsetof(ScePadData, connection_count) == 104,
+               &quot;ScePadData.connection_count is at offset 104, where an access of 1 byte(s) begins, read in the code at &quot;
+               &quot;0xe32 (fn_cf0), through the call at 0x20a2; no run saw it. atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, unmeasured105) == 105,
+               &quot;ScePadData.unmeasured105 is at offset 105: no access established a type there, so it is filler, and its &quot;
+               &quot;place follows the fields declared before it. The 120-byte extent it lies inside was measured: console, &quot;
+               &quot;two fills: the buffer filled with 0xAA and the call made, then filled with 0x55 and the call made again; &quot;
+               &quot;the extent is one past the last byte either call changed. A deterministic value cannot equal both fills, &quot;
+               &quot;so a byte unchanged in both was not written. ABI-8.&quot;);
+_Static_assert(offsetof(ScePadData, device_data_size) == 107,
+               &quot;ScePadData.device_data_size is at offset 107, where an access of 1 byte(s) begins, read in the code at &quot;
+               &quot;0x1537 (fn_ea0), through the calls at 0x20a2 and 0xd63, in steps of 0x78 or 0x80 bytes; no run saw it. &quot;
+               &quot;atl-107.87.&quot;);
+_Static_assert(offsetof(ScePadData, device_data) == 108,
+               &quot;ScePadData.device_data is at offset 108: no access established a type there, so it is filler, and its &quot;
+               &quot;place follows the fields declared before it. The 120-byte extent it lies inside was measured: console, &quot;
+               &quot;two fills: the buffer filled with 0xAA and the call made, then filled with 0x55 and the call made again; &quot;
+               &quot;the extent is one past the last byte either call changed. A deterministic value cannot equal both fills, &quot;
+               &quot;so a byte unchanged in both was not written. ABI-8.&quot;);</pre>
+<details class="evidence" id="evidence" open>
+<summary>Evidence</summary>
+<p class="dim">Where each fact of it came from: the image, the firmware, the method and the task. Its definition in the header links here.</p>
+<ul>
+<li>ScePadData: 120 bytes, from libScePad:YndgXqQVV7c:arg1.</li>
+<li>method: console, two fills: the buffer filled with 0xAA and the call made, then filled with 0x55 and the call made again; the extent is one past the last byte either call changed. A deterministic value cannot equal both fills, so a byte unchanged in both was not written</li>
+<li>assumes: the object begins at the pointer the function was given, and the call writes every field of what it fills. A trailing field the call had no value for would not be written and would leave the extent short, so this is exact for the call as made and a lower bound on the type</li>
+<li>measured/ps4/hardware/libScePad.json, console run(s) 2026-09-23-orb88b (orbsdk b5e7dd9, firmware 11.00), 2026-09-24-abi89a (orbsdk 3884b0c, firmware 11.00), 2026-09-24-abi89b (orbsdk 85220cd, firmware 11.00), 2026-09-24-orb91 (orbsdk 5e9cebc, firmware 11.00), 2026-09-24-orb93a (orbsdk 17d3958, firmware 11.00), 2026-09-24-orb93b (orbsdk 17d3958, firmware 11.00). ABI-8.</li>
+<li>⚠ Every field name and every type below is a choice from names/libScePad.yaml, not a measurement. A field spelled uint8_t[N] is a run of bytes nobody has measured a type for.</li>
+<li>source of the structure: model-reading claude-opus-5-6 libScePad.sprx 0x11b3</li>
+<li>ScePadData.buttons (+0x00): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x11b3; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x11b3</li>
+<li>ScePadData.left_stick_x (+0x04): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x11f2; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x11f2</li>
+<li>ScePadData.left_stick_y (+0x05): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x11fd; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x11fd</li>
+<li>ScePadData.right_stick_x (+0x06): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1208; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1208</li>
+<li>ScePadData.right_stick_y (+0x07): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1213; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1213</li>
+<li>ScePadData.l2_analog (+0x08): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1229; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1229</li>
+<li>ScePadData.r2_analog (+0x09): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x121e; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x121e</li>
+<li>ScePadData.unmeasured10 (+0x0a): no measured type; filler; source of the name and type: measurement bytes 10..119 split off where an access begins or ends; no type measured for them</li>
+<li>ScePadData.orientation (+0x0c): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1756; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1756</li>
+<li>ScePadData.acceleration (+0x1c): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1792; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1792</li>
+<li>ScePadData.angular_velocity (+0x28): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x17bf; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x17bf</li>
+<li>ScePadData.touch_count (+0x34): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x14cb; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x14cb</li>
+<li>ScePadData.unmeasured53 (+0x35): no measured type; filler; source of the name and type: measurement bytes 53..119 split off where an access begins or ends; no type measured for them</li>
+<li>ScePadData.connected (+0x4c): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1191; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1191</li>
+<li>ScePadData.unmeasured77 (+0x4d): no measured type; filler; source of the name and type: measurement bytes 77..119 split off where an access begins or ends; no type measured for them</li>
+<li>ScePadData.timestamp (+0x50): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1498; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1498</li>
+<li>ScePadData.extension_data (+0x58): no measured type; filler; source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x16eb; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x16eb</li>
+<li>ScePadData.connection_count (+0x68): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x119f; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x119f</li>
+<li>ScePadData.unmeasured105 (+0x69): no measured type; filler; source of the name and type: measurement bytes 105..119 split off where an access begins or ends; no type measured for them</li>
+<li>ScePadData.device_data_size (+0x6b): source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1537; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1537</li>
+<li>ScePadData.device_data (+0x6c): no measured type; filler; source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x15b5; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x15b5</li>
+</ul>
+</details>
+
+<aside class="aside">
+<div class="card"><div class="head">Used by</div><ul class="plain"><li><a href="../libScePad/scePadRead.html">scePadRead</a></li><li><a href="../libScePad/scePadReadState.html">scePadReadState</a></li></ul></div>
+</aside></section>
+</div>
+<div class="page-downloads"></div>
+</main>
+
+</div>
+<footer class="notice">
+<p>Released under the <a href="../UNLICENSE">Unlicense</a>, except third-party material such as FreeBSD manual text, which retains its own terms and notices.</p>
+<p><strong>orbatlas is not affiliated with or endorsed by Sony Interactive Entertainment.</strong> It declares the system API of a console Sony makes, from measurements of the console's own binaries; no code of Sony's is on this site.</p>
+<p>Export names from <a href="https://github.com/idc/ps4libdoc">ps4libdoc</a> and <a href="https://github.com/claimore22/ps5rs">ps5rs</a>, each kept only where it hashes to its NID. References to FreeBSD manual pages link to <a href="https://man.freebsd.org/">man.freebsd.org</a>. The sections marked FreeBSD’s in the manuals (DESCRIPTION, RETURN VALUES and ERRORS) are copied from those pages; the headers carry their one-line descriptions. Their notices are in <a href="../LICENSE-FreeBSD">LICENSE-FreeBSD</a>, with the source pages and pinned commits. Built by <code>atlas-cli site</code> (decision-34).</p>
+</footer>
+</body>
+</html>

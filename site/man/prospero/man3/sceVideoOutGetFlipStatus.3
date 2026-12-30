@@ -22,6 +22,15 @@ Gets the status of the flips of an open port.
 The driver writes the status to *status.
 For a PS4 process, the driver writes it into the port structure first, and the
 function copies 0x40 bytes of it to *status.
+.Bl -tag -width Ds
+.It Fa "status"
+Receives the status.
+The main driver writes 0x40 bytes, or 0x80 bytes when a setting of the port asks
+for the longer form, so give it 0x80 bytes.
+It writes 64-bit values at +0x00, +0x08 and +0x18 and 32-bit values at +0x30,
++0x34 and +0x38.
+The library does not show when the setting is on.
+.El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 0 on success.
@@ -99,6 +108,7 @@ libSceVideoOut.sprx 0x11bf5
 .It
 param 1 (status): source of the type: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x11c24; source of the name: model-reading claude-opus-5-6
+libSceVideoOut.sprx 0x11c24; source of the doc: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x11c24
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceVideoOut.yaml gives 2 integer

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleLoadModule "uint32_t id"
+.Fn sceSysmoduleLoadModule "SceSysmoduleId id"
 .Sh DESCRIPTION
 Loads a system module and the modules that it needs.
 The function takes the lock of the library during the load.
@@ -25,6 +25,26 @@ Use sceSysmoduleUnloadModule to unload the module.
 .Bl -tag -width Ds
 .It Fa "id"
 Id of the module to load.
+The library has one list of numbers for PS5 programs and one for PS4 programs.
+These modules are only in the list for PS4 programs, so a PS5 program gets the
+error 0x805A1000 for them: SCE_SYSMODULE_SMART, SCE_SYSMODULE_JSON,
+SCE_SYSMODULE_COMPANION_UTIL, SCE_SYSMODULE_S3D_CONVERSION,
+SCE_SYSMODULE_VIDEODEC, SCE_SYSMODULE_MOVE, SCE_SYSMODULE_PAD_TRACKER,
+SCE_SYSMODULE_DEPTH, SCE_SYSMODULE_HAND, SCE_SYSMODULE_NP_PARTY,
+SCE_SYSMODULE_INVITATION_DIALOG, SCE_SYSMODULE_KEYBOARD_A3,
+SCE_SYSMODULE_COMPANION_HTTPD, SCE_SYSMODULE_VIDEO_CORE_SERVER_INTERFACE,
+SCE_SYSMODULE_NP_SNS_FACEBOOK_DIALOG, SCE_SYSMODULE_MOVE_TRACKER,
+SCE_SYSMODULE_NP_PROFILE_DIALOG, SCE_SYSMODULE_NP_FRIEND_LIST_DIALOG,
+SCE_SYSMODULE_NP_SIGNALING, SCE_SYSMODULE_GAME_CUSTOM_DATA_DIALOG,
+SCE_SYSMODULE_PLAYREADY, SCE_SYSMODULE_ZLIB, SCE_SYSMODULE_HEAD_TRACKER,
+SCE_SYSMODULE_DISC_MAP, SCE_SYSMODULE_HAND_TRACKER,
+SCE_SYSMODULE_PS2_EMU_MENU_DIALOG, SCE_SYSMODULE_AUDIO_LATENCY_ESTIMATION,
+SCE_SYSMODULE_HMD_SETUP_DIALOG, SCE_SYSMODULE_VR_TRACKER,
+SCE_SYSMODULE_SOCIAL_SCREEN, SCE_SYSMODULE_EDIT_MP4,
+SCE_SYSMODULE_TEXT_TO_SPEECH, SCE_SYSMODULE_NP_TOOLKIT,
+SCE_SYSMODULE_VIDEO_DECODER_ARBITRATION, SCE_SYSMODULE_VR_SERVICE_DIALOG,
+SCE_SYSMODULE_SOCIAL_SCREEN_DIALOG, SCE_SYSMODULE_NP_TOOLKIT2,
+SCE_SYSMODULE_PLAYREADY2, SCE_SYSMODULE_HDR_SCOPES.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -136,8 +156,8 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceSysmodule.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x133
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0xd6; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0xd6; source of the type: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0xd6; source of the doc: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0xd6
 .El

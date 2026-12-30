@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sceNetResolverStartNtoaMultipleRecordsEx · orbatlas</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/orbkit-logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/orbkit-32.png">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="../index.html"><img src="../assets/orbkit-logo.svg" width="18" height="20" alt=""><span>orbatlas</span><span class="dim">docs</span></a>
+<span class="grow"></span>
+<label class="search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="6" r="4.2"></circle><path d="M9.2 9.2L12.5 12.5"></path></svg><input id="search" type="search" aria-label="Search the docs" placeholder="Search functions, structures, NIDs" autocomplete="off"><kbd>/</kbd></label>
+<a class="button" href="../orbis-headers.tar.gz" download>↓ Download headers</a>
+</header>
+<div id="results" class="results" hidden></div>
+<div class="layout">
+<nav class="side" aria-label="Libraries and functions">
+<div class="head">PS4 · Libraries</div>
+<ul>
+<li><a href="../libSceAppContent/index.html"><i class="dot"></i><span class="n">libSceAppContent</span><span class="faint">46%</span></a></li>
+<li><a href="../libSceAppInstUtil/index.html"><i class="dot"></i><span class="n">libSceAppInstUtil</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceAudioOut/index.html"><i class="dot"></i><span class="n">libSceAudioOut</span><span class="faint">30%</span></a></li>
+<li><a href="../libSceAudiodec/index.html"><i class="dot"></i><span class="n">libSceAudiodec</span><span class="faint">42%</span></a></li>
+<li><a href="../libSceBgft/index.html"><i class="dot"></i><span class="n">libSceBgft</span><span class="faint">35%</span></a></li>
+<li><a href="../libSceCamera/index.html"><i class="dot"></i><span class="n">libSceCamera</span><span class="faint">45%</span></a></li>
+<li><a href="../libSceCommonDialog/index.html"><i class="dot"></i><span class="n">libSceCommonDialog</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceErrorDialog/index.html"><i class="dot"></i><span class="n">libSceErrorDialog</span><span class="faint">61%</span></a></li>
+<li><a href="../libSceGnmDriver/index.html"><i class="dot"></i><span class="n">libSceGnmDriver</span><span class="faint">26%</span></a></li>
+<li><a href="../libSceHttp/index.html"><i class="dot"></i><span class="n">libSceHttp</span><span class="faint">48%</span></a></li>
+<li><a href="../libSceIme/index.html"><i class="dot"></i><span class="n">libSceIme</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceImeDialog/index.html"><i class="dot"></i><span class="n">libSceImeDialog</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceJpegDec/index.html"><i class="dot"></i><span class="n">libSceJpegDec</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceJpegEnc/index.html"><i class="dot"></i><span class="n">libSceJpegEnc</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceKeyboard/index.html"><i class="dot"></i><span class="n">libSceKeyboard</span><span class="faint">54%</span></a></li>
+<li><a href="../libSceMouse/index.html"><i class="dot"></i><span class="n">libSceMouse</span><span class="faint">68%</span></a></li>
+<li><a href="../libSceMsgDialog/index.html"><i class="dot"></i><span class="n">libSceMsgDialog</span><span class="faint">70%</span></a></li>
+<li><a href="../libSceNet/index.html"><i class="dot"></i><span class="n">libSceNet</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceNetCtl/index.html"><i class="dot"></i><span class="n">libSceNetCtl</span><span class="faint">39%</span></a></li>
+<li><a href="../libSceNpManager/index.html"><i class="dot"></i><span class="n">libSceNpManager</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceNpTrophy/index.html"><i class="dot"></i><span class="n">libSceNpTrophy</span><span class="faint">26%</span></a></li>
+<li><a href="../libScePad/index.html"><i class="dot"></i><span class="n">libScePad</span><span class="faint">37%</span></a></li>
+<li><a href="../libScePigletv2VSH/index.html"><i class="dot"></i><span class="n">libScePigletv2VSH</span><span class="faint">20%</span></a></li>
+<li><a href="../libScePngDec/index.html"><i class="dot"></i><span class="n">libScePngDec</span><span class="faint">28%</span></a></li>
+<li><a href="../libScePngEnc/index.html"><i class="dot"></i><span class="n">libScePngEnc</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceRandom/index.html"><i class="dot"></i><span class="n">libSceRandom</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceRegMgr/index.html"><i class="dot"></i><span class="n">libSceRegMgr</span><span class="faint">29%</span></a></li>
+<li><a href="../libSceRtc/index.html"><i class="dot"></i><span class="n">libSceRtc</span><span class="faint">40%</span></a></li>
+<li><a href="../libSceSaveData/index.html"><i class="dot"></i><span class="n">libSceSaveData</span><span class="faint">34%</span></a></li>
+<li><a href="../libSceScreenShot/index.html"><i class="dot"></i><span class="n">libSceScreenShot</span><span class="faint">73%</span></a></li>
+<li><a href="../libSceShellUIUtil/index.html"><i class="dot"></i><span class="n">libSceShellUIUtil</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceSsl/index.html"><i class="dot"></i><span class="n">libSceSsl</span><span class="faint">19%</span></a></li>
+<li><a href="../libSceSysCore/index.html"><i class="dot"></i><span class="n">libSceSysCore</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceSysUtil/index.html"><i class="dot"></i><span class="n">libSceSysUtil</span><span class="faint">20%</span></a></li>
+<li><a href="../libSceSysmodule/index.html"><i class="dot"></i><span class="n">libSceSysmodule</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceSystemService/index.html"><i class="dot"></i><span class="n">libSceSystemService</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceUsbd/index.html"><i class="dot"></i><span class="n">libSceUsbd</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceUserService/index.html"><i class="dot"></i><span class="n">libSceUserService</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceVideoOut/index.html"><i class="dot"></i><span class="n">libSceVideoOut</span><span class="faint">34%</span></a></li>
+<li><a href="../libSceZlib/index.html"><i class="dot"></i><span class="n">libSceZlib</span><span class="faint">59%</span></a></li>
+<li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">35%</span></a></li>
+<li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
+</ul>
+<div class="head">PS4 · Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">84</span></a></li>
+</ul>
+<div class="head">PS4 · libSceNet · manual pages</div>
+<ul class="functions">
+<li><a href="../libSceNet/sceNetAccept.html"><i class="dot g-in-progress"></i><span class="n">sceNetAccept</span></a></li>
+<li><a href="../libSceNet/sceNetBind.html"><i class="dot g-in-progress"></i><span class="n">sceNetBind</span></a></li>
+<li><a href="../libSceNet/sceNetClearDnsCache.html"><i class="dot g-in-progress"></i><span class="n">sceNetClearDnsCache</span></a></li>
+<li><a href="../libSceNet/sceNetConnect.html"><i class="dot g-in-progress"></i><span class="n">sceNetConnect</span></a></li>
+<li><a href="../libSceNet/sceNetControl.html"><i class="dot g-in-progress"></i><span class="n">sceNetControl</span></a></li>
+<li><a href="../libSceNet/sceNetEpollAbort.html"><i class="dot g-exhausted"></i><span class="n">sceNetEpollAbort</span></a></li>
+<li><a href="../libSceNet/sceNetEpollControl.html"><i class="dot g-in-progress"></i><span class="n">sceNetEpollControl</span></a></li>
+<li><a href="../libSceNet/sceNetEpollCreate.html"><i class="dot g-exhausted"></i><span class="n">sceNetEpollCreate</span></a></li>
+<li><a href="../libSceNet/sceNetEpollDestroy.html"><i class="dot g-exhausted"></i><span class="n">sceNetEpollDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetEpollWait.html"><i class="dot g-in-progress"></i><span class="n">sceNetEpollWait</span></a></li>
+<li><a href="../libSceNet/sceNetErrnoLoc.html"><i class="dot g-exhausted"></i><span class="n">sceNetErrnoLoc</span></a></li>
+<li><a href="../libSceNet/sceNetEtherNtostr.html"><i class="dot g-in-progress"></i><span class="n">sceNetEtherNtostr</span></a></li>
+<li><a href="../libSceNet/sceNetEtherStrton.html"><i class="dot g-in-progress"></i><span class="n">sceNetEtherStrton</span></a></li>
+<li><a href="../libSceNet/sceNetGetDnsInfo.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetDnsInfo</span></a></li>
+<li><a href="../libSceNet/sceNetGetIfList.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetIfList</span></a></li>
+<li><a href="../libSceNet/sceNetGetIfListOnce.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetIfListOnce</span></a></li>
+<li><a href="../libSceNet/sceNetGetIfName.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetIfName</span></a></li>
+<li><a href="../libSceNet/sceNetGetMacAddress.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetMacAddress</span></a></li>
+<li><a href="../libSceNet/sceNetGetMemoryPoolStats.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetMemoryPoolStats</span></a></li>
+<li><a href="../libSceNet/sceNetGetNameToIndex.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetNameToIndex</span></a></li>
+<li><a href="../libSceNet/sceNetGetRandom.html"><i class="dot g-exhausted"></i><span class="n">sceNetGetRandom</span></a></li>
+<li><a href="../libSceNet/sceNetGetSockInfo.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetSockInfo</span></a></li>
+<li><a href="../libSceNet/sceNetGetSockInfo6.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetSockInfo6</span></a></li>
+<li><a href="../libSceNet/sceNetGetSystemTime.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetSystemTime</span></a></li>
+<li><a href="../libSceNet/sceNetGetpeername.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetpeername</span></a></li>
+<li><a href="../libSceNet/sceNetGetsockname.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetsockname</span></a></li>
+<li><a href="../libSceNet/sceNetGetsockopt.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetsockopt</span></a></li>
+<li><a href="../libSceNet/sceNetHtonl.html"><i class="dot g-exhausted"></i><span class="n">sceNetHtonl</span></a></li>
+<li><a href="../libSceNet/sceNetHtonll.html"><i class="dot g-exhausted"></i><span class="n">sceNetHtonll</span></a></li>
+<li><a href="../libSceNet/sceNetHtons.html"><i class="dot g-exhausted"></i><span class="n">sceNetHtons</span></a></li>
+<li><a href="../libSceNet/sceNetInetNtop.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetNtop</span></a></li>
+<li><a href="../libSceNet/sceNetInetNtopWithScopeId.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetNtopWithScopeId</span></a></li>
+<li><a href="../libSceNet/sceNetInetPton.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetPton</span></a></li>
+<li><a href="../libSceNet/sceNetInetPtonEx.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetPtonEx</span></a></li>
+<li><a href="../libSceNet/sceNetInetPtonWithScopeId.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetPtonWithScopeId</span></a></li>
+<li><a href="../libSceNet/sceNetInit.html"><i class="dot g-exhausted"></i><span class="n">sceNetInit</span></a></li>
+<li><a href="../libSceNet/sceNetInitParam.html"><i class="dot g-in-progress"></i><span class="n">sceNetInitParam</span></a></li>
+<li><a href="../libSceNet/sceNetIoctl.html"><i class="dot g-in-progress"></i><span class="n">sceNetIoctl</span></a></li>
+<li><a href="../libSceNet/sceNetListen.html"><i class="dot g-exhausted"></i><span class="n">sceNetListen</span></a></li>
+<li><a href="../libSceNet/sceNetMemoryAllocate.html"><i class="dot g-in-progress"></i><span class="n">sceNetMemoryAllocate</span></a></li>
+<li><a href="../libSceNet/sceNetMemoryFree.html"><i class="dot g-in-progress"></i><span class="n">sceNetMemoryFree</span></a></li>
+<li><a href="../libSceNet/sceNetNtohl.html"><i class="dot g-exhausted"></i><span class="n">sceNetNtohl</span></a></li>
+<li><a href="../libSceNet/sceNetNtohll.html"><i class="dot g-exhausted"></i><span class="n">sceNetNtohll</span></a></li>
+<li><a href="../libSceNet/sceNetNtohs.html"><i class="dot g-exhausted"></i><span class="n">sceNetNtohs</span></a></li>
+<li><a href="../libSceNet/sceNetPoolCreate.html"><i class="dot g-exhausted"></i><span class="n">sceNetPoolCreate</span></a></li>
+<li><a href="../libSceNet/sceNetPoolDestroy.html"><i class="dot g-exhausted"></i><span class="n">sceNetPoolDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetRecv.html"><i class="dot g-exhausted"></i><span class="n">sceNetRecv</span></a></li>
+<li><a href="../libSceNet/sceNetRecvfrom.html"><i class="dot g-in-progress"></i><span class="n">sceNetRecvfrom</span></a></li>
+<li><a href="../libSceNet/sceNetRecvmsg.html"><i class="dot g-in-progress"></i><span class="n">sceNetRecvmsg</span></a></li>
+<li><a href="../libSceNet/sceNetResolverAbort.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverAbort</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnect.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnect</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnectAbort.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnectAbort</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnectCreate.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnectCreate</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnectDestroy.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnectDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetResolverCreate.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverCreate</span></a></li>
+<li><a href="../libSceNet/sceNetResolverDestroy.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetResolverGetError.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverGetError</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartAton.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartAton</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartAton6.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartAton6</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartNtoa.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartNtoa</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartNtoa6.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverStartNtoa6</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartNtoaMultipleRecords.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartNtoaMultipleRecords</span></a></li>
+<li><a class="here" href="../libSceNet/sceNetResolverStartNtoaMultipleRecordsEx.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartNtoaMultipleRecordsEx</span></a></li>
+<li><a href="../libSceNet/sceNetSend.html"><i class="dot g-exhausted"></i><span class="n">sceNetSend</span></a></li>
+<li><a href="../libSceNet/sceNetSendmsg.html"><i class="dot g-in-progress"></i><span class="n">sceNetSendmsg</span></a></li>
+<li><a href="../libSceNet/sceNetSendto.html"><i class="dot g-in-progress"></i><span class="n">sceNetSendto</span></a></li>
+<li><a href="../libSceNet/sceNetSetsockopt.html"><i class="dot g-in-progress"></i><span class="n">sceNetSetsockopt</span></a></li>
+<li><a href="../libSceNet/sceNetShutdown.html"><i class="dot g-exhausted"></i><span class="n">sceNetShutdown</span></a></li>
+<li><a href="../libSceNet/sceNetSocket.html"><i class="dot g-in-progress"></i><span class="n">sceNetSocket</span></a></li>
+<li><a href="../libSceNet/sceNetSocketAbort.html"><i class="dot g-exhausted"></i><span class="n">sceNetSocketAbort</span></a></li>
+<li><a href="../libSceNet/sceNetSocketClose.html"><i class="dot g-exhausted"></i><span class="n">sceNetSocketClose</span></a></li>
+<li><a href="../libSceNet/sceNetSyncCreate.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncCreate</span></a></li>
+<li><a href="../libSceNet/sceNetSyncDestroy.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetSyncGet.html"><i class="dot g-exhausted"></i><span class="n">sceNetSyncGet</span></a></li>
+<li><a href="../libSceNet/sceNetSyncSignal.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncSignal</span></a></li>
+<li><a href="../libSceNet/sceNetSyncWait.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncWait</span></a></li>
+<li><a href="../libSceNet/sceNetSysctl.html"><i class="dot g-in-progress"></i><span class="n">sceNetSysctl</span></a></li>
+<li><a href="../libSceNet/sceNetTerm.html"><i class="dot g-exhausted"></i><span class="n">sceNetTerm</span></a></li>
+<li><a href="../libSceNet/sceNetThreadCreate.html"><i class="dot g-in-progress"></i><span class="n">sceNetThreadCreate</span></a></li>
+<li><a href="../libSceNet/sceNetThreadExit.html"><i class="dot g-in-progress"></i><span class="n">sceNetThreadExit</span></a></li>
+<li><a href="../libSceNet/sceNetThreadJoin.html"><i class="dot g-in-progress"></i><span class="n">sceNetThreadJoin</span></a></li>
+<li><a href="../libSceNet/sceNetUsleep.html"><i class="dot g-in-progress"></i><span class="n">sceNetUsleep</span></a></li>
+</ul>
+<div class="head">PS5 · Libraries</div>
+<ul>
+<li><a href="../libSceAgc/index.html"><i class="dot"></i><span class="n">libSceAgc</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceAgcDriver/index.html"><i class="dot"></i><span class="n">libSceAgcDriver</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceAppContent/index.html"><i class="dot"></i><span class="n">libSceAppContent</span><span class="faint">71%</span></a></li>
+<li><a href="../libSceAppInstUtil/index.html"><i class="dot"></i><span class="n">libSceAppInstUtil</span><span class="faint">18%</span></a></li>
+<li><a href="../libSceAudioOut/index.html"><i class="dot"></i><span class="n">libSceAudioOut</span><span class="faint">29%</span></a></li>
+<li><a href="../libSceAudiodec/index.html"><i class="dot"></i><span class="n">libSceAudiodec</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceBgft/index.html"><i class="dot"></i><span class="n">libSceBgft</span><span class="faint">33%</span></a></li>
+<li><a href="../libSceCamera/index.html"><i class="dot"></i><span class="n">libSceCamera</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceCommonDialog/index.html"><i class="dot"></i><span class="n">libSceCommonDialog</span><span class="faint">20%</span></a></li>
+<li><a href="../libSceErrorDialog/index.html"><i class="dot"></i><span class="n">libSceErrorDialog</span><span class="faint">79%</span></a></li>
+<li><a href="../libSceGnmDriver/index.html"><i class="dot"></i><span class="n">libSceGnmDriver</span><span class="faint">26%</span></a></li>
+<li><a href="../libSceHttp/index.html"><i class="dot"></i><span class="n">libSceHttp</span><span class="faint">48%</span></a></li>
+<li><a href="../libSceIme/index.html"><i class="dot"></i><span class="n">libSceIme</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceImeDialog/index.html"><i class="dot"></i><span class="n">libSceImeDialog</span><span class="faint">37%</span></a></li>
+<li><a href="../libSceJpegDec/index.html"><i class="dot"></i><span class="n">libSceJpegDec</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceJpegEnc/index.html"><i class="dot"></i><span class="n">libSceJpegEnc</span><span class="faint">32%</span></a></li>
+<li><a href="../libSceKeyboard/index.html"><i class="dot"></i><span class="n">libSceKeyboard</span><span class="faint">52%</span></a></li>
+<li><a href="../libSceMouse/index.html"><i class="dot"></i><span class="n">libSceMouse</span><span class="faint">58%</span></a></li>
+<li><a href="../libSceMsgDialog.native/index.html"><i class="dot"></i><span class="n">libSceMsgDialog.native</span><span class="faint">74%</span></a></li>
+<li><a href="../libSceNet/index.html"><i class="dot"></i><span class="n">libSceNet</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceNetCtl/index.html"><i class="dot"></i><span class="n">libSceNetCtl</span><span class="faint">41%</span></a></li>
+<li><a href="../libSceNpManager/index.html"><i class="dot"></i><span class="n">libSceNpManager</span><span class="faint">22%</span></a></li>
+<li><a href="../libSceNpTrophy/index.html"><i class="dot"></i><span class="n">libSceNpTrophy</span><span class="faint">21%</span></a></li>
+<li><a href="../libScePad/index.html"><i class="dot"></i><span class="n">libScePad</span><span class="faint">47%</span></a></li>
+<li><a href="../libScePngDec/index.html"><i class="dot"></i><span class="n">libScePngDec</span><span class="faint">30%</span></a></li>
+<li><a href="../libScePngEnc/index.html"><i class="dot"></i><span class="n">libScePngEnc</span><span class="faint">36%</span></a></li>
+<li><a href="../libSceRandom/index.html"><i class="dot"></i><span class="n">libSceRandom</span><span class="faint">42%</span></a></li>
+<li><a href="../libSceRegMgr/index.html"><i class="dot"></i><span class="n">libSceRegMgr</span><span class="faint">24%</span></a></li>
+<li><a href="../libSceRtc/index.html"><i class="dot"></i><span class="n">libSceRtc</span><span class="faint">41%</span></a></li>
+<li><a href="../libSceSaveData_native/index.html"><i class="dot"></i><span class="n">libSceSaveData_native</span><span class="faint">44%</span></a></li>
+<li><a href="../libSceScreenShot/index.html"><i class="dot"></i><span class="n">libSceScreenShot</span><span class="faint">71%</span></a></li>
+<li><a href="../libSceSsl/index.html"><i class="dot"></i><span class="n">libSceSsl</span><span class="faint">50%</span></a></li>
+<li><a href="../libSceSysCore/index.html"><i class="dot"></i><span class="n">libSceSysCore</span><span class="faint">31%</span></a></li>
+<li><a href="../libSceSysUtil/index.html"><i class="dot"></i><span class="n">libSceSysUtil</span><span class="faint">21%</span></a></li>
+<li><a href="../libSceSysmodule/index.html"><i class="dot"></i><span class="n">libSceSysmodule</span><span class="faint">38%</span></a></li>
+<li><a href="../libSceSystemService/index.html"><i class="dot"></i><span class="n">libSceSystemService</span><span class="faint">28%</span></a></li>
+<li><a href="../libSceUsbd/index.html"><i class="dot"></i><span class="n">libSceUsbd</span><span class="faint">39%</span></a></li>
+<li><a href="../libSceUserService/index.html"><i class="dot"></i><span class="n">libSceUserService</span><span class="faint">23%</span></a></li>
+<li><a href="../libSceVideoOut/index.html"><i class="dot"></i><span class="n">libSceVideoOut</span><span class="faint">27%</span></a></li>
+<li><a href="../libSceZlib/index.html"><i class="dot"></i><span class="n">libSceZlib</span><span class="faint">59%</span></a></li>
+<li><a href="../libkernel/index.html"><i class="dot"></i><span class="n">libkernel</span><span class="faint">34%</span></a></li>
+<li><a href="../libkernel_devtoollog/index.html"><i class="dot"></i><span class="n">libkernel_devtoollog</span><span class="faint">0%</span></a></li>
+</ul>
+<div class="head">PS5 · Types</div>
+<ul>
+<li><a href="../types/index.html">every type<span class="n"></span><span class="faint">73</span></a></li>
+</ul>
+<div class="head">PS5 · libSceNet · manual pages</div>
+<ul class="functions">
+<li><a href="../libSceNet/sceNetAccept.html"><i class="dot g-in-progress"></i><span class="n">sceNetAccept</span></a></li>
+<li><a href="../libSceNet/sceNetBind.html"><i class="dot g-in-progress"></i><span class="n">sceNetBind</span></a></li>
+<li><a href="../libSceNet/sceNetClearDnsCache.html"><i class="dot g-in-progress"></i><span class="n">sceNetClearDnsCache</span></a></li>
+<li><a href="../libSceNet/sceNetConnect.html"><i class="dot g-in-progress"></i><span class="n">sceNetConnect</span></a></li>
+<li><a href="../libSceNet/sceNetControl.html"><i class="dot g-in-progress"></i><span class="n">sceNetControl</span></a></li>
+<li><a href="../libSceNet/sceNetEpollAbort.html"><i class="dot g-exhausted"></i><span class="n">sceNetEpollAbort</span></a></li>
+<li><a href="../libSceNet/sceNetEpollControl.html"><i class="dot g-in-progress"></i><span class="n">sceNetEpollControl</span></a></li>
+<li><a href="../libSceNet/sceNetEpollCreate.html"><i class="dot g-exhausted"></i><span class="n">sceNetEpollCreate</span></a></li>
+<li><a href="../libSceNet/sceNetEpollDestroy.html"><i class="dot g-exhausted"></i><span class="n">sceNetEpollDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetEpollWait.html"><i class="dot g-in-progress"></i><span class="n">sceNetEpollWait</span></a></li>
+<li><a href="../libSceNet/sceNetErrnoLoc.html"><i class="dot g-exhausted"></i><span class="n">sceNetErrnoLoc</span></a></li>
+<li><a href="../libSceNet/sceNetEtherNtostr.html"><i class="dot g-in-progress"></i><span class="n">sceNetEtherNtostr</span></a></li>
+<li><a href="../libSceNet/sceNetEtherStrton.html"><i class="dot g-in-progress"></i><span class="n">sceNetEtherStrton</span></a></li>
+<li><a href="../libSceNet/sceNetGetDnsInfo.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetDnsInfo</span></a></li>
+<li><a href="../libSceNet/sceNetGetIfList.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetIfList</span></a></li>
+<li><a href="../libSceNet/sceNetGetIfListOnce.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetIfListOnce</span></a></li>
+<li><a href="../libSceNet/sceNetGetIfName.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetIfName</span></a></li>
+<li><a href="../libSceNet/sceNetGetMacAddress.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetMacAddress</span></a></li>
+<li><a href="../libSceNet/sceNetGetMemoryPoolStats.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetMemoryPoolStats</span></a></li>
+<li><a href="../libSceNet/sceNetGetNameToIndex.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetNameToIndex</span></a></li>
+<li><a href="../libSceNet/sceNetGetRandom.html"><i class="dot g-exhausted"></i><span class="n">sceNetGetRandom</span></a></li>
+<li><a href="../libSceNet/sceNetGetSockInfo6.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetSockInfo6</span></a></li>
+<li><a href="../libSceNet/sceNetGetSystemTime.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetSystemTime</span></a></li>
+<li><a href="../libSceNet/sceNetGetpeername.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetpeername</span></a></li>
+<li><a href="../libSceNet/sceNetGetsockname.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetsockname</span></a></li>
+<li><a href="../libSceNet/sceNetGetsockopt.html"><i class="dot g-in-progress"></i><span class="n">sceNetGetsockopt</span></a></li>
+<li><a href="../libSceNet/sceNetHtonl.html"><i class="dot g-exhausted"></i><span class="n">sceNetHtonl</span></a></li>
+<li><a href="../libSceNet/sceNetHtonll.html"><i class="dot g-exhausted"></i><span class="n">sceNetHtonll</span></a></li>
+<li><a href="../libSceNet/sceNetHtons.html"><i class="dot g-exhausted"></i><span class="n">sceNetHtons</span></a></li>
+<li><a href="../libSceNet/sceNetInetNtop.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetNtop</span></a></li>
+<li><a href="../libSceNet/sceNetInetNtopWithScopeId.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetNtopWithScopeId</span></a></li>
+<li><a href="../libSceNet/sceNetInetPton.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetPton</span></a></li>
+<li><a href="../libSceNet/sceNetInetPtonEx.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetPtonEx</span></a></li>
+<li><a href="../libSceNet/sceNetInetPtonWithScopeId.html"><i class="dot g-in-progress"></i><span class="n">sceNetInetPtonWithScopeId</span></a></li>
+<li><a href="../libSceNet/sceNetInit.html"><i class="dot g-exhausted"></i><span class="n">sceNetInit</span></a></li>
+<li><a href="../libSceNet/sceNetInitParam.html"><i class="dot g-in-progress"></i><span class="n">sceNetInitParam</span></a></li>
+<li><a href="../libSceNet/sceNetIoctl.html"><i class="dot g-in-progress"></i><span class="n">sceNetIoctl</span></a></li>
+<li><a href="../libSceNet/sceNetListen.html"><i class="dot g-exhausted"></i><span class="n">sceNetListen</span></a></li>
+<li><a href="../libSceNet/sceNetMemoryAllocate.html"><i class="dot g-in-progress"></i><span class="n">sceNetMemoryAllocate</span></a></li>
+<li><a href="../libSceNet/sceNetMemoryFree.html"><i class="dot g-in-progress"></i><span class="n">sceNetMemoryFree</span></a></li>
+<li><a href="../libSceNet/sceNetNtohl.html"><i class="dot g-exhausted"></i><span class="n">sceNetNtohl</span></a></li>
+<li><a href="../libSceNet/sceNetNtohll.html"><i class="dot g-exhausted"></i><span class="n">sceNetNtohll</span></a></li>
+<li><a href="../libSceNet/sceNetNtohs.html"><i class="dot g-exhausted"></i><span class="n">sceNetNtohs</span></a></li>
+<li><a href="../libSceNet/sceNetPoolCreate.html"><i class="dot g-exhausted"></i><span class="n">sceNetPoolCreate</span></a></li>
+<li><a href="../libSceNet/sceNetPoolDestroy.html"><i class="dot g-exhausted"></i><span class="n">sceNetPoolDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetRecv.html"><i class="dot g-in-progress"></i><span class="n">sceNetRecv</span></a></li>
+<li><a href="../libSceNet/sceNetRecvfrom.html"><i class="dot g-in-progress"></i><span class="n">sceNetRecvfrom</span></a></li>
+<li><a href="../libSceNet/sceNetRecvmsg.html"><i class="dot g-in-progress"></i><span class="n">sceNetRecvmsg</span></a></li>
+<li><a href="../libSceNet/sceNetResolverAbort.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverAbort</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnect.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnect</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnectAbort.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnectAbort</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnectCreate.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnectCreate</span></a></li>
+<li><a href="../libSceNet/sceNetResolverConnectDestroy.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverConnectDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetResolverCreate.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverCreate</span></a></li>
+<li><a href="../libSceNet/sceNetResolverDestroy.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetResolverGetError.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverGetError</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartAton.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartAton</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartAton6.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartAton6</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartNtoa.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartNtoa</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartNtoa6.html"><i class="dot g-exhausted"></i><span class="n">sceNetResolverStartNtoa6</span></a></li>
+<li><a href="../libSceNet/sceNetResolverStartNtoaMultipleRecords.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartNtoaMultipleRecords</span></a></li>
+<li><a class="here" href="../libSceNet/sceNetResolverStartNtoaMultipleRecordsEx.html"><i class="dot g-in-progress"></i><span class="n">sceNetResolverStartNtoaMultipleRecordsEx</span></a></li>
+<li><a href="../libSceNet/sceNetSend.html"><i class="dot g-exhausted"></i><span class="n">sceNetSend</span></a></li>
+<li><a href="../libSceNet/sceNetSendmsg.html"><i class="dot g-in-progress"></i><span class="n">sceNetSendmsg</span></a></li>
+<li><a href="../libSceNet/sceNetSendto.html"><i class="dot g-exhausted"></i><span class="n">sceNetSendto</span></a></li>
+<li><a href="../libSceNet/sceNetSetsockopt.html"><i class="dot g-in-progress"></i><span class="n">sceNetSetsockopt</span></a></li>
+<li><a href="../libSceNet/sceNetShutdown.html"><i class="dot g-exhausted"></i><span class="n">sceNetShutdown</span></a></li>
+<li><a href="../libSceNet/sceNetSocket.html"><i class="dot g-in-progress"></i><span class="n">sceNetSocket</span></a></li>
+<li><a href="../libSceNet/sceNetSocketAbort.html"><i class="dot g-exhausted"></i><span class="n">sceNetSocketAbort</span></a></li>
+<li><a href="../libSceNet/sceNetSocketClose.html"><i class="dot g-exhausted"></i><span class="n">sceNetSocketClose</span></a></li>
+<li><a href="../libSceNet/sceNetSyncCreate.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncCreate</span></a></li>
+<li><a href="../libSceNet/sceNetSyncDestroy.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncDestroy</span></a></li>
+<li><a href="../libSceNet/sceNetSyncGet.html"><i class="dot g-exhausted"></i><span class="n">sceNetSyncGet</span></a></li>
+<li><a href="../libSceNet/sceNetSyncSignal.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncSignal</span></a></li>
+<li><a href="../libSceNet/sceNetSyncWait.html"><i class="dot g-in-progress"></i><span class="n">sceNetSyncWait</span></a></li>
+<li><a href="../libSceNet/sceNetSysctl.html"><i class="dot g-in-progress"></i><span class="n">sceNetSysctl</span></a></li>
+<li><a href="../libSceNet/sceNetTerm.html"><i class="dot g-exhausted"></i><span class="n">sceNetTerm</span></a></li>
+<li><a href="../libSceNet/sceNetThreadCreate.html"><i class="dot g-in-progress"></i><span class="n">sceNetThreadCreate</span></a></li>
+<li><a href="../libSceNet/sceNetThreadExit.html"><i class="dot g-in-progress"></i><span class="n">sceNetThreadExit</span></a></li>
+<li><a href="../libSceNet/sceNetThreadJoin.html"><i class="dot g-in-progress"></i><span class="n">sceNetThreadJoin</span></a></li>
+<li><a href="../libSceNet/sceNetUsleep.html"><i class="dot g-in-progress"></i><span class="n">sceNetUsleep</span></a></li>
+</ul>
+
+</nav>
+<main>
+<div class="crumbs"><a href="../index.html">libraries</a><span class="sep">/</span><a href="index.html">libSceNet</a><span class="sep">/</span>manual<span class="sep">/</span>sceNetResolverStartNtoaMultipleRecordsEx(3)</div>
+<h1>sceNetResolverStartNtoaMultipleRecordsEx<span class="section">(3)</span></h1>
+<div class="platforms side-by-side">
+<section class="platform" id="ps4">
+<h2 class="platform">PS4 · firmware 11.00</h2>
+<div class="chips"><span class="chip g-in-progress">60% established · in progress</span><span class="chip">NID sT4nBQKUPqM</span><a class="chip" href="../include/orbis/libSceNet.h">#include &lt;orbis/libSceNet.h&gt;</a><span class="chip">measured since firmware 11.00</span></div>
+<div class="note">Rendered from <code>man/orbis/man3/sceNetResolverStartNtoaMultipleRecordsEx.3</code> by the pinned mandoc (<code>-T html</code>): the page <code>man sceNetResolverStartNtoaMultipleRecordsEx</code> shows, less its EVIDENCE, which is below. Every fact on it is a measurement of the image or a person's choice from <code>names/</code>; Evidence says where each came from.</div>
+<div class="manual">
+<table class="head">
+  <tr>
+    <td class="head-ltitle">SCENETRESOLVERSTARTNTOAMULTIPLERECORDSEX(3)</td>
+    <td class="head-vol">Library Functions Manual</td>
+    <td class="head-rtitle">SCENETRESOLVERSTARTNTOAMULTIPLERECORDSEX(3)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp"><code class="Nm">sceNetResolverStartNtoaMultipleRecordsEx</code>
+    &#x2014; <span class="Nd">Finds the IPv4 or IPv6 addresses for a host name,
+    at most 10</span></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LIBRARY"><a class="permalink" href="#LIBRARY">LIBRARY</a></h1>
+<p class="Pp">Library
+    <a class="permalink" href="#libSceNet"><b class="Sy" id="libSceNet">libSceNet</b></a>,
+    module <span class="Pa">/system/common/lib/libSceNet.sprx</span>, NID
+    <a class="permalink" href="#sT4nBQKUPqM"><b class="Sy" id="sT4nBQKUPqM">sT4nBQKUPqM</b></a>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><code class="In">#include
+    &lt;<a class="In" href="../include/orbis/libSceNet.h">orbis/libSceNet.h</a>&gt;</code></p>
+<p class="Pp"><var class="Ft"><a class="type" href="../types/int32_t.html">int32_t</a></var>
+  <br/>
+  <code class="Fn">sceNetResolverStartNtoaMultipleRecordsEx</code>(<var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    resolver_id</var>, <var class="Fa" style="white-space: nowrap;">const char
+    *host_name</var>, <var class="Fa" style="white-space: nowrap;">void
+    *records</var>, <var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    timeout</var>, <var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    retry</var>, <var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    flags</var>);</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Finds the IPv4 or IPv6 addresses for a host name, at most 10. It
+    can also find both kinds at the same time.</p>
+<dl class="Bl-tag">
+  <dt><var class="Fa">resolver_id</var></dt>
+  <dd>Resolver id from sceNetResolverCreate.</dd>
+  <dt><var class="Fa">host_name</var></dt>
+  <dd>The host name, 1 to 255 characters.</dd>
+  <dt><var class="Fa">records</var></dt>
+  <dd>Structure of 0x180 bytes that receives the addresses. It has 10 entries of
+      0x20 bytes, each with the address at +0 and the address family, 2 or 28,
+      as a 32-bit value at +0x10. After the entries come the number of entries
+      at +0x140, the number of IPv4 addresses that were found at +0x144, and the
+      number of IPv6 addresses at +0x148. With the flag 0x2000000, the program
+      puts the id of a second resolver at +0x14C before the call.</dd>
+  <dt><var class="Fa">timeout</var></dt>
+  <dd>Time limit for the first try in microseconds: 1000000 or more, or 0 for
+      the standard value 2000000. The function raises a smaller value to
+      2000000.</dd>
+  <dt><var class="Fa">retry</var></dt>
+  <dd>Number of repeats after the first try, or 0 for the standard value 4. When
+      timeout is 0 or below 2000000, the function makes one repeat less, but at
+      least 1.</dd>
+  <dt><var class="Fa">flags</var></dt>
+  <dd>A set of the bits 0x1, 0x10000, 0x100000, 0x200000, 0x1000000 and
+      0x2000000. With 0x1 the function starts the work and does not wait for the
+      result. With 0x1000000 it asks for IPv6 addresses, else for IPv4
+      addresses. With 0x2000000 it uses the second resolver to ask for both
+      kinds at the same time; it returns 0 when one of the two queries finds
+      addresses, after a wait of at most 50000 microseconds for the other. These
+      two bits do not go together, and 0x100000 and 0x200000 need the bit
+      0x1000000. With 0x10000 it does not accept an address as text in host_name
+      and asks a DNS server for it. With 0x100000 it sends the query to the DNS
+      servers with an IPv4 address, and with 0x200000 to those with an IPv6
+      address; in both cases it does not check that an interface has an IPv6
+      address. When both bits are set, 0x200000 counts. With neither bit it uses
+      the servers with an IPv6 address, or those with an IPv4 address when there
+      are none.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="RETURN_VALUES"><a class="permalink" href="#RETURN_VALUES">RETURN
+  VALUES</a></h1>
+<p class="Pp">The return value is 32 bits wide. 0 on success. With the flag 0x1
+    it means only that the work has started. A negative error code on failure,
+    also 0x80410100 + the error number of the kernel for an error of the socket.
+    The function also stores the error number for sceNetErrnoLoc.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ERRORS"><a class="permalink" href="#ERRORS">ERRORS</a></h1>
+<dl class="Bl-tag">
+  <dt id="0x804101C8">[<a class="permalink" href="#0x804101C8"><code class="Er">0x804101C8</code></a>]</dt>
+  <dd>The library is not initialized.</dd>
+  <dt id="0x80410116">[<a class="permalink" href="#0x80410116"><code class="Er">0x80410116</code></a>]</dt>
+  <dd>host_name or records is NULL, the name is empty or too long, or timeout,
+      retry or flags is not valid.</dd>
+  <dt id="0x80410109">[<a class="permalink" href="#0x80410109"><code class="Er">0x80410109</code></a>]</dt>
+  <dd>resolver_id is not a valid id, or another thread deletes the resolver, or,
+      with 0x2000000, the id at +0x14C of records is not valid.</dd>
+  <dt id="0x804101DD">[<a class="permalink" href="#0x804101DD"><code class="Er">0x804101DD</code></a>]</dt>
+  <dd>The resolver works already.</dd>
+  <dt id="0x80410104">[<a class="permalink" href="#0x80410104"><code class="Er">0x80410104</code></a>]</dt>
+  <dd>The resolver was aborted, or sceNetResolverAbort with the bit 0 of flags
+      came before this call.</dd>
+  <dt id="0x804101E1">[<a class="permalink" href="#0x804101E1"><code class="Er">0x804101E1</code></a>]</dt>
+  <dd>There is no DNS server of the wanted kind, or, without 0x100000 and
+      0x200000, no interface has a suitable IPv6 address.</dd>
+  <dt id="0x804101E2">[<a class="permalink" href="#0x804101E2"><code class="Er">0x804101E2</code></a>]</dt>
+  <dd>No server answered within the time limit.</dd>
+  <dt id="0x804101E4">[<a class="permalink" href="#0x804101E4"><code class="Er">0x804101E4</code></a>]</dt>
+  <dd>The server reports a wrong format of the query.</dd>
+  <dt id="0x804101E5">[<a class="permalink" href="#0x804101E5"><code class="Er">0x804101E5</code></a>]</dt>
+  <dd>The server reports a failure.</dd>
+  <dt id="0x804101E6">[<a class="permalink" href="#0x804101E6"><code class="Er">0x804101E6</code></a>]</dt>
+  <dd>The name does not exist.</dd>
+  <dt id="0x804101E7">[<a class="permalink" href="#0x804101E7"><code class="Er">0x804101E7</code></a>]</dt>
+  <dd>The server does not support the query.</dd>
+  <dt id="0x804101E8">[<a class="permalink" href="#0x804101E8"><code class="Er">0x804101E8</code></a>]</dt>
+  <dd>The server refuses the query.</dd>
+  <dt id="0x804101E9">[<a class="permalink" href="#0x804101E9"><code class="Er">0x804101E9</code></a>]</dt>
+  <dd>The answer has no entry of the right kind.</dd>
+  <dt id="0x804101DF">[<a class="permalink" href="#0x804101DF"><code class="Er">0x804101DF</code></a>]</dt>
+  <dd>The answer of the server is not valid.</dd>
+  <dt id="0x804101DE">[<a class="permalink" href="#0x804101DE"><code class="Er">0x804101DE</code></a>]</dt>
+  <dd>A packet does not fit into the buffer, or the answer is cut short.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp">No page is referenced.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="HISTORY"><a class="permalink" href="#HISTORY">HISTORY</a></h1>
+<p class="Pp">ps4libdoc's firmware dumps first list the export in 2.00
+    (2.00-9.00). The dumps have gaps, so that bounds from above when it
+    appeared; it does not date it. This page describes firmware 11.00, the image
+    measured.</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">September 28, 2026</td>
+    <td class="foot-os">PS4</td>
+  </tr>
+</table>
+
+</div>
+<details class="evidence" id="evidence">
+<summary>Evidence</summary>
+<p class="dim">Where each fact on the page came from: the image, the firmware, the method and the task. The declaration in <code>orbis/libSceNet.h</code> links here; the manual page's EVIDENCE lists the same.</p>
+<ul>
+<li>sceNetResolverStartNtoaMultipleRecordsEx — NID sT4nBQKUPqM.</li>
+<li>float ceiling 0 — 4 call site(s) in 4 caller image(s) of system modules, /system/common/lib, firmware 11.00.</li>
+<li>float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site&#39;s</li>
+<li>stack ceiling 0 — 4 call site(s) in 4 caller image(s) of system modules, /system/common/lib, firmware 11.00.</li>
+<li>stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller&#39;s own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site&#39;s</li>
+<li>variadic: no.</li>
+<li>variadic method: prologue read with atlas-probe&#39;s disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 244 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule</li>
+<li>return width held to: most callers read rax at 32 bits (4 call site(s) of system modules, /system/common/lib, firmware 11.00, ABI-28), and every ret the run reached follows a 32-bit write by the function&#39;s own code (ABI-18).</li>
+<li>not established — arity: the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero</li>
+<li>not established — ceiling: 4 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)</li>
+<li>image libSceNet.sprx, firmware 11.00, sha256 43f8e3411acd…. ABI-31, ABI-38, ABI-6.</li>
+<li>⚠ Every parameter name and type below, and the return type, are choices from names/libSceNet.yaml. Nothing here measures a name or a return type.</li>
+<li>source of the returns: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>source of the returns_doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>source of the errors: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>param 0 (resolver_id): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>param 1 (host_name): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>param 2 (records): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>param 3 (timeout): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>param 4 (retry): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>param 5 (flags): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3fb7</li>
+<li>⚠ ARITY CHOSEN BY A PERSON: names/libSceNet.yaml gives 6 integer argument(s), within the measured no floor .. no ceiling, which do not fix the number alone. The list below is declared on that choice (decision-39); the bounds above stay the measurement.</li>
+<li>source of the arity: model-reading claude-opus-5-6 libSceNet.sprx 0x3f20</li>
+</ul>
+</details>
+<aside class="aside">
+<div class="card"><div class="head">Established</div><div><span class="big">60%</span> <span class="dim">21 of 35</span></div><div class="bar"><i style="width: 60%"></i></div><div><i class="dot g-in-progress"></i>in progress</div><div class="dim">written by a person: 15 of 16</div><div class="dim">✓ no contradiction</div></div>
+<div class="card"><div class="head">Still open</div><ul><li><span>arg 0 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 0 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 1 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 1 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 2 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 2 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 3 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 3 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 4 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 4 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 5 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 5 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>libSceNet:sT4nBQKUPqM:arg2: size</span> <span class="dim">— console read-extent run</span></li><li><span class="faint">libSceNet:sT4nBQKUPqM:arg2: field name at +0x14c</span> <span class="dim">— a person: a field name, with its source</span></li></ul></div>
+<div class="card"><div class="head">Availability</div><dl class="facts"><dt>exists since</dt><dd>11.00</dd><dt>as declared since</dt><dd>11.00</dd><dt>minimum SDK</dt><dd>not known</dd><dt>SDK gates</dt><dd>0</dd><dt>ps4libdoc</dt><dd>2.00-9.00</dd></dl></div>
+<div class="card"><div class="head">Types</div><ul class="plain"><li><a href="../types/int32_t.html">int32_t</a></li></ul></div>
+<div class="card"><div class="head">Download</div><ul class="plain"><li><a href="../include/orbis/libSceNet.h">orbis/libSceNet.h</a></li><li><a href="../man/orbis/man3/sceNetResolverStartNtoaMultipleRecordsEx.3">sceNetResolverStartNtoaMultipleRecordsEx.3</a></li></ul></div>
+</aside></section>
+<section class="platform" id="ps5">
+<h2 class="platform">PS5 · firmware 13.60</h2>
+<div class="chips"><span class="chip g-in-progress">60% established · in progress</span><span class="chip">NID sT4nBQKUPqM</span><a class="chip" href="../include/prospero/libSceNet.h">#include &lt;prospero/libSceNet.h&gt;</a><span class="chip">measured since firmware 13.60</span></div>
+<div class="note">Rendered from <code>man/prospero/man3/sceNetResolverStartNtoaMultipleRecordsEx.3</code> by the pinned mandoc (<code>-T html</code>): the page <code>man sceNetResolverStartNtoaMultipleRecordsEx</code> shows, less its EVIDENCE, which is below. Every fact on it is a measurement of the image or a person's choice from <code>names/</code>; Evidence says where each came from.</div>
+<div class="manual">
+<table class="head">
+  <tr>
+    <td class="head-ltitle">SCENETRESOLVERSTARTNTOAMULTIPLERECORDSEX(3)</td>
+    <td class="head-vol">Library Functions Manual</td>
+    <td class="head-rtitle">SCENETRESOLVERSTARTNTOAMULTIPLERECORDSEX(3)</td>
+  </tr>
+</table>
+<div class="manual-text">
+<section class="Sh">
+<h1 class="Sh" id="NAME"><a class="permalink" href="#NAME">NAME</a></h1>
+<p class="Pp"><code class="Nm">sceNetResolverStartNtoaMultipleRecordsEx</code>
+    &#x2014; <span class="Nd">Finds the IPv4 or IPv6 addresses for a host name,
+    at most 10</span></p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="LIBRARY"><a class="permalink" href="#LIBRARY">LIBRARY</a></h1>
+<p class="Pp">Library
+    <a class="permalink" href="#libSceNet"><b class="Sy" id="libSceNet">libSceNet</b></a>,
+    module <span class="Pa">/system/common/lib/libSceNet.sprx</span>, NID
+    <a class="permalink" href="#sT4nBQKUPqM"><b class="Sy" id="sT4nBQKUPqM">sT4nBQKUPqM</b></a>.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SYNOPSIS"><a class="permalink" href="#SYNOPSIS">SYNOPSIS</a></h1>
+<p class="Pp"><code class="In">#include
+    &lt;<a class="In" href="../include/prospero/libSceNet.h">prospero/libSceNet.h</a>&gt;</code></p>
+<p class="Pp"><var class="Ft"><a class="type" href="../types/int32_t.html">int32_t</a></var>
+  <br/>
+  <code class="Fn">sceNetResolverStartNtoaMultipleRecordsEx</code>(<var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    resolver_id</var>, <var class="Fa" style="white-space: nowrap;">const char
+    *host_name</var>, <var class="Fa" style="white-space: nowrap;">void
+    *records</var>, <var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    timeout</var>, <var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    retry</var>, <var class="Fa" style="white-space: nowrap;"><a class="type" href="../types/int32_t.html">int32_t</a>
+    flags</var>);</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="DESCRIPTION"><a class="permalink" href="#DESCRIPTION">DESCRIPTION</a></h1>
+<p class="Pp">Finds the IPv4 or IPv6 addresses for a host name, at most 10. It
+    can also find both kinds at the same time.</p>
+<dl class="Bl-tag">
+  <dt><var class="Fa">resolver_id</var></dt>
+  <dd>Resolver id from sceNetResolverCreate.</dd>
+  <dt><var class="Fa">host_name</var></dt>
+  <dd>The host name, 1 to 255 characters.</dd>
+  <dt><var class="Fa">records</var></dt>
+  <dd>Structure of 0x180 bytes that receives the addresses. It has 10 entries of
+      0x20 bytes, each with the address at +0 and the address family, 2 or 28,
+      as a 32-bit value at +0x10. After the entries come the number of entries
+      at +0x140, the number of IPv4 addresses that were found at +0x144, and the
+      number of IPv6 addresses at +0x148. With the flag 0x2000000, the program
+      puts the id of a second resolver at +0x14C before the call.</dd>
+  <dt><var class="Fa">timeout</var></dt>
+  <dd>Time limit for the first try in microseconds: 1000000 or more, or 0 for
+      the standard value 2000000. The function raises a smaller value to
+      2000000.</dd>
+  <dt><var class="Fa">retry</var></dt>
+  <dd>Number of repeats after the first try, or 0 for the standard value 4. When
+      timeout is 0 or below 2000000, the function makes one repeat less, but at
+      least 1.</dd>
+  <dt><var class="Fa">flags</var></dt>
+  <dd>A set of the bits 0x1, 0x10000, 0x100000, 0x200000, 0x1000000 and
+      0x2000000. With 0x1 the function starts the work and does not wait for the
+      result. With 0x1000000 it asks for IPv6 addresses, else for IPv4
+      addresses. With 0x2000000 it uses the second resolver to ask for both
+      kinds at the same time; it returns 0 when one of the two queries finds
+      addresses, after a wait of at most 50000 microseconds for the other. These
+      two bits do not go together, and 0x100000 and 0x200000 need the bit
+      0x1000000. With 0x10000 it does not accept an address as text in host_name
+      and asks a DNS server for it. With 0x100000 it sends the query to the DNS
+      servers with an IPv4 address, and with 0x200000 to those with an IPv6
+      address; in both cases it does not check that an interface has an IPv6
+      address. When both bits are set, 0x200000 counts. With neither bit it uses
+      the servers with an IPv6 address, or those with an IPv4 address when there
+      are none.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="RETURN_VALUES"><a class="permalink" href="#RETURN_VALUES">RETURN
+  VALUES</a></h1>
+<p class="Pp">The return value is 32 bits wide. 0 on success. With the flag 0x1
+    it means only that the work has started. A negative error code on failure,
+    also 0x80410100 + the error number of the kernel for an error of the socket.
+    The function also stores the error number for sceNetErrnoLoc.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="ERRORS"><a class="permalink" href="#ERRORS">ERRORS</a></h1>
+<dl class="Bl-tag">
+  <dt id="0x804101C8">[<a class="permalink" href="#0x804101C8"><code class="Er">0x804101C8</code></a>]</dt>
+  <dd>The library is not initialized.</dd>
+  <dt id="0x80410116">[<a class="permalink" href="#0x80410116"><code class="Er">0x80410116</code></a>]</dt>
+  <dd>host_name or records is NULL, the name is empty or too long, or timeout,
+      retry or flags is not valid.</dd>
+  <dt id="0x80410109">[<a class="permalink" href="#0x80410109"><code class="Er">0x80410109</code></a>]</dt>
+  <dd>resolver_id is not a valid id, or another thread deletes the resolver, or,
+      with 0x2000000, the id at +0x14C of records is not valid.</dd>
+  <dt id="0x804101DD">[<a class="permalink" href="#0x804101DD"><code class="Er">0x804101DD</code></a>]</dt>
+  <dd>The resolver works already.</dd>
+  <dt id="0x80410104">[<a class="permalink" href="#0x80410104"><code class="Er">0x80410104</code></a>]</dt>
+  <dd>The resolver was aborted, or sceNetResolverAbort with the bit 0 of flags
+      came before this call.</dd>
+  <dt id="0x804101E1">[<a class="permalink" href="#0x804101E1"><code class="Er">0x804101E1</code></a>]</dt>
+  <dd>There is no DNS server of the wanted kind, or, without 0x100000 and
+      0x200000, no interface has a suitable IPv6 address.</dd>
+  <dt id="0x804101E2">[<a class="permalink" href="#0x804101E2"><code class="Er">0x804101E2</code></a>]</dt>
+  <dd>No server answered within the time limit.</dd>
+  <dt id="0x804101E4">[<a class="permalink" href="#0x804101E4"><code class="Er">0x804101E4</code></a>]</dt>
+  <dd>The server reports a wrong format of the query.</dd>
+  <dt id="0x804101E5">[<a class="permalink" href="#0x804101E5"><code class="Er">0x804101E5</code></a>]</dt>
+  <dd>The server reports a failure.</dd>
+  <dt id="0x804101E6">[<a class="permalink" href="#0x804101E6"><code class="Er">0x804101E6</code></a>]</dt>
+  <dd>The name does not exist.</dd>
+  <dt id="0x804101E7">[<a class="permalink" href="#0x804101E7"><code class="Er">0x804101E7</code></a>]</dt>
+  <dd>The server does not support the query.</dd>
+  <dt id="0x804101E8">[<a class="permalink" href="#0x804101E8"><code class="Er">0x804101E8</code></a>]</dt>
+  <dd>The server refuses the query.</dd>
+  <dt id="0x804101E9">[<a class="permalink" href="#0x804101E9"><code class="Er">0x804101E9</code></a>]</dt>
+  <dd>The answer has no entry of the right kind.</dd>
+  <dt id="0x804101DF">[<a class="permalink" href="#0x804101DF"><code class="Er">0x804101DF</code></a>]</dt>
+  <dd>The answer of the server is not valid.</dd>
+  <dt id="0x804101DE">[<a class="permalink" href="#0x804101DE"><code class="Er">0x804101DE</code></a>]</dt>
+  <dd>A packet does not fit into the buffer, or the answer is cut short.</dd>
+</dl>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="SEE_ALSO"><a class="permalink" href="#SEE_ALSO">SEE
+  ALSO</a></h1>
+<p class="Pp">No page is referenced.</p>
+</section>
+<section class="Sh">
+<h1 class="Sh" id="HISTORY"><a class="permalink" href="#HISTORY">HISTORY</a></h1>
+<p class="Pp">This page describes firmware 13.60, the image measured.</p>
+</section>
+</div>
+<table class="foot">
+  <tr>
+    <td class="foot-date">September 28, 2026</td>
+    <td class="foot-os">PS5</td>
+  </tr>
+</table>
+
+</div>
+<details class="evidence" id="evidence-ps5">
+<summary>Evidence</summary>
+<p class="dim">Where each fact on the page came from: the image, the firmware, the method and the task. The declaration in <code>prospero/libSceNet.h</code> links here; the manual page's EVIDENCE lists the same.</p>
+<ul>
+<li>sceNetResolverStartNtoaMultipleRecordsEx — NID sT4nBQKUPqM.</li>
+<li>float ceiling 0 — 3 call site(s) in 3 caller image(s) of system modules, /system/common/lib, PS5 firmware 13.60.</li>
+<li>float ceiling method: the caller run to each call site in both import-return modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the clobber marker an earlier emulated call left there (decision-7, applied to the vector registers). A later call counts only when both modes reach it and agree; the ceiling is the lowest such site&#39;s</li>
+<li>stack ceiling 0 — 3 call site(s) in 3 caller image(s) of system modules, /system/common/lib, PS5 firmware 13.60.</li>
+<li>stack ceiling method: the caller run to each call site in both import-return modes, and the eightbytes above rsp at the call that the caller&#39;s own code wrote since its previous call, pushes included: 1 + the highest. A later call counts only when both modes reach it and agree; the ceiling is the lowest such site&#39;s</li>
+<li>variadic: no.</li>
+<li>variadic method: prologue read with atlas-probe&#39;s disassembler: `test al,al` present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within the first 64 instruction(s) / 246 byte(s) of the function. ⚠ The naive form — an %al test plus any movaps — calls creat and nanosleep variadic and is not this rule</li>
+<li>return width held to: most callers read rax at 32 bits (3 call site(s) of system modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run reached follows a 32-bit write by the function&#39;s own code (ABI-18).</li>
+<li>not established — arity: the run returned without a use of any integer argument register, so nothing was established in either direction: arity unknown, which is a result, and not arity zero</li>
+<li>not established — ceiling: 3 call site(s) counted and none bounds the register arguments below 6: at a first call nothing is clobbered, and a register that may hold a forwarded argument is not evidence against one (decision-7)</li>
+<li>image libSceNet.sprx, firmware 13.60, sha256 07bf925709fb…. ABI-31, ABI-38, ABI-6.</li>
+<li>⚠ Every parameter name and type below, and the return type, are choices from names/ps5/libSceNet.yaml. Nothing here measures a name or a return type.</li>
+<li>source of the returns: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>source of the returns_doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>source of the errors: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>param 0 (resolver_id): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>param 1 (host_name): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>param 2 (records): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>param 3 (timeout): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>param 4 (retry): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>param 5 (flags): source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3bc6</li>
+<li>⚠ ARITY CHOSEN BY A PERSON: names/ps5/libSceNet.yaml gives 6 integer argument(s), within the measured no floor .. no ceiling, which do not fix the number alone. The list below is declared on that choice (decision-39); the bounds above stay the measurement.</li>
+<li>source of the arity: model-reading claude-opus-5-6 libSceNet.sprx 0x3b10</li>
+</ul>
+</details>
+<aside class="aside">
+<div class="card"><div class="head">Established</div><div><span class="big">60%</span> <span class="dim">21 of 35</span></div><div class="bar"><i style="width: 60%"></i></div><div><i class="dot g-in-progress"></i>in progress</div><div class="dim">written by a person: 15 of 16</div><div class="dim">✓ no contradiction</div></div>
+<div class="card"><div class="head">Still open</div><ul><li><span>arg 0 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 0 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 1 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 1 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 2 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 2 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 3 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 3 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 4 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 4 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 5 class</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>arg 5 width</span> <span class="dim">— sourced (model-reading), not measured</span></li><li><span>libSceNet:sT4nBQKUPqM:arg2: size</span> <span class="dim">— console read-extent run</span></li><li><span class="faint">libSceNet:sT4nBQKUPqM:arg2: field name at +0x14c</span> <span class="dim">— a person: a field name, with its source</span></li></ul></div>
+<div class="card"><div class="head">Availability</div><dl class="facts"><dt>exists since</dt><dd>13.60</dd><dt>as declared since</dt><dd>13.60</dd><dt>minimum SDK</dt><dd>not known</dd><dt>SDK gates</dt><dd>0</dd><dt>ps4libdoc&#39;s PS4 dumps</dt><dd>2.00-9.00</dd></dl></div>
+<div class="card"><div class="head">Types</div><ul class="plain"><li><a href="../types/int32_t.html">int32_t</a></li></ul></div>
+<div class="card"><div class="head">Download</div><ul class="plain"><li><a href="../include/prospero/libSceNet.h">prospero/libSceNet.h</a></li><li><a href="../man/prospero/man3/sceNetResolverStartNtoaMultipleRecordsEx.3">sceNetResolverStartNtoaMultipleRecordsEx.3</a></li></ul></div>
+</aside></section>
+</div>
+<div class="page-downloads"><span class="faint">PS4</span><a class="button" href="../include/orbis/libSceNet.h" download>↓ libSceNet.h</a><a class="button" href="../man/orbis/man3/sceNetResolverStartNtoaMultipleRecordsEx.3" download>↓ sceNetResolverStartNtoaMultipleRecordsEx.3</a><span class="faint">PS5</span><a class="button" href="../include/prospero/libSceNet.h" download>↓ libSceNet.h</a><a class="button" href="../man/prospero/man3/sceNetResolverStartNtoaMultipleRecordsEx.3" download>↓ sceNetResolverStartNtoaMultipleRecordsEx.3</a></div>
+</main>
+
+</div>
+<footer class="notice">
+<p>Released under the <a href="../UNLICENSE">Unlicense</a>, except third-party material such as FreeBSD manual text, which retains its own terms and notices.</p>
+<p><strong>orbatlas is not affiliated with or endorsed by Sony Interactive Entertainment.</strong> It declares the system API of a console Sony makes, from measurements of the console's own binaries; no code of Sony's is on this site.</p>
+<p>Export names from <a href="https://github.com/idc/ps4libdoc">ps4libdoc</a> and <a href="https://github.com/claimore22/ps5rs">ps5rs</a>, each kept only where it hashes to its NID. References to FreeBSD manual pages link to <a href="https://man.freebsd.org/">man.freebsd.org</a>. The sections marked FreeBSD’s in the manuals (DESCRIPTION, RETURN VALUES and ERRORS) are copied from those pages; the headers carry their one-line descriptions. Their notices are in <a href="../LICENSE-FreeBSD">LICENSE-FreeBSD</a>, with the source pages and pinned commits. Built by <code>atlas-cli site</code> (decision-34).</p>
+</footer>
+</body>
+</html>

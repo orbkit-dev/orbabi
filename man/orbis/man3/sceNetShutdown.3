@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetShutdown "int32_t s" "int32_t how"
+.Fn sceNetShutdown "int32_t s" "SceNetShutdownHow how"
 .Sh DESCRIPTION
 Stops receiving, sending or both on a connected socket.
 When a signal interrupts the call, the function repeats it.
@@ -104,9 +104,9 @@ param 0 (s): source of the type: model-reading claude-opus-5-6 libSceNet.sprx
 0x46d0; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x46d0;
 source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x46d0
 .It
-param 1 (how): source of the type: model-reading claude-opus-5-6 libSceNet.sprx
-0x46d0; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x46d0;
-source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x46d0
+param 1 (how): source of the name: model-reading claude-opus-5-6 libSceNet.sprx
+0x46d0; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x46d0;
+source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0x46d0
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceNet.yaml gives 2 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the

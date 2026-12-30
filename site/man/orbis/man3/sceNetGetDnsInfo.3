@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetGetDnsInfo "void *info" "int32_t flags"
+.Fn sceNetGetDnsInfo "SceNetDnsInfo *info" "int32_t flags"
 .Sh DESCRIPTION
 Gets the addresses of the DNS servers that the console uses.
 .Bl -tag -width Ds
@@ -88,9 +88,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceNet.sprx 0xe5b
 .It
 source of the errors: model-reading claude-opus-5-6 libSceNet.sprx 0xe5b
 .It
-param 0 (info): source of the type: model-reading claude-opus-5-6 libSceNet.sprx
-0xe5b; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0xe5b;
-source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0xe5b
+param 0 (info): source of the name: model-reading claude-opus-5-6 libSceNet.sprx
+0xe5b; source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0xe5b;
+source of the type: model-reading claude-opus-5-6 libSceNet.sprx 0xe5b
 .It
 param 1 (flags): source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0xe5b; source of the name: model-reading claude-opus-5-6

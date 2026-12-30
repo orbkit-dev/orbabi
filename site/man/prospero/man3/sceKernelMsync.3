@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMsync "void *addr" "size_t len" "int32_t flags"
+.Fn sceKernelMsync "void *addr" "size_t len" "SceKernelMsyncFlags flags"
 .Sh DESCRIPTION
 Writes changed pages of a mapping back to its file.
 The function passes its arguments to msync unchanged and converts a failure to
@@ -111,9 +111,9 @@ param 1 (len): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x15064; source of the name: model-reading claude-opus-5-6 libkernel.sprx
 0x15064; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x15064
 .It
-param 2 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x15064; source of the name: model-reading claude-opus-5-6
+param 2 (flags): source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x15064; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x15064; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x15064
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 3 integer

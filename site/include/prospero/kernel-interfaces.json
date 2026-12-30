@@ -21,7 +21,7 @@
     "libSceJpegEnc",
     "libSceKeyboard",
     "libSceMouse",
-    "libSceMsgDialog",
+    "libSceMsgDialog.native",
     "libSceNet",
     "libSceNetCtl",
     "libSceNpManager",
@@ -32,7 +32,7 @@
     "libSceRandom",
     "libSceRegMgr",
     "libSceRtc",
-    "libSceSaveData",
+    "libSceSaveData_native",
     "libSceScreenShot",
     "libSceSsl",
     "libSceSysCore",
@@ -405,6 +405,7 @@
         {
           "library": "libkernel",
           "nid": "3GqBPApWgPY",
+          "name": "sceKernelWaitCommandBufferCompletion",
           "how": [
             "run"
           ]
@@ -877,6 +878,7 @@
         {
           "library": "libkernel",
           "nid": "WS7uPTZ0WCs",
+          "name": "sceKernelSetBesteffort",
           "how": [
             "run"
           ]
@@ -898,6 +900,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "how": [
             "run"
           ]
@@ -1028,6 +1031,7 @@
         {
           "library": "libkernel",
           "nid": "i1kREW2pchs",
+          "name": "scePthreadAtfork",
           "how": [
             "run"
           ]
@@ -1049,6 +1053,7 @@
         {
           "library": "libkernel",
           "nid": "k1jIkFHa9OU",
+          "name": "sceKernelProtectDirectMemory",
           "how": [
             "run"
           ]
@@ -1329,6 +1334,7 @@
         {
           "library": "libkernel",
           "nid": "+ofrEv1aAU0",
+          "name": "sceKernelHwHasWlanBt",
           "how": [
             "run"
           ]
@@ -1513,6 +1519,7 @@
         {
           "library": "libkernel",
           "nid": "8Ejov5Yq8ck",
+          "name": "sceKernelGetCpuCoreClock",
           "how": [
             "run"
           ]
@@ -1569,6 +1576,7 @@
         {
           "library": "libkernel",
           "nid": "CA5jcDb2vYI",
+          "name": "sceKernelGetSocPowerConsumption",
           "how": [
             "run"
           ]
@@ -1893,6 +1901,7 @@
         {
           "library": "libkernel",
           "nid": "iUohlUDiGac",
+          "name": "sceKernelGetCpuFrequency",
           "how": [
             "run",
             "stub_call"
@@ -1978,6 +1987,7 @@
         {
           "library": "libkernel",
           "nid": "qiL4fFObAxM",
+          "name": "sceKernelGetCpuTemperature",
           "how": [
             "run"
           ]
@@ -2013,6 +2023,7 @@
         {
           "library": "libkernel",
           "nid": "tSFK-c43YAI",
+          "name": "sceKernelGetSocClock",
           "how": [
             "run"
           ]
@@ -2084,6 +2095,7 @@
         {
           "library": "libkernel",
           "nid": "zzKyvoELf4I",
+          "name": "sceKernelGetSocSensorTemperature",
           "how": [
             "run"
           ]
@@ -2384,6 +2396,7 @@
         {
           "library": "libkernel",
           "nid": "+ofrEv1aAU0",
+          "name": "sceKernelHwHasWlanBt",
           "how": [
             "run"
           ]
@@ -2545,6 +2558,7 @@
         {
           "library": "libkernel",
           "nid": "8Ejov5Yq8ck",
+          "name": "sceKernelGetCpuCoreClock",
           "how": [
             "run"
           ]
@@ -2601,6 +2615,7 @@
         {
           "library": "libkernel",
           "nid": "CA5jcDb2vYI",
+          "name": "sceKernelGetSocPowerConsumption",
           "how": [
             "run"
           ]
@@ -2948,6 +2963,7 @@
         {
           "library": "libkernel",
           "nid": "iUohlUDiGac",
+          "name": "sceKernelGetCpuFrequency",
           "how": [
             "run"
           ]
@@ -3040,6 +3056,7 @@
         {
           "library": "libkernel",
           "nid": "qiL4fFObAxM",
+          "name": "sceKernelGetCpuTemperature",
           "how": [
             "run"
           ]
@@ -3131,6 +3148,7 @@
         {
           "library": "libkernel",
           "nid": "zzKyvoELf4I",
+          "name": "sceKernelGetSocSensorTemperature",
           "how": [
             "run"
           ]
@@ -4655,6 +4673,7 @@
         {
           "library": "libkernel",
           "nid": "3GqBPApWgPY",
+          "name": "sceKernelWaitCommandBufferCompletion",
           "how": [
             "run"
           ]
@@ -4676,6 +4695,7 @@
         {
           "library": "libkernel",
           "nid": "42YkUouoMI0",
+          "name": "scePthreadMutexSetspinloops",
           "how": [
             "run"
           ]
@@ -4755,6 +4775,7 @@
         {
           "library": "libkernel",
           "nid": "9thKyBzyAR4",
+          "name": "sceKernelGetRenderingMode",
           "how": [
             "run",
             "stub_call"
@@ -4770,6 +4791,7 @@
         {
           "library": "libkernel",
           "nid": "AWS3NyViL9o",
+          "name": "scePthreadMutexGetyieldloops",
           "how": [
             "run"
           ]
@@ -5198,6 +5220,7 @@
         {
           "library": "libkernel",
           "nid": "WS7uPTZ0WCs",
+          "name": "sceKernelSetBesteffort",
           "how": [
             "run"
           ]
@@ -5219,6 +5242,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "how": [
             "run"
           ]
@@ -5276,6 +5300,7 @@
         {
           "library": "libkernel",
           "nid": "bP+cqFmBW+A",
+          "name": "scePthreadMutexSetyieldloops",
           "how": [
             "run"
           ]
@@ -5400,6 +5425,7 @@
         {
           "library": "libkernel",
           "nid": "i1kREW2pchs",
+          "name": "scePthreadAtfork",
           "how": [
             "run"
           ]
@@ -5421,6 +5447,7 @@
         {
           "library": "libkernel",
           "nid": "k1jIkFHa9OU",
+          "name": "sceKernelProtectDirectMemory",
           "how": [
             "run"
           ]
@@ -5523,6 +5550,7 @@
         {
           "library": "libkernel",
           "nid": "pOmNmyRKlIE",
+          "name": "scePthreadMutexGetspinloops",
           "how": [
             "run"
           ]
@@ -10719,6 +10747,7 @@
         {
           "library": "libkernel",
           "nid": "3GqBPApWgPY",
+          "name": "sceKernelWaitCommandBufferCompletion",
           "how": [
             "stub_call"
           ]
@@ -10859,6 +10888,7 @@
         {
           "library": "libkernel",
           "nid": "8Ejov5Yq8ck",
+          "name": "sceKernelGetCpuCoreClock",
           "how": [
             "run"
           ]
@@ -10904,6 +10934,7 @@
         {
           "library": "libkernel",
           "nid": "9yxlvURJU6U",
+          "name": "sceKernelJitGetSharedMemoryInfo",
           "how": [
             "run",
             "stub_call"
@@ -11009,6 +11040,7 @@
         {
           "library": "libkernel",
           "nid": "CA5jcDb2vYI",
+          "name": "sceKernelGetSocPowerConsumption",
           "how": [
             "run"
           ]
@@ -11466,6 +11498,7 @@
         {
           "library": "libkernel",
           "nid": "YKT49TOLQWs",
+          "name": "sceKernelJitMapSharedMemory",
           "how": [
             "run"
           ]
@@ -11489,6 +11522,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "how": [
             "stub_call"
           ]
@@ -11676,6 +11710,7 @@
         {
           "library": "libkernel",
           "nid": "iUohlUDiGac",
+          "name": "sceKernelGetCpuFrequency",
           "how": [
             "run",
             "stub_call"
@@ -11722,6 +11757,7 @@
         {
           "library": "libkernel",
           "nid": "k1jIkFHa9OU",
+          "name": "sceKernelProtectDirectMemory",
           "how": [
             "stub_call"
           ]
@@ -11856,6 +11892,7 @@
         {
           "library": "libkernel",
           "nid": "qiL4fFObAxM",
+          "name": "sceKernelGetCpuTemperature",
           "how": [
             "run"
           ]
@@ -11918,6 +11955,7 @@
         {
           "library": "libkernel",
           "nid": "tSFK-c43YAI",
+          "name": "sceKernelGetSocClock",
           "how": [
             "run"
           ]
@@ -12024,6 +12062,7 @@
         {
           "library": "libkernel",
           "nid": "zzKyvoELf4I",
+          "name": "sceKernelGetSocSensorTemperature",
           "how": [
             "run"
           ]
@@ -19697,6 +19736,7 @@
         {
           "library": "libkernel",
           "nid": "-o5uEDpN+oY",
+          "name": "sceKernelConvertUtcToLocaltime",
           "how": [
             "stub_call"
           ]
@@ -19704,6 +19744,7 @@
         {
           "library": "libkernel",
           "nid": "0NTHN1NKONI",
+          "name": "sceKernelConvertLocaltimeToUtc",
           "how": [
             "stub_call"
           ]
@@ -19711,6 +19752,7 @@
         {
           "library": "libkernel",
           "nid": "Nr+3bRBygw0",
+          "name": "sceKernelCreateUuidV7",
           "how": [
             "run",
             "stub_call"
@@ -19728,6 +19770,7 @@
         {
           "library": "libkernel",
           "nid": "kOcnerypnQA",
+          "name": "sceKernelGettimezone",
           "how": [
             "run",
             "stub_call"
@@ -20877,6 +20920,7 @@
         {
           "library": "libkernel",
           "nid": "ChCOChPU-YM",
+          "name": "sceKernelSettimeofday",
           "how": [
             "run",
             "stub_call"
@@ -21861,6 +21905,7 @@
         {
           "library": "libkernel",
           "nid": "YDg-SQj66AQ",
+          "name": "sceKernelFlock",
           "how": [
             "run",
             "stub_call"
@@ -26780,6 +26825,7 @@
         {
           "library": "libkernel",
           "nid": "1UOnecNlNW0",
+          "name": "sceKernelGetAslrStatus",
           "how": [
             "run"
           ]
@@ -26802,6 +26848,7 @@
         {
           "library": "libkernel",
           "nid": "2I5eSIxm4Ng",
+          "name": "sceKernelGetSubsysSubId",
           "how": [
             "run"
           ]
@@ -26873,6 +26920,7 @@
         {
           "library": "libkernel",
           "nid": "42YkUouoMI0",
+          "name": "scePthreadMutexSetspinloops",
           "how": [
             "run"
           ]
@@ -26943,6 +26991,7 @@
         {
           "library": "libkernel",
           "nid": "8BrtU9maWG4",
+          "name": "sceKernelGetCompiledSdkVersionByPid",
           "how": [
             "run"
           ]
@@ -27007,6 +27056,7 @@
         {
           "library": "libkernel",
           "nid": "9thKyBzyAR4",
+          "name": "sceKernelGetRenderingMode",
           "how": [
             "run"
           ]
@@ -27014,6 +27064,7 @@
         {
           "library": "libkernel",
           "nid": "AWS3NyViL9o",
+          "name": "scePthreadMutexGetyieldloops",
           "how": [
             "run"
           ]
@@ -27108,6 +27159,7 @@
         {
           "library": "libkernel",
           "nid": "DB0muDALi4Y",
+          "name": "sceKernelIsGenuineCronosCex",
           "how": [
             "run"
           ]
@@ -27157,6 +27209,7 @@
         {
           "library": "libkernel",
           "nid": "F9LZ1EbJnfo",
+          "name": "sceKernelGetCpumodeGame",
           "how": [
             "run"
           ]
@@ -27303,6 +27356,7 @@
         {
           "library": "libkernel",
           "nid": "KCwXUKT269I",
+          "name": "sceKernelSetCpumodeGame",
           "how": [
             "run"
           ]
@@ -27381,6 +27435,7 @@
         {
           "library": "libkernel",
           "nid": "NhL5qID2iho",
+          "name": "sceKernelAddCpumodeEvent",
           "how": [
             "run"
           ]
@@ -27388,6 +27443,7 @@
         {
           "library": "libkernel",
           "nid": "Nr+3bRBygw0",
+          "name": "sceKernelCreateUuidV7",
           "how": [
             "run"
           ]
@@ -27402,6 +27458,7 @@
         {
           "library": "libkernel",
           "nid": "Oi7Mkc2qiew",
+          "name": "sceKernelGetBuildNumber",
           "how": [
             "run"
           ]
@@ -27423,6 +27480,7 @@
         {
           "library": "libkernel",
           "nid": "OwjivtyfODU",
+          "name": "sceKernelDeleteCpumodeEvent",
           "how": [
             "run"
           ]
@@ -27501,6 +27559,7 @@
         {
           "library": "libkernel",
           "nid": "RbhD-epf6c0",
+          "name": "sceKernelEnableDmemAliasing3",
           "how": [
             "run"
           ]
@@ -27508,6 +27567,7 @@
         {
           "library": "libkernel",
           "nid": "S4XWKGFp+bc",
+          "name": "sceKernelIsGenuineTestKit",
           "how": [
             "run"
           ]
@@ -27522,6 +27582,7 @@
         {
           "library": "libkernel",
           "nid": "SP37+6t8PUw",
+          "name": "sceKernelGetContentVersion",
           "how": [
             "run"
           ]
@@ -27796,6 +27857,7 @@
         {
           "library": "libkernel",
           "nid": "bP+cqFmBW+A",
+          "name": "scePthreadMutexSetyieldloops",
           "how": [
             "run"
           ]
@@ -28010,6 +28072,7 @@
         {
           "library": "libkernel",
           "nid": "kvD1F56kfm4",
+          "name": "sceKernelCreateUuidV4",
           "how": [
             "run"
           ]
@@ -28039,6 +28102,7 @@
         {
           "library": "libkernel",
           "nid": "lFf3UU811v4",
+          "name": "sceKernelIsGenuineDevKit",
           "how": [
             "run"
           ]
@@ -28097,6 +28161,7 @@
         {
           "library": "libkernel",
           "nid": "n1-v6FgU7MQ",
+          "name": "sceKernelConfiguredFlexibleMemorySize",
           "how": [
             "run"
           ]
@@ -28104,6 +28169,7 @@
         {
           "library": "libkernel",
           "nid": "nQ5AHlyJghQ",
+          "name": "sceKernelIsCronos",
           "how": [
             "run"
           ]
@@ -28118,6 +28184,7 @@
         {
           "library": "libkernel",
           "nid": "oSQQA8I595Y",
+          "name": "sceKernelGetMainSocSubId",
           "how": [
             "run"
           ]
@@ -28139,6 +28206,7 @@
         {
           "library": "libkernel",
           "nid": "ou2GyAJwJ+Q",
+          "name": "sceKernelGetSubsysId",
           "how": [
             "run"
           ]
@@ -28153,6 +28221,7 @@
         {
           "library": "libkernel",
           "nid": "pOmNmyRKlIE",
+          "name": "scePthreadMutexGetspinloops",
           "how": [
             "run"
           ]
@@ -28181,6 +28250,7 @@
         {
           "library": "libkernel",
           "nid": "pyAyDVpDOhw",
+          "name": "sceKernelGetProductCode",
           "how": [
             "run"
           ]
@@ -28259,6 +28329,7 @@
         {
           "library": "libkernel",
           "nid": "tU5e3f9gSiU",
+          "name": "sceKernelIsTrinityMode",
           "how": [
             "run"
           ]
@@ -28273,6 +28344,7 @@
         {
           "library": "libkernel",
           "nid": "tlLu+KqzgDY",
+          "name": "sceKernelGetProductStr",
           "how": [
             "run"
           ]
@@ -28280,6 +28352,7 @@
         {
           "library": "libkernel",
           "nid": "ts25M0mp2uY",
+          "name": "sceKernelIsGenuineCEX",
           "how": [
             "run"
           ]
@@ -28317,6 +28390,7 @@
         {
           "library": "libkernel",
           "nid": "usHTMoFoBTM",
+          "name": "sceKernelEnableDmemAliasing",
           "how": [
             "run"
           ]
@@ -28331,6 +28405,7 @@
         {
           "library": "libkernel",
           "nid": "v4V7yvdU9zo",
+          "name": "sceKernelEnableDmemAliasing2",
           "how": [
             "run"
           ]
@@ -28345,6 +28420,7 @@
         {
           "library": "libkernel",
           "nid": "wJABa1X4+ec",
+          "name": "sceKernelGetExecutableModuleHandle",
           "how": [
             "run"
           ]
@@ -28380,6 +28456,7 @@
         {
           "library": "libkernel",
           "nid": "yu17wG8L5FI",
+          "name": "sceKernelHasTrinityMode",
           "how": [
             "run"
           ]
@@ -28432,6 +28509,7 @@
         {
           "library": "libkernel",
           "nid": "3k6kx-zOOSQ",
+          "name": "sceKernelMlock",
           "how": [
             "run",
             "stub_call"
@@ -28634,6 +28712,7 @@
         {
           "library": "libkernel",
           "nid": "xQIIfJ860sk",
+          "name": "sceKernelMunlock",
           "how": [
             "run",
             "stub_call"
@@ -28829,6 +28908,7 @@
         {
           "library": "libkernel",
           "nid": "B2n8aDorSH4",
+          "name": "sceKernelSyncOnAddressWait32",
           "how": [
             "run",
             "stub_call"
@@ -28837,6 +28917,7 @@
         {
           "library": "libkernel",
           "nid": "Hc4CaR6JBL0",
+          "name": "sceKernelSyncOnAddressWait",
           "how": [
             "run",
             "stub_call"
@@ -28845,6 +28926,7 @@
         {
           "library": "libkernel",
           "nid": "PZQhiiLXRFs",
+          "name": "sceKernelSyncOnAddressWait64",
           "how": [
             "run",
             "stub_call"
@@ -28862,6 +28944,7 @@
         {
           "library": "libkernel",
           "nid": "XgVs4jRehcY",
+          "name": "sceKernelSyncOnAddressWait16",
           "how": [
             "run",
             "stub_call"
@@ -28870,6 +28953,7 @@
         {
           "library": "libkernel",
           "nid": "dFym5b41JLU",
+          "name": "sceKernelSyncOnAddressWait8",
           "how": [
             "run",
             "stub_call"
@@ -29561,6 +29645,7 @@
         {
           "library": "libkernel",
           "nid": "wRYVA5Zolso",
+          "name": "sceKernelClockGetres",
           "how": [
             "run",
             "stub_call"
@@ -30852,6 +30937,7 @@
         {
           "library": "libkernel",
           "nid": "EfqmKkirJF0",
+          "name": "sceKernelMlockall",
           "how": [
             "run",
             "stub_call"
@@ -30910,6 +30996,7 @@
         {
           "library": "libkernel",
           "nid": "lvD71jP2Mnk",
+          "name": "sceKernelMunlockall",
           "how": [
             "run",
             "stub_call"
@@ -32449,6 +32536,7 @@
         {
           "library": "libkernel",
           "nid": "Ij+ryuEClXQ",
+          "name": "sceKernelDeleteAmprSystemEvent",
           "how": [
             "run",
             "stub_call"
@@ -32484,6 +32572,7 @@
         {
           "library": "libkernel",
           "nid": "NhL5qID2iho",
+          "name": "sceKernelAddCpumodeEvent",
           "how": [
             "run",
             "stub_call"
@@ -32492,6 +32581,7 @@
         {
           "library": "libkernel",
           "nid": "OwjivtyfODU",
+          "name": "sceKernelDeleteCpumodeEvent",
           "how": [
             "run",
             "stub_call"
@@ -32578,6 +32668,7 @@
         {
           "library": "libkernel",
           "nid": "bBfz7kMF2Ho",
+          "name": "sceKernelAddAmprEvent",
           "how": [
             "run",
             "stub_call"
@@ -32586,6 +32677,7 @@
         {
           "library": "libkernel",
           "nid": "bMmid3pfyjo",
+          "name": "sceKernelDeleteAmprEvent",
           "how": [
             "run",
             "stub_call"
@@ -32626,6 +32718,7 @@
         {
           "library": "libkernel",
           "nid": "vuae5JPNt9A",
+          "name": "sceKernelAddAmprSystemEvent",
           "how": [
             "stub_call"
           ]
@@ -33395,6 +33488,7 @@
         {
           "library": "libkernel",
           "nid": "8PS6UDzj-xY",
+          "name": "sceKernelCreateUuidV1",
           "how": [
             "run",
             "stub_call"
@@ -34347,6 +34441,7 @@
         {
           "library": "libkernel",
           "nid": "OTb0kHrf1pE",
+          "name": "scePthreadSingle",
           "how": [
             "run"
           ]
@@ -34484,6 +34579,7 @@
         {
           "library": "libkernel",
           "nid": "q2y-wDIVWZA",
+          "name": "sceKernelSyncOnAddressWake",
           "how": [
             "run"
           ]
@@ -34705,6 +34801,7 @@
         {
           "library": "libkernel",
           "nid": "8UVYwy0F2Hk",
+          "name": "sceKernelSetProcessName",
           "how": [
             "run",
             "stub_call"
@@ -34862,6 +34959,7 @@
         {
           "library": "libkernel",
           "nid": "WS7uPTZ0WCs",
+          "name": "sceKernelSetBesteffort",
           "how": [
             "stub_call"
           ]
@@ -34921,6 +35019,7 @@
         {
           "library": "libkernel",
           "nid": "+ofrEv1aAU0",
+          "name": "sceKernelHwHasWlanBt",
           "how": [
             "run"
           ]
@@ -35053,6 +35152,7 @@
         {
           "library": "libkernel",
           "nid": "YKT49TOLQWs",
+          "name": "sceKernelJitMapSharedMemory",
           "how": [
             "run"
           ]
@@ -38020,6 +38120,7 @@
         {
           "library": "libkernel",
           "nid": "MwhHNKdBXq8",
+          "name": "sceKernelOpenSema",
           "how": [
             "run",
             "stub_call"
@@ -38070,6 +38171,7 @@
         {
           "library": "libkernel",
           "nid": "HBkUky2PZPA",
+          "name": "sceKernelCloseSema",
           "how": [
             "run",
             "stub_call"
@@ -39086,6 +39188,7 @@
         {
           "library": "libkernel",
           "nid": "42YkUouoMI0",
+          "name": "scePthreadMutexSetspinloops",
           "how": [
             "run"
           ]
@@ -39100,6 +39203,7 @@
         {
           "library": "libkernel",
           "nid": "AWS3NyViL9o",
+          "name": "scePthreadMutexGetyieldloops",
           "how": [
             "run"
           ]
@@ -39121,6 +39225,7 @@
         {
           "library": "libkernel",
           "nid": "bP+cqFmBW+A",
+          "name": "scePthreadMutexSetyieldloops",
           "how": [
             "run"
           ]
@@ -39165,6 +39270,7 @@
         {
           "library": "libkernel",
           "nid": "pOmNmyRKlIE",
+          "name": "scePthreadMutexGetspinloops",
           "how": [
             "run"
           ]
@@ -40107,6 +40213,7 @@
         {
           "library": "libkernel",
           "nid": "mkgXxsoxWHg",
+          "name": "sceKernelClearVirtualRangeName",
           "how": [
             "run",
             "stub_call"
@@ -40642,6 +40749,7 @@
         {
           "library": "libkernel",
           "nid": "3GqBPApWgPY",
+          "name": "sceKernelWaitCommandBufferCompletion",
           "how": [
             "run"
           ]
@@ -41168,6 +41276,7 @@
         {
           "library": "libkernel",
           "nid": "WS7uPTZ0WCs",
+          "name": "sceKernelSetBesteffort",
           "how": [
             "run"
           ]
@@ -41204,6 +41313,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "how": [
             "run"
           ]
@@ -41349,6 +41459,7 @@
         {
           "library": "libkernel",
           "nid": "i1kREW2pchs",
+          "name": "scePthreadAtfork",
           "how": [
             "run"
           ]
@@ -41370,6 +41481,7 @@
         {
           "library": "libkernel",
           "nid": "k1jIkFHa9OU",
+          "name": "sceKernelProtectDirectMemory",
           "how": [
             "run"
           ]
@@ -43012,6 +43124,7 @@
         {
           "library": "libkernel",
           "nid": "fUJRLEbJOuQ",
+          "name": "sceKernelGetProcessName",
           "how": [
             "run",
             "stub_call"
@@ -44058,6 +44171,7 @@
         {
           "library": "libkernel",
           "nid": "-o5uEDpN+oY",
+          "name": "sceKernelConvertUtcToLocaltime",
           "how": [
             "run",
             "stub_call"
@@ -44097,6 +44211,7 @@
         {
           "library": "libkernel",
           "nid": "0NTHN1NKONI",
+          "name": "sceKernelConvertLocaltimeToUtc",
           "how": [
             "run",
             "stub_call"
@@ -44166,6 +44281,7 @@
         {
           "library": "libkernel",
           "nid": "QbdkmhQQfIM",
+          "name": "sceKernelGetCpuUsageProc2",
           "how": [
             "run",
             "stub_call"
@@ -44174,6 +44290,7 @@
         {
           "library": "libkernel",
           "nid": "VS45LnNqyCo",
+          "name": "sceKernelGetCpuUsageProc",
           "how": [
             "run",
             "stub_call"
@@ -44182,6 +44299,7 @@
         {
           "library": "libkernel",
           "nid": "XkEs5rH1bSk",
+          "name": "sceKernelGetCpuUsageThread",
           "how": [
             "run",
             "stub_call"
@@ -44260,6 +44378,7 @@
         {
           "library": "libkernel",
           "nid": "RbhD-epf6c0",
+          "name": "sceKernelEnableDmemAliasing3",
           "how": [
             "run",
             "stub_call"
@@ -44275,6 +44394,7 @@
         {
           "library": "libkernel",
           "nid": "usHTMoFoBTM",
+          "name": "sceKernelEnableDmemAliasing",
           "how": [
             "run",
             "stub_call"
@@ -44283,6 +44403,7 @@
         {
           "library": "libkernel",
           "nid": "v4V7yvdU9zo",
+          "name": "sceKernelEnableDmemAliasing2",
           "how": [
             "run",
             "stub_call"
@@ -44376,6 +44497,7 @@
         {
           "library": "libkernel",
           "nid": "jgYD8N1DILg",
+          "name": "sceKernelGetCompiledSdkVersionByPath",
           "how": [
             "run"
           ]
@@ -44780,6 +44902,7 @@
         {
           "library": "libkernel",
           "nid": "30Rh4ixbKy4",
+          "name": "sceKernelFdatasync",
           "how": [
             "run",
             "stub_call"
@@ -45890,6 +46013,7 @@
         {
           "library": "libkernel",
           "nid": "C+Khtbbx2g8",
+          "name": "sceKernelAprResolveFilepathsWithPrefixToIdsAndFileSizesForEach",
           "how": [
             "run",
             "stub_call"
@@ -45898,6 +46022,7 @@
         {
           "library": "libkernel",
           "nid": "QzB4O+bJQyA",
+          "name": "sceKernelAprResolveFilepathsToIdsAndFileSizesForEach",
           "how": [
             "run",
             "stub_call"
@@ -45906,6 +46031,7 @@
         {
           "library": "libkernel",
           "nid": "VB-BtuIW8Xc",
+          "name": "sceKernelAprResolveFilepathsWithPrefixToIdsForEach",
           "how": [
             "run",
             "stub_call"
@@ -45914,6 +46040,7 @@
         {
           "library": "libkernel",
           "nid": "WT-5NKy42fw",
+          "name": "sceKernelAprResolveFilepathsToIds",
           "how": [
             "run",
             "stub_call"
@@ -45922,6 +46049,7 @@
         {
           "library": "libkernel",
           "nid": "eYAh2vlCY-U",
+          "name": "sceKernelAprResolveFilepathsToIdsForEach",
           "how": [
             "run",
             "stub_call"
@@ -45930,6 +46058,7 @@
         {
           "library": "libkernel",
           "nid": "gEpBkcwxUjw",
+          "name": "sceKernelAprResolveFilepathsToIdsAndFileSizes",
           "how": [
             "run",
             "stub_call"
@@ -45938,6 +46067,7 @@
         {
           "library": "libkernel",
           "nid": "i3HWvW35jao",
+          "name": "sceKernelAprResolveFilepathsWithPrefixToIds",
           "how": [
             "run",
             "stub_call"
@@ -45946,6 +46076,7 @@
         {
           "library": "libkernel",
           "nid": "w5fcCG+t31g",
+          "name": "sceKernelAprResolveFilepathsWithPrefixToIdsAndFileSizes",
           "how": [
             "run",
             "stub_call"
@@ -45977,6 +46108,7 @@
         {
           "library": "libkernel",
           "nid": "ApkYaHb8Sek",
+          "name": "sceKernelAprGetFileStat",
           "how": [
             "run",
             "stub_call"
@@ -45985,6 +46117,7 @@
         {
           "library": "libkernel",
           "nid": "WvEu7yl3Ivg",
+          "name": "sceKernelAprGetFileSize",
           "how": [
             "run",
             "stub_call"
@@ -46016,6 +46149,7 @@
         {
           "library": "libkernel",
           "nid": "rqwFKI4PAiM",
+          "name": "sceKernelAprWaitCommandBuffer",
           "how": [
             "run"
           ]
@@ -49811,7 +49945,8 @@
           "function": "0x1a2b0",
           "nids": [
             "usHTMoFoBTM"
-          ]
+          ],
+          "name": "sceKernelEnableDmemAliasing"
         },
         {
           "image": "libkernel.sprx",
@@ -49822,7 +49957,8 @@
           "function": "0x1afc0",
           "nids": [
             "usHTMoFoBTM"
-          ]
+          ],
+          "name": "sceKernelEnableDmemAliasing"
         },
         {
           "image": "libkernel_sys.sprx",
@@ -49833,7 +49969,8 @@
           "function": "0x12da0",
           "nids": [
             "usHTMoFoBTM"
-          ]
+          ],
+          "name": "sceKernelEnableDmemAliasing"
         },
         {
           "image": "libkernel_web.sprx",
@@ -49941,21 +50078,24 @@
           "function": "0x29240",
           "nids": [
             "qiL4fFObAxM"
-          ]
+          ],
+          "name": "sceKernelGetCpuTemperature"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x29f50",
           "nids": [
             "qiL4fFObAxM"
-          ]
+          ],
+          "name": "sceKernelGetCpuTemperature"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x3980",
           "nids": [
             "qiL4fFObAxM"
-          ]
+          ],
+          "name": "sceKernelGetCpuTemperature"
         }
       ]
     },
@@ -51464,42 +51604,48 @@
           "function": "0x189a0",
           "nids": [
             "YKT49TOLQWs"
-          ]
+          ],
+          "name": "sceKernelJitMapSharedMemory"
         },
         {
           "image": "libkernel.sprx",
           "function": "0x18a50",
           "nids": [
             "9yxlvURJU6U"
-          ]
+          ],
+          "name": "sceKernelJitGetSharedMemoryInfo"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x196b0",
           "nids": [
             "YKT49TOLQWs"
-          ]
+          ],
+          "name": "sceKernelJitMapSharedMemory"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x19760",
           "nids": [
             "9yxlvURJU6U"
-          ]
+          ],
+          "name": "sceKernelJitGetSharedMemoryInfo"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x5690",
           "nids": [
             "9yxlvURJU6U"
-          ]
+          ],
+          "name": "sceKernelJitGetSharedMemoryInfo"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0xb740",
           "nids": [
             "YKT49TOLQWs"
-          ]
+          ],
+          "name": "sceKernelJitMapSharedMemory"
         }
       ]
     },
@@ -51851,21 +51997,24 @@
           "function": "0x20e20",
           "nids": [
             "tSFK-c43YAI"
-          ]
+          ],
+          "name": "sceKernelGetSocClock"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x21b30",
           "nids": [
             "tSFK-c43YAI"
-          ]
+          ],
+          "name": "sceKernelGetSocClock"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x18490",
           "nids": [
             "tSFK-c43YAI"
-          ]
+          ],
+          "name": "sceKernelGetSocClock"
         }
       ]
     },
@@ -53129,7 +53278,8 @@
           "function": "0x3260",
           "nids": [
             "eDQTFHbgeTU"
-          ]
+          ],
+          "name": "sceMouseDisconnectDevice"
         },
         {
           "image": "libScePad.sprx",
@@ -53212,7 +53362,8 @@
           "function": "0x3330",
           "nids": [
             "8fjFFh4zZXU"
-          ]
+          ],
+          "name": "sceMouseDisconnectAll"
         }
       ]
     },
@@ -54444,21 +54595,24 @@
           "function": "0x2d40",
           "nids": [
             "WiGKINCZWkc"
-          ]
+          ],
+          "name": "sceMouseDeviceOpen"
         },
         {
           "image": "libSceMouse.sprx",
           "function": "0x490",
           "nids": [
             "RaqxZIf6DvE"
-          ]
+          ],
+          "name": "sceMouseOpen"
         },
         {
           "image": "libSceMouse.sprx",
           "function": "0xdf0",
           "nids": [
             "cAnT0Rw-IwU"
-          ]
+          ],
+          "name": "sceMouseClose"
         },
         {
           "image": "libSceMove.sprx",
@@ -54526,7 +54680,8 @@
           "function": "0x31a0",
           "nids": [
             "Ymyy1HSSJLQ"
-          ]
+          ],
+          "name": "sceMouseConnectPort"
         },
         {
           "image": "libScePad.sprx",
@@ -54579,7 +54734,8 @@
           "function": "0x3200",
           "nids": [
             "jJP1vYMEPd4"
-          ]
+          ],
+          "name": "sceMouseDisconnectPort"
         },
         {
           "image": "libScePad.sprx",
@@ -54621,7 +54777,8 @@
           "function": "0x2fd0",
           "nids": [
             "6aANndpS0Wo"
-          ]
+          ],
+          "name": "sceMouseSetProcessPrivilege"
         },
         {
           "image": "libScePad.sprx",
@@ -56573,14 +56730,16 @@
           "function": "0x2d40",
           "nids": [
             "WiGKINCZWkc"
-          ]
+          ],
+          "name": "sceMouseDeviceOpen"
         },
         {
           "image": "libSceMouse.sprx",
           "function": "0x490",
           "nids": [
             "RaqxZIf6DvE"
-          ]
+          ],
+          "name": "sceMouseOpen"
         },
         {
           "image": "libSceMove.sprx",
@@ -56713,7 +56872,8 @@
           "function": "0x3030",
           "nids": [
             "crkFfp-cmFo"
-          ]
+          ],
+          "name": "sceMouseSetHandType"
         }
       ]
     },
@@ -56731,7 +56891,8 @@
           "function": "0x30d0",
           "nids": [
             "ghLUU2Z5Lcg"
-          ]
+          ],
+          "name": "sceMouseSetPointerSpeed"
         }
       ]
     },
@@ -57721,7 +57882,8 @@
           "function": "0x3490",
           "nids": [
             "HN2s86AOUiM"
-          ]
+          ],
+          "name": "sceMouseVirtualDeviceDeleteDevice"
         },
         {
           "image": "libSceMove.sprx",
@@ -63593,21 +63755,24 @@
           "function": "0x30540",
           "nids": [
             "3GqBPApWgPY"
-          ]
+          ],
+          "name": "sceKernelWaitCommandBufferCompletion"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x31250",
           "nids": [
             "3GqBPApWgPY"
-          ]
+          ],
+          "name": "sceKernelWaitCommandBufferCompletion"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0xb10",
           "nids": [
             "3GqBPApWgPY"
-          ]
+          ],
+          "name": "sceKernelWaitCommandBufferCompletion"
         }
       ]
     },
@@ -64785,6 +64950,7 @@
         {
           "library": "libkernel",
           "nid": "zzKyvoELf4I",
+          "name": "sceKernelGetSocSensorTemperature",
           "position": 0,
           "offset": 0,
           "bits": 32
@@ -64799,21 +64965,24 @@
           "function": "0x292a0",
           "nids": [
             "zzKyvoELf4I"
-          ]
+          ],
+          "name": "sceKernelGetSocSensorTemperature"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x29fb0",
           "nids": [
             "zzKyvoELf4I"
-          ]
+          ],
+          "name": "sceKernelGetSocSensorTemperature"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x7f80",
           "nids": [
             "zzKyvoELf4I"
-          ]
+          ],
+          "name": "sceKernelGetSocSensorTemperature"
         }
       ]
     },
@@ -65277,42 +65446,48 @@
           "function": "0x20690",
           "nids": [
             "iUohlUDiGac"
-          ]
+          ],
+          "name": "sceKernelGetCpuFrequency"
         },
         {
           "image": "libkernel.sprx",
           "function": "0x20730",
           "nids": [
             "8Ejov5Yq8ck"
-          ]
+          ],
+          "name": "sceKernelGetCpuCoreClock"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x213a0",
           "nids": [
             "iUohlUDiGac"
-          ]
+          ],
+          "name": "sceKernelGetCpuFrequency"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x21440",
           "nids": [
             "8Ejov5Yq8ck"
-          ]
+          ],
+          "name": "sceKernelGetCpuCoreClock"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x17980",
           "nids": [
             "8Ejov5Yq8ck"
-          ]
+          ],
+          "name": "sceKernelGetCpuCoreClock"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0xec50",
           "nids": [
             "iUohlUDiGac"
-          ]
+          ],
+          "name": "sceKernelGetCpuFrequency"
         }
       ]
     },
@@ -65673,7 +65848,8 @@
           "function": "0x36c0",
           "nids": [
             "rdrYJpbUJyA"
-          ]
+          ],
+          "name": "sceMouseVirtualDeviceGetCursor"
         }
       ]
     },
@@ -67419,7 +67595,8 @@
           "function": "0x33a0",
           "nids": [
             "JB6ycme-yJ8"
-          ]
+          ],
+          "name": "sceMouseVirtualDeviceAddDevice"
         },
         {
           "image": "libScePad.sprx",
@@ -67733,7 +67910,8 @@
           "function": "0x32c0",
           "nids": [
             "QA9Qupz3Zjw"
-          ]
+          ],
+          "name": "sceMouseGetDeviceInfo"
         },
         {
           "image": "libSceMove.sprx",
@@ -68994,6 +69172,7 @@
         {
           "library": "libkernel",
           "nid": "k1jIkFHa9OU",
+          "name": "sceKernelProtectDirectMemory",
           "position": 0,
           "offset": 0,
           "bits": 64
@@ -69001,6 +69180,7 @@
         {
           "library": "libkernel",
           "nid": "k1jIkFHa9OU",
+          "name": "sceKernelProtectDirectMemory",
           "position": 1,
           "offset": 8,
           "bits": 64
@@ -69008,6 +69188,7 @@
         {
           "library": "libkernel",
           "nid": "k1jIkFHa9OU",
+          "name": "sceKernelProtectDirectMemory",
           "position": 2,
           "offset": 20,
           "bits": 32
@@ -69019,7 +69200,8 @@
           "function": "0x19620",
           "nids": [
             "k1jIkFHa9OU"
-          ]
+          ],
+          "name": "sceKernelProtectDirectMemory"
         },
         {
           "image": "libkernel.sprx",
@@ -69040,7 +69222,8 @@
           "function": "0x1a330",
           "nids": [
             "k1jIkFHa9OU"
-          ]
+          ],
+          "name": "sceKernelProtectDirectMemory"
         },
         {
           "image": "libkernel_sys.sprx",
@@ -69061,7 +69244,8 @@
           "function": "0x18c60",
           "nids": [
             "k1jIkFHa9OU"
-          ]
+          ],
+          "name": "sceKernelProtectDirectMemory"
         },
         {
           "image": "libkernel_web.sprx",
@@ -73827,6 +74011,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "position": 0,
           "offset": 0,
           "bits": 64
@@ -73834,6 +74019,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "position": 1,
           "offset": 8,
           "bits": 64
@@ -73841,6 +74027,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "position": 2,
           "offset": 16,
           "bits": 64
@@ -73848,6 +74035,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "position": 3,
           "offset": 24,
           "bits": 64
@@ -73855,6 +74043,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "position": 4,
           "offset": 32,
           "bits": 32
@@ -73862,6 +74051,7 @@
         {
           "library": "libkernel",
           "nid": "YikqzdTOmxY",
+          "name": "sceKernelAllocateDirectMemory2",
           "position": 5,
           "offset": 40,
           "bits": 32
@@ -73873,21 +74063,24 @@
           "function": "0x18060",
           "nids": [
             "YikqzdTOmxY"
-          ]
+          ],
+          "name": "sceKernelAllocateDirectMemory2"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x18d70",
           "nids": [
             "YikqzdTOmxY"
-          ]
+          ],
+          "name": "sceKernelAllocateDirectMemory2"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x510",
           "nids": [
             "YikqzdTOmxY"
-          ]
+          ],
+          "name": "sceKernelAllocateDirectMemory2"
         }
       ]
     },
@@ -75527,21 +75720,24 @@
           "function": "0x29370",
           "nids": [
             "CA5jcDb2vYI"
-          ]
+          ],
+          "name": "sceKernelGetSocPowerConsumption"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x2a080",
           "nids": [
             "CA5jcDb2vYI"
-          ]
+          ],
+          "name": "sceKernelGetSocPowerConsumption"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x14740",
           "nids": [
             "CA5jcDb2vYI"
-          ]
+          ],
+          "name": "sceKernelGetSocPowerConsumption"
         }
       ]
     },
@@ -78777,7 +78973,8 @@
           "function": "0x1a2b0",
           "nids": [
             "usHTMoFoBTM"
-          ]
+          ],
+          "name": "sceKernelEnableDmemAliasing"
         },
         {
           "image": "libkernel.sprx",
@@ -78796,7 +78993,8 @@
           "function": "0x1afc0",
           "nids": [
             "usHTMoFoBTM"
-          ]
+          ],
+          "name": "sceKernelEnableDmemAliasing"
         },
         {
           "image": "libkernel_sys.sprx",
@@ -78815,7 +79013,8 @@
           "function": "0x12da0",
           "nids": [
             "usHTMoFoBTM"
-          ]
+          ],
+          "name": "sceKernelEnableDmemAliasing"
         },
         {
           "image": "libkernel_web.sprx",
@@ -79590,14 +79789,16 @@
           "function": "0x3170",
           "nids": [
             "1FeceR5YhAo"
-          ]
+          ],
+          "name": "sceMouseMbusInit"
         },
         {
           "image": "libSceMouse.sprx",
           "function": "0xd0",
           "nids": [
             "Qs0wWulgl7U"
-          ]
+          ],
+          "name": "sceMouseInit"
         },
         {
           "image": "libSceMove.sprx",
@@ -81505,21 +81706,24 @@
           "function": "0x265e0",
           "nids": [
             "+ofrEv1aAU0"
-          ]
+          ],
+          "name": "sceKernelHwHasWlanBt"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x272f0",
           "nids": [
             "+ofrEv1aAU0"
-          ]
+          ],
+          "name": "sceKernelHwHasWlanBt"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0xa770",
           "nids": [
             "+ofrEv1aAU0"
-          ]
+          ],
+          "name": "sceKernelHwHasWlanBt"
         }
       ]
     },
@@ -81956,14 +82160,16 @@
           "function": "0x20690",
           "nids": [
             "iUohlUDiGac"
-          ]
+          ],
+          "name": "sceKernelGetCpuFrequency"
         },
         {
           "image": "libkernel.sprx",
           "function": "0x20730",
           "nids": [
             "8Ejov5Yq8ck"
-          ]
+          ],
+          "name": "sceKernelGetCpuCoreClock"
         },
         {
           "image": "libkernel.sprx",
@@ -82006,7 +82212,8 @@
           "function": "0x20e20",
           "nids": [
             "tSFK-c43YAI"
-          ]
+          ],
+          "name": "sceKernelGetSocClock"
         },
         {
           "image": "libkernel.sprx",
@@ -82025,7 +82232,8 @@
           "function": "0x29370",
           "nids": [
             "CA5jcDb2vYI"
-          ]
+          ],
+          "name": "sceKernelGetSocPowerConsumption"
         },
         {
           "image": "libkernel.sprx",
@@ -82046,14 +82254,16 @@
           "function": "0x213a0",
           "nids": [
             "iUohlUDiGac"
-          ]
+          ],
+          "name": "sceKernelGetCpuFrequency"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x21440",
           "nids": [
             "8Ejov5Yq8ck"
-          ]
+          ],
+          "name": "sceKernelGetCpuCoreClock"
         },
         {
           "image": "libkernel_sys.sprx",
@@ -82102,7 +82312,8 @@
           "function": "0x21b30",
           "nids": [
             "tSFK-c43YAI"
-          ]
+          ],
+          "name": "sceKernelGetSocClock"
         },
         {
           "image": "libkernel_sys.sprx",
@@ -82130,7 +82341,8 @@
           "function": "0x2a080",
           "nids": [
             "CA5jcDb2vYI"
-          ]
+          ],
+          "name": "sceKernelGetSocPowerConsumption"
         },
         {
           "image": "libkernel_sys.sprx",
@@ -82158,21 +82370,24 @@
           "function": "0x14740",
           "nids": [
             "CA5jcDb2vYI"
-          ]
+          ],
+          "name": "sceKernelGetSocPowerConsumption"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x17980",
           "nids": [
             "8Ejov5Yq8ck"
-          ]
+          ],
+          "name": "sceKernelGetCpuCoreClock"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x18490",
           "nids": [
             "tSFK-c43YAI"
-          ]
+          ],
+          "name": "sceKernelGetSocClock"
         },
         {
           "image": "libkernel_web.sprx",
@@ -82227,7 +82442,8 @@
           "function": "0xec50",
           "nids": [
             "iUohlUDiGac"
-          ]
+          ],
+          "name": "sceKernelGetCpuFrequency"
         },
         {
           "image": "libkernel_web.sprx",
@@ -84635,42 +84851,48 @@
           "function": "0x29240",
           "nids": [
             "qiL4fFObAxM"
-          ]
+          ],
+          "name": "sceKernelGetCpuTemperature"
         },
         {
           "image": "libkernel.sprx",
           "function": "0x292a0",
           "nids": [
             "zzKyvoELf4I"
-          ]
+          ],
+          "name": "sceKernelGetSocSensorTemperature"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x29f50",
           "nids": [
             "qiL4fFObAxM"
-          ]
+          ],
+          "name": "sceKernelGetCpuTemperature"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x29fb0",
           "nids": [
             "zzKyvoELf4I"
-          ]
+          ],
+          "name": "sceKernelGetSocSensorTemperature"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x3980",
           "nids": [
             "qiL4fFObAxM"
-          ]
+          ],
+          "name": "sceKernelGetCpuTemperature"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0x7f80",
           "nids": [
             "zzKyvoELf4I"
-          ]
+          ],
+          "name": "sceKernelGetSocSensorTemperature"
         }
       ]
     },
@@ -87276,14 +87498,16 @@
             "function": "0x1fa00",
             "nids": [
               "oSQQA8I595Y"
-            ]
+            ],
+            "name": "sceKernelGetMainSocSubId"
           },
           {
             "image": "libkernel.sprx",
             "function": "0x205c0",
             "nids": [
               "yu17wG8L5FI"
-            ]
+            ],
+            "name": "sceKernelHasTrinityMode"
           },
           {
             "image": "libkernel_sys.sprx",
@@ -87298,21 +87522,24 @@
             "function": "0x20710",
             "nids": [
               "oSQQA8I595Y"
-            ]
+            ],
+            "name": "sceKernelGetMainSocSubId"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x212d0",
             "nids": [
               "yu17wG8L5FI"
-            ]
+            ],
+            "name": "sceKernelHasTrinityMode"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0xa520",
             "nids": [
               "oSQQA8I595Y"
-            ]
+            ],
+            "name": "sceKernelGetMainSocSubId"
           },
           {
             "image": "libkernel_web.sprx",
@@ -87327,7 +87554,8 @@
             "function": "0xf840",
             "nids": [
               "yu17wG8L5FI"
-            ]
+            ],
+            "name": "sceKernelHasTrinityMode"
           }
         ]
       },
@@ -87343,42 +87571,48 @@
             "function": "0x1f8a0",
             "nids": [
               "2I5eSIxm4Ng"
-            ]
+            ],
+            "name": "sceKernelGetSubsysSubId"
           },
           {
             "image": "libkernel.sprx",
             "function": "0x1f910",
             "nids": [
               "ou2GyAJwJ+Q"
-            ]
+            ],
+            "name": "sceKernelGetSubsysId"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x205b0",
             "nids": [
               "2I5eSIxm4Ng"
-            ]
+            ],
+            "name": "sceKernelGetSubsysSubId"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x20620",
             "nids": [
               "ou2GyAJwJ+Q"
-            ]
+            ],
+            "name": "sceKernelGetSubsysId"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0x6d0",
             "nids": [
               "ou2GyAJwJ+Q"
-            ]
+            ],
+            "name": "sceKernelGetSubsysId"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0xccb0",
             "nids": [
               "2I5eSIxm4Ng"
-            ]
+            ],
+            "name": "sceKernelGetSubsysSubId"
           }
         ]
       },
@@ -87687,21 +87921,24 @@
             "function": "0x1fc30",
             "nids": [
               "Oi7Mkc2qiew"
-            ]
+            ],
+            "name": "sceKernelGetBuildNumber"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x20940",
             "nids": [
               "Oi7Mkc2qiew"
-            ]
+            ],
+            "name": "sceKernelGetBuildNumber"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0x2f30",
             "nids": [
               "Oi7Mkc2qiew"
-            ]
+            ],
+            "name": "sceKernelGetBuildNumber"
           }
         ]
       },
@@ -87750,42 +87987,48 @@
             "function": "0x15cb0",
             "nids": [
               "KCwXUKT269I"
-            ]
+            ],
+            "name": "sceKernelSetCpumodeGame"
           },
           {
             "image": "libkernel.sprx",
             "function": "0x15d20",
             "nids": [
               "F9LZ1EbJnfo"
-            ]
+            ],
+            "name": "sceKernelGetCpumodeGame"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x169c0",
             "nids": [
               "KCwXUKT269I"
-            ]
+            ],
+            "name": "sceKernelSetCpumodeGame"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x16a30",
             "nids": [
               "F9LZ1EbJnfo"
-            ]
+            ],
+            "name": "sceKernelGetCpumodeGame"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0xc90",
             "nids": [
               "F9LZ1EbJnfo"
-            ]
+            ],
+            "name": "sceKernelGetCpumodeGame"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0xf760",
             "nids": [
               "KCwXUKT269I"
-            ]
+            ],
+            "name": "sceKernelSetCpumodeGame"
           }
         ]
       },
@@ -87825,7 +88068,8 @@
             "function": "0x1e610",
             "nids": [
               "nQ5AHlyJghQ"
-            ]
+            ],
+            "name": "sceKernelIsCronos"
           },
           {
             "image": "libkernel.sprx",
@@ -87853,7 +88097,8 @@
             "function": "0x1f320",
             "nids": [
               "nQ5AHlyJghQ"
-            ]
+            ],
+            "name": "sceKernelIsCronos"
           },
           {
             "image": "libkernel_sys.sprx",
@@ -87895,7 +88140,8 @@
             "function": "0x2800",
             "nids": [
               "nQ5AHlyJghQ"
-            ]
+            ],
+            "name": "sceKernelIsCronos"
           },
           {
             "image": "libkernel_web.sprx",
@@ -88058,21 +88304,24 @@
             "function": "0x21a60",
             "nids": [
               "tU5e3f9gSiU"
-            ]
+            ],
+            "name": "sceKernelIsTrinityMode"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x22770",
             "nids": [
               "tU5e3f9gSiU"
-            ]
+            ],
+            "name": "sceKernelIsTrinityMode"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0xa900",
             "nids": [
               "tU5e3f9gSiU"
-            ]
+            ],
+            "name": "sceKernelIsTrinityMode"
           }
         ]
       },
@@ -88209,7 +88458,8 @@
             "function": "0x1e610",
             "nids": [
               "nQ5AHlyJghQ"
-            ]
+            ],
+            "name": "sceKernelIsCronos"
           },
           {
             "image": "libkernel.sprx",
@@ -88244,7 +88494,8 @@
             "function": "0x1f320",
             "nids": [
               "nQ5AHlyJghQ"
-            ]
+            ],
+            "name": "sceKernelIsCronos"
           },
           {
             "image": "libkernel_sys.sprx",
@@ -88293,7 +88544,8 @@
             "function": "0x2800",
             "nids": [
               "nQ5AHlyJghQ"
-            ]
+            ],
+            "name": "sceKernelIsCronos"
           },
           {
             "image": "libkernel_web.sprx",
@@ -89666,7 +89918,8 @@
             "function": "0x1e1d0",
             "nids": [
               "lFf3UU811v4"
-            ]
+            ],
+            "name": "sceKernelIsGenuineDevKit"
           },
           {
             "image": "libkernel.sprx",
@@ -89681,7 +89934,8 @@
             "function": "0x1e2b0",
             "nids": [
               "S4XWKGFp+bc"
-            ]
+            ],
+            "name": "sceKernelIsGenuineTestKit"
           },
           {
             "image": "libkernel.sprx",
@@ -89696,14 +89950,16 @@
             "function": "0x1e3d0",
             "nids": [
               "ts25M0mp2uY"
-            ]
+            ],
+            "name": "sceKernelIsGenuineCEX"
           },
           {
             "image": "libkernel.sprx",
             "function": "0x1e460",
             "nids": [
               "DB0muDALi4Y"
-            ]
+            ],
+            "name": "sceKernelIsGenuineCronosCex"
           },
           {
             "image": "libkernel.sprx",
@@ -89725,7 +89981,8 @@
             "function": "0x1e910",
             "nids": [
               "pyAyDVpDOhw"
-            ]
+            ],
+            "name": "sceKernelGetProductCode"
           },
           {
             "image": "libkernel.sprx",
@@ -89762,7 +90019,8 @@
             "function": "0x1eee0",
             "nids": [
               "lFf3UU811v4"
-            ]
+            ],
+            "name": "sceKernelIsGenuineDevKit"
           },
           {
             "image": "libkernel_sys.sprx",
@@ -89777,7 +90035,8 @@
             "function": "0x1efc0",
             "nids": [
               "S4XWKGFp+bc"
-            ]
+            ],
+            "name": "sceKernelIsGenuineTestKit"
           },
           {
             "image": "libkernel_sys.sprx",
@@ -89792,14 +90051,16 @@
             "function": "0x1f0e0",
             "nids": [
               "ts25M0mp2uY"
-            ]
+            ],
+            "name": "sceKernelIsGenuineCEX"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x1f170",
             "nids": [
               "DB0muDALi4Y"
-            ]
+            ],
+            "name": "sceKernelIsGenuineCronosCex"
           },
           {
             "image": "libkernel_sys.sprx",
@@ -89821,7 +90082,8 @@
             "function": "0x1f620",
             "nids": [
               "pyAyDVpDOhw"
-            ]
+            ],
+            "name": "sceKernelGetProductCode"
           },
           {
             "image": "libkernel_sys.sprx",
@@ -89880,14 +90142,16 @@
             "function": "0x4540",
             "nids": [
               "DB0muDALi4Y"
-            ]
+            ],
+            "name": "sceKernelIsGenuineCronosCex"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0x4810",
             "nids": [
               "lFf3UU811v4"
-            ]
+            ],
+            "name": "sceKernelIsGenuineDevKit"
           },
           {
             "image": "libkernel_web.sprx",
@@ -89910,7 +90174,8 @@
             "function": "0x89c0",
             "nids": [
               "S4XWKGFp+bc"
-            ]
+            ],
+            "name": "sceKernelIsGenuineTestKit"
           },
           {
             "image": "libkernel_web.sprx",
@@ -89925,14 +90190,16 @@
             "function": "0xd380",
             "nids": [
               "ts25M0mp2uY"
-            ]
+            ],
+            "name": "sceKernelIsGenuineCEX"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0xda20",
             "nids": [
               "pyAyDVpDOhw"
-            ]
+            ],
+            "name": "sceKernelGetProductCode"
           },
           {
             "image": "libkernel_web.sprx",
@@ -91242,21 +91509,24 @@
             "function": "0x19cc0",
             "nids": [
               "n1-v6FgU7MQ"
-            ]
+            ],
+            "name": "sceKernelConfiguredFlexibleMemorySize"
           },
           {
             "image": "libkernel_sys.sprx",
             "function": "0x1a9d0",
             "nids": [
               "n1-v6FgU7MQ"
-            ]
+            ],
+            "name": "sceKernelConfiguredFlexibleMemorySize"
           },
           {
             "image": "libkernel_web.sprx",
             "function": "0x11ee0",
             "nids": [
               "n1-v6FgU7MQ"
-            ]
+            ],
+            "name": "sceKernelConfiguredFlexibleMemorySize"
           }
         ]
       },
@@ -91730,21 +92000,24 @@
           "function": "0x189a0",
           "nids": [
             "YKT49TOLQWs"
-          ]
+          ],
+          "name": "sceKernelJitMapSharedMemory"
         },
         {
           "image": "libkernel_sys.sprx",
           "function": "0x196b0",
           "nids": [
             "YKT49TOLQWs"
-          ]
+          ],
+          "name": "sceKernelJitMapSharedMemory"
         },
         {
           "image": "libkernel_web.sprx",
           "function": "0xb740",
           "nids": [
             "YKT49TOLQWs"
-          ]
+          ],
+          "name": "sceKernelJitMapSharedMemory"
         }
       ]
     },
@@ -94278,7 +94551,8 @@
           "function": "0x13860",
           "nids": [
             "j6RaAUlaLv0"
-          ]
+          ],
+          "name": "sceVideoOutWaitVblank"
         }
       ]
     },
@@ -108100,7 +108374,8 @@
           "function": "0xd0",
           "nids": [
             "Qs0wWulgl7U"
-          ]
+          ],
+          "name": "sceMouseInit"
         }
       ]
     },
@@ -116057,6 +116332,7 @@
       "nids": [
         "jr52f45OlWg"
       ],
+      "name": "sceVideoOutCursorSetHotSpot",
       "callee": {
         "name": "ioctl",
         "nid": "PfccT7qURYE",
@@ -116074,6 +116350,7 @@
       "nids": [
         "N17AK88NdD0"
       ],
+      "name": "sceVideoOutCursorSetPosition",
       "callee": {
         "name": "ioctl",
         "nid": "PfccT7qURYE",
@@ -116091,6 +116368,7 @@
       "nids": [
         "735GfVO9v2s"
       ],
+      "name": "sceVideoOutCursorSetPositionStereo",
       "callee": {
         "name": "ioctl",
         "nid": "PfccT7qURYE",
@@ -116108,6 +116386,7 @@
       "nids": [
         "Se-Zs6koGzk"
       ],
+      "name": "sceVideoOutCursorSet2xMagnify",
       "callee": {
         "name": "ioctl",
         "nid": "PfccT7qURYE",
@@ -116125,6 +116404,7 @@
       "nids": [
         "u-9bhWQApq8"
       ],
+      "name": "sceVideoOutCursorSetImageAddress",
       "callee": {
         "name": "ioctl",
         "nid": "PfccT7qURYE",
@@ -116142,6 +116422,7 @@
       "nids": [
         "HibOtezzT6M"
       ],
+      "name": "sceVideoOutCursorIsUpdatePending",
       "callee": {
         "name": "ioctl",
         "nid": "PfccT7qURYE",
@@ -116473,6 +116754,7 @@
       "nids": [
         "tlLu+KqzgDY"
       ],
+      "name": "sceKernelGetProductStr",
       "callee": {
         "name": "sysctlbyname",
         "nid": "MhC53TKmjVA",
@@ -116490,6 +116772,7 @@
       "nids": [
         "tlLu+KqzgDY"
       ],
+      "name": "sceKernelGetProductStr",
       "callee": {
         "name": "sysctlbyname",
         "nid": "MhC53TKmjVA",
@@ -116720,6 +117003,7 @@
       "nids": [
         "tlLu+KqzgDY"
       ],
+      "name": "sceKernelGetProductStr",
       "callee": {
         "name": "sysctlbyname",
         "nid": "MhC53TKmjVA",
@@ -116737,6 +117021,7 @@
       "nids": [
         "tlLu+KqzgDY"
       ],
+      "name": "sceKernelGetProductStr",
       "callee": {
         "name": "sysctlbyname",
         "nid": "MhC53TKmjVA",
@@ -116880,6 +117165,7 @@
       "nids": [
         "tlLu+KqzgDY"
       ],
+      "name": "sceKernelGetProductStr",
       "callee": {
         "name": "sysctlbyname",
         "nid": "MhC53TKmjVA",
@@ -116897,6 +117183,7 @@
       "nids": [
         "tlLu+KqzgDY"
       ],
+      "name": "sceKernelGetProductStr",
       "callee": {
         "name": "sysctlbyname",
         "nid": "MhC53TKmjVA",

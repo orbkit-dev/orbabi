@@ -16,14 +16,12 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelIsNeoMode
+.Fn sceKernelIsNeoMode "void"
 .Sh DESCRIPTION
 Returns the kernel value kern.neomode.
 The function first calls sceKernelHasNeoMode, and reads the value with
 sysctlbyname only when that function does not return 0. It does not check the
 result of sysctlbyname.
-.Pp
-The arguments are not known.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 The 32-bit value of kern.neomode, unchanged. 0 when sceKernelHasNeoMode returns
@@ -104,13 +102,21 @@ unknown, which is a result, and not arity zero
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x1de08
 .It
 source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x1de03
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x1de0d
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 0 integer
+argument(s), within the measured no floor .. ceiling 0, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x1ddc0
 .El

@@ -10,7 +10,7 @@
 Library
 .Sy "libSceAudiodec" ,
 module
-.Pa "/system/common/lib/libSceAudiodec.sprx" ,
+.Pa "/system/common/lib/libSceAudiodec.native.sprx" ,
 NID
 .Sy "KHXHMDLkILw" .
 .Sh SYNOPSIS
@@ -35,7 +35,7 @@ and wrote.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
-0, or a negative SCE_AUDIODEC_ERROR code.
+0 on success, or a negative SCE_AUDIODEC_ERROR code.
 When the audio job manager fails, the function also writes its error code to the
 information structure.
 .Sh ERRORS
@@ -59,7 +59,8 @@ The address of the output data is NULL.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_AU_SIZE"
 The size of the input data is 0 or 0xffffffff, or the input is too short for a
 unit.
-For the type 3, an input that is too short gives SCE_AUDIODEC_ERROR_API_FAIL.
+For the types 3, 11 and 12, an input that is too short gives
+SCE_AUDIODEC_ERROR_API_FAIL.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_PCM_SIZE"
 The size of the output data is 0 or 0xffffffff, or the output is too small.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_AU_INFO_SIZE"
@@ -67,39 +68,27 @@ The size in the input structure is not 24.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_PCM_ITEM_SIZE"
 The size in the output structure is not 24.
 .It Bq Er "SCE_AUDIODEC_ERROR_API_FAIL"
-A job of the audio job manager failed.
-For the types 4 and 6 also when the function cannot calculate the time stamp
-from the format in the result of the job; for the type 4 also when the job wrote
-no output.
+A function or a job of the audio job manager failed.
+For the types 4 and 6 also when a calculation from the format in the result of
+the job fails.
+.It Bq Er "SCE_AUDIODEC_ERROR_ACP_CRASHED"
+The coprocessor for audio crashed: a function of the audio job manager gave
+SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or SCE_AJM_ERROR_INTERNAL_ACP_RESTART.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_PARAM_SIZE"
 The size in the parameters is wrong for the type.
 The types 2 and 3 do not get this check.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_BSI_INFO_SIZE"
 The size in the information is wrong for the type.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_WORD_LENGTH"
-The type is 8 or 10, and the word length in the parameters is wrong.
-.It Bq Er "0x807f1200"
-The type is 8, and the sampling rate at +0xc of the parameters is wrong.
-.It Bq Er "0x807f1201"
-The type is 8, and the value at +0x10 of the parameters is more than 1.
-.It Bq Er "0x807f1202"
-The type is 8, and the value at +0x14 of the parameters does not fit in 16 bits
-with a sign.
-.It Bq Er "0x807f1203"
-The type is 8, and the value at +0x18 of the parameters is more than 1.
-.It Bq Er "0x807f1204"
-The type is 8, and the value at +0x1c of the parameters is more than 1.
-.It Bq Er "0x807f1205"
-The type is 8, and the value at +0x8 of the parameters is not 1 or 2.
-.It Bq Er "0x807f1206"
-The type is 8, and a field of the parameters is wrong.
+The type is 10, and the word length in the parameters is more than 2.
 .It Bq Er "0x807f1400"
-The type is 10, and a field of the parameters is wrong.
+The type is 10, and a field of the parameters has a value that is not allowed.
 .It Bq Er "0x807f1401"
-The type is 10, and the parameters have 72 bytes and the value at +0x8 is more
-than 1.
+The type is 10, the parameters have 72 bytes, and the value at +0x8 is more than
+1.
 .It Bq Er "0x807f1402"
-The type is 10, and a field of the parameters is wrong.
+The type is 10, the parameters have 72 bytes with the value 1 at +0x8, and one
+of the values from +0x14 to +0x20 is too large.
 .El
 .Sh SEE ALSO
 No page is referenced.
@@ -115,7 +104,7 @@ prospero/libSceAudiodec.h links.
 .It
 sceAudiodecDecode \(em NID KHXHMDLkILw.
 .It
-arity floor 2 \(em the callee itself at 0x540.
+arity floor 2 \(em the callee itself at 0xa50.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
@@ -137,7 +126,7 @@ variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
 present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
-the first 3 instruction(s) / 12 byte(s) of the function.
+the first 6 instruction(s) / 25 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
@@ -148,31 +137,34 @@ not established \(em ceiling: 2 call site(s) counted and none bounds the
 register arguments below 6: at a first call nothing is clobbered, and a register
 that may hold a forwarded argument is not evidence against one (decision-7)
 .It
-image libSceAudiodec.sprx, firmware 13.60, sha256 e59da53527f0.... ABI-1,
+image libSceAudiodec.native.sprx, firmware 13.60, sha256 30002741259e.... ABI-1,
 ABI-31, ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libSceAudiodec.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x485
+source of the returns: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0x880
 .It
-source of the returns_doc: model-reading claude-opus-5-6 libSceAudiodec.sprx
-0x524
+source of the doc: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0xa53
 .It
-source of the doc: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x47b
+source of the returns_doc: model-reading claude-opus-5-6
+libSceAudiodec.native.sprx 0x880
 .It
-source of the errors: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x429
+source of the errors: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0xa64
 .It
 param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x447; source of the name: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x447; source of the doc: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x447
+libSceAudiodec.native.sprx 0xa53; source of the name: model-reading
+claude-opus-5-6 libSceAudiodec.native.sprx 0xa53; source of the doc:
+model-reading claude-opus-5-6 libSceAudiodec.native.sprx 0xa53
 .It
 param 1 (control): source of the type: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x39b; source of the name: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x3eb; source of the doc: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x3eb
+libSceAudiodec.native.sprx 0xa50; source of the name: model-reading
+claude-opus-5-6 libSceAudiodec.native.sprx 0xa50; source of the doc:
+model-reading claude-opus-5-6 libSceAudiodec.native.sprx 0xa50
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceAudiodec.yaml gives 2 integer
 argument(s), within the measured floor 2 .. no ceiling, which do not fix the
@@ -180,7 +172,8 @@ number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.
 .It
-source of the arity: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x547
+source of the arity: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0xa53
 .It
 No float or stack argument: this follows from the parameter list chosen with the
 arity, every parameter an integer or a pointer with a sourced type, not from a

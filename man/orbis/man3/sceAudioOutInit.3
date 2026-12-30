@@ -16,14 +16,12 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceAudioOut.h
 .Ft "int32_t"
-.Fn sceAudioOutInit
+.Fn sceAudioOutInit "void"
 .Sh DESCRIPTION
 Starts the audio output library.
 A program must call it before the other sceAudioOut functions.
 The function clears the port table, makes the mutex for the ports, connects to
 the audio service of the system and opens the event flag for the mixer.
-.Pp
-The arguments are not known.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 0 on success.
@@ -119,9 +117,9 @@ where the run stopped
 image libSceAudioOut.sprx, firmware 11.00, sha256 a367a6357d02.... ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libSceAudioOut.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-6 libSceAudioOut.sprx 0xf8a
 .It
@@ -131,4 +129,12 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceAudioOut.sprx
 0xf8a
 .It
 source of the errors: model-reading claude-opus-5-6 libSceAudioOut.sprx 0xfe8
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libSceAudioOut.yaml gives 0 integer
+argument(s), within the measured no floor .. ceiling 0, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libSceAudioOut.sprx 0xd40
 .El

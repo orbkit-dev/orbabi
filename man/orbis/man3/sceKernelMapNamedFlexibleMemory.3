@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMapNamedFlexibleMemory "void **addr" "size_t len" "int32_t prot" "int32_t flags" "const char *name"
+.Fn sceKernelMapNamedFlexibleMemory "void **addr" "size_t len" "SceKernelProtection prot" "int32_t flags" "const char *name"
 .Sh DESCRIPTION
 Maps flexible memory and gives the range a name.
 When only the naming fails, the function returns an error, but the memory stays
@@ -31,6 +31,8 @@ It must be a multiple of 0x4000 and not 0.
 .It Fa "prot"
 Access permissions.
 Only the bits of 0x37 are allowed.
+The bits from 0x10 up have no name in this set, and the library does not show
+what they mean.
 .It Fa "flags"
 Flags.
 Only the bits of 0x400090 are allowed. 0x10 is MAP_FIXED.
@@ -155,8 +157,8 @@ param 1 (len): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x18303; source of the name: model-reading claude-opus-5-6 libkernel.sprx
 0x18303; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x18303
 .It
-param 2 (prot): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x182f6; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+param 2 (prot): source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x182f6; source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x182f6; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x182f6
 .It
 param 3 (flags): source of the type: model-reading claude-opus-5-6

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "off_t"
-.Fn sceKernelLseek "int32_t fd" "off_t offset" "int32_t whence"
+.Fn sceKernelLseek "int32_t fd" "off_t offset" "SceKernelSeekWhence whence"
 .Sh DESCRIPTION
 Moves the file offset of a file descriptor.
 The function passes its arguments to lseek unchanged and converts a failure to
@@ -28,7 +28,8 @@ File descriptor.
 New position, counted from the place that whence gives.
 .It Fa "whence"
 0 for the start of the file (SEEK_SET), 1 for the current position (SEEK_CUR), 2
-for the end of the file (SEEK_END).
+for the end of the file (SEEK_END). In Free\&BSD, 3 is SEEK_DATA and 4 is
+SEEK_HOLE.
 .El
 .Sh RETURN VALUES
 The return value is 64 bits wide.
@@ -171,8 +172,8 @@ libkernel.sprx 0x165b4; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x165b4; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x165b4
 .It
-param 2 (whence): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x165b4; source of the name: model-reading claude-opus-5-6
+param 2 (whence): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x165b4; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x165b4; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x165b4
 .It

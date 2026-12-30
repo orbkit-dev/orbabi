@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetInetPton "int32_t family" "const char *text" "void *address"
+.Fn sceNetInetPton "SceNetAddressFamily family" "const char *text" "void *address"
 .Sh DESCRIPTION
 Converts an address from text to binary form.
 .Bl -tag -width Ds
@@ -139,9 +139,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceNet.sprx 0x38d5
 .It
 source of the errors: model-reading claude-opus-5-6 libSceNet.sprx 0x69f9
 .It
-param 0 (family): source of the type: model-reading claude-opus-5-6
-libSceNet.sprx 0x38d5; source of the name: model-reading claude-opus-5-6
+param 0 (family): source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x38d5; source of the doc: model-reading claude-opus-5-6
+libSceNet.sprx 0x38d5; source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0x38d5
 .It
 param 1 (text): source of the type: model-reading claude-opus-5-6 libSceNet.sprx

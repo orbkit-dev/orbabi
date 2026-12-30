@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceAudioOut.h
 .Ft "int32_t"
-.Fn sceAudioOutOpen "int32_t user_id" "int32_t port_type" "int32_t index" "uint32_t length" "uint32_t sample_rate" "uint32_t format"
+.Fn sceAudioOutOpen "int32_t user_id" "int32_t port_type" "int32_t index" "uint32_t length" "uint32_t sample_rate" "SceAudioOutFormat format"
 .Sh DESCRIPTION
 Opens a sound port.
 The program then gives sound data to the port with sceAudioOutOutput.
@@ -179,9 +179,9 @@ libSceAudioOut.sprx 0x435; source of the name: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435; source of the doc: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435
 .It
-param 5 (format): source of the type: model-reading claude-opus-5-6
-libSceAudioOut.sprx 0x435; source of the name: model-reading claude-opus-5-6
+param 5 (format): source of the name: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435; source of the doc: model-reading claude-opus-5-6
+libSceAudioOut.sprx 0x435; source of the type: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceAudioOut.yaml gives 6 integer

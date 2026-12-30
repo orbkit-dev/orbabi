@@ -16,11 +16,24 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleLoadModuleInternal "uint32_t id"
+.Fn sceSysmoduleLoadModuleInternal "SceSysmoduleId id"
 .Sh DESCRIPTION
 Loads an internal system module and the modules that it needs.
 The function first checks that the process can use this module number.
 It holds the mutex of the library during the load.
+.Bl -tag -width Ds
+.It Fa "id"
+Number of the module to load.
+The function also takes numbers of modules that are not internal.
+The library has one list of numbers for PS5 programs and one for PS4 programs.
+The text of sceSysmoduleLoadModule names the numbers without bit 31 that only a
+PS4 program can use.
+These internal numbers are only in the list for PS4 programs: 0x8000002b,
+0x80000035, 0x8000003a, 0x8000003d, 0x80000049, 0x80000050, 0x80000051,
+0x80000052, 0x80000053, 0x80000055, 0x80000067, 0x800000a5, 0x800000aa.
+Other numbers are only in the list for PS5 programs.
+For a PS5 program, the function handles 0x80000096 as 0xae.
+.El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 0 on success.
@@ -134,8 +147,9 @@ source of the doc: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x511
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x51f
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0x506; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x506; source of the type: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x506; source of the doc: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x506
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSysmodule.yaml gives 1

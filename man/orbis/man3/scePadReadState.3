@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libScePad.h
 .Ft "int32_t"
-.Fn scePadReadState "int32_t handle" "void *data"
+.Fn scePadReadState "int32_t handle" "ScePadData *data"
 .Sh DESCRIPTION
 Reads the current state of a pad.
 When there is no new input and a device is connected, the function gives the
@@ -29,7 +29,31 @@ neutral state.
 .It Fa "handle"
 Handle of an open pad.
 .It Fa "data"
-Receives the state, 0x78 bytes.
+Receives the state.
+The state has 0x78 bytes. +0x00: 32 bits with the buttons that are down: 0x2 L3,
+0x4 R3, 0x8 OPTIONS, 0x10 up, 0x20 right, 0x40 down, 0x80 left, 0x100 L2, 0x200
+R2, 0x400 L1, 0x800 R1, 0x1000 triangle, 0x2000 circle, 0x4000 cross, 0x8000
+square, 0x100000 touch pad, 0x80000000 when the system takes the input for
+itself.
+The library does not show the meaning of other bits. +0x04 and +0x05: x and y of
+the left stick; +0x06 and +0x07: x and y of the right stick.
+Each is one byte, and 0x80 is the neutral position. +0x08 and +0x09: L2 and R2,
+one byte each, 0 when the button is not pressed. +0x0C: the orientation as a
+quaternion of four floats x, y, z, w. +0x1C: the acceleration, three floats.
++0x28: the angular velocity, three floats. +0x34: the number of touches, 0 to 2,
+one byte. +0x38: a 32-bit value of the touch data, whose meaning the code does
+not show.
+The function writes it only for programs with an SDK version of 3.50 or later.
++0x3C: two touches of 8 bytes, each with x and y as 16-bit numbers and an id
+byte at +4. +0x4C: 1 when a device is connected, else 0, one byte. +0x50: the
+time of the state, a 64-bit value from the driver.
+When a device is connected but has given no input yet, the function writes the
+result of sceKernelGetProcessTime minus 1000 there.
+It is 0 when no device is connected. +0x58: 16 bytes for a device on the
+extension port.
+The function puts data only in +0x58 to +0x5B and +0x5D to +0x62. +0x68: how
+many times a device was connected, one byte. +0x6B: the number of bytes, 0 to
+12, that follow at +0x6C.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -140,8 +164,8 @@ libScePad.sprx 0xd05; source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0xd05; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0xd05
 .It
-param 1 (data): source of the type: model-reading claude-opus-5-6 libScePad.sprx
-0xd02; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0xd02;
+param 1 (data): source of the name: model-reading claude-opus-5-6 libScePad.sprx
+0xd02; source of the type: model-reading claude-opus-5-6 libScePad.sprx 0xd02;
 source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0xd02
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libScePad.yaml gives 2 integer

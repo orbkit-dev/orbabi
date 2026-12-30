@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetGetIfList "int32_t interface" "void *list" "int32_t count"
+.Fn sceNetGetIfList "SceNetInterface interface" "void *list" "int32_t count"
 .Sh DESCRIPTION
 Gets information about the network interfaces of the console.
 .Bl -tag -width Ds
@@ -104,9 +104,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceNet.sprx 0xc70
 .It
 source of the errors: model-reading claude-opus-5-6 libSceNet.sprx 0xc70
 .It
-param 0 (interface): source of the type: model-reading claude-opus-5-6
-libSceNet.sprx 0xc70; source of the name: model-reading claude-opus-5-6
+param 0 (interface): source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0xc70; source of the doc: model-reading claude-opus-5-6
+libSceNet.sprx 0xc70; source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0xc70
 .It
 param 1 (list): source of the type: model-reading claude-opus-5-6 libSceNet.sprx

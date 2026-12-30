@@ -61,7 +61,7 @@ details and data are both NULL, or the size in one of the structures is wrong.
 .It Bq Er "SCE_NP_TROPHY_ERROR_BUSY"
 The handle is in use by another request.
 .It Bq Er "SCE_NP_TROPHY_ERROR_ABORT"
-The request was aborted.
+The request was aborted, or the handle was aborted before the call.
 .It Bq Er "SCE_NP_TROPHY_ERROR_UNKNOWN"
 The request could not start for an unknown reason, or the wait for the answer
 timed out.
@@ -108,12 +108,12 @@ Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-6 libSceNpTrophy.sprx 0x2598
 .It
-source of the errors: model-reading claude-opus-5-6 libSceNpTrophy.sprx 0x26bb
-.It
 source of the doc: model-reading claude-opus-5-6 libSceNpTrophy.sprx 0x27b7
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libSceNpTrophy.sprx
 0x27b7
+.It
+source of the errors: model-reading claude-opus-5-6 libSceNpTrophy.sprx 0x26bb
 .It
 param 0 (context): source of the type: model-reading claude-opus-5-6
 libSceNpTrophy.sprx 0x2563; source of the name: model-reading claude-opus-5-6

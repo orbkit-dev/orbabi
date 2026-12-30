@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceHttp.h
 .Ft "int32_t"
-.Fn sceHttpAddRequestHeader "int32_t id" "const char *name" "const char *value" "int32_t mode"
+.Fn sceHttpAddRequestHeader "int32_t id" "const char *name" "const char *value" "SceHttpAddHeaderMode mode"
 .Sh DESCRIPTION
 Adds a header field to a template, a connection or a request.
 .Bl -tag -width Ds
@@ -149,9 +149,9 @@ libSceHttp.sprx 0x121b3; source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x121b3; source of the doc: model-reading claude-opus-5-6
 libSceHttp.sprx 0x121b3
 .It
-param 3 (mode): source of the type: model-reading claude-opus-5-6
-libSceHttp.sprx 0x121b7; source of the name: model-reading claude-opus-5-6
+param 3 (mode): source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x121b7; source of the doc: model-reading claude-opus-5-6
+libSceHttp.sprx 0x121b7; source of the type: model-reading claude-opus-5-6
 libSceHttp.sprx 0x121b7
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceHttp.yaml gives 4 integer

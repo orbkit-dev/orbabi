@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadMutexattrSetprotocol "pthread_mutexattr_t *attr" "int32_t protocol"
+.Fn scePthreadMutexattrSetprotocol "pthread_mutexattr_t *attr" "ScePthreadMutexProtocol protocol"
 .Sh DESCRIPTION
 Sets the priority protocol of a mutex attributes object.
 This also sets the priority ceiling of the object to a fixed value from a table
@@ -147,9 +147,9 @@ param 0 (attr): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x14304; source of the name: model-reading claude-opus-5-6 libkernel.sprx
 0x14304; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14304
 .It
-param 1 (protocol): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x14304; source of the name: model-reading claude-opus-5-6
+param 1 (protocol): source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x14304; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x14304; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x14304
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 2 integer

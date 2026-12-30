@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceHttp.h
 .Ft "int32_t"
-.Fn sceHttpCreateTemplate "int32_t context_id" "const char *user_agent" "int32_t http_version" "int32_t auto_proxy"
+.Fn sceHttpCreateTemplate "int32_t context_id" "const char *user_agent" "SceHttpVersion http_version" "int32_t auto_proxy"
 .Sh DESCRIPTION
 Makes a template: an object with settings that connections and requests take
 over.
@@ -146,9 +146,9 @@ libSceHttp.sprx 0x111e2; source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x111e2; source of the doc: model-reading claude-opus-5-6
 libSceHttp.sprx 0x111e2
 .It
-param 2 (http_version): source of the type: model-reading claude-opus-5-6
-libSceHttp.sprx 0x111e8; source of the name: model-reading claude-opus-5-6
+param 2 (http_version): source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x111e8; source of the doc: model-reading claude-opus-5-6
+libSceHttp.sprx 0x111e8; source of the type: model-reading claude-opus-5-6
 libSceHttp.sprx 0x111e8
 .It
 param 3 (auto_proxy): source of the type: model-reading claude-opus-5-6

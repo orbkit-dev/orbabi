@@ -24,10 +24,15 @@ The driver of the port writes the status.
 .It Fa "handle"
 Handle of the port from sceVideoOutOpen.
 .It Fa "status"
-Receives the status.
-The main driver writes 64-bit values at +0, +8, +0x10, +0x18 and +0x20, and
-32-bit values at +0x30, +0x34 and +0x38.
-The value at +0x34 is the one that sceVideoOutIsFlipPending returns.
+Receives the status, at least 0x40 bytes.
+The main driver writes 64-bit values at +0x00, +0x08, +0x10, +0x18 and +0x20,
+and 32-bit values at +0x30, +0x34 and +0x38.
+It does not write the bytes from +0x28 to +0x2F and from +0x3C on.
+The value at +0x18 is the flip_arg of sceVideoOutSubmitFlip that belongs to the
+newest flip that took place.
+The value at +0x34 is the number of flips that wait, the one that
+sceVideoOutIsFlipPending returns; it contains the value at +0x30.
+The library does not show the meaning of the other values.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.

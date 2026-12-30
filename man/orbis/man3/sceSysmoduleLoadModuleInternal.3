@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleLoadModuleInternal "uint32_t id"
+.Fn sceSysmoduleLoadModuleInternal "SceSysmoduleId id"
 .Sh DESCRIPTION
 Loads an internal system module and the modules that it needs.
 When a module is already loaded, the function only adds 1 to its load count.
@@ -27,6 +27,7 @@ without an error, unless the DIP switch for the flag is 1.
 .Bl -tag -width Ds
 .It Fa "id"
 Number of the module.
+The function also takes numbers of modules that are not internal.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -177,8 +178,8 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceSysmodule.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x625
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0x5d6; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x5d6; source of the type: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x5d6; source of the doc: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x5d6
 .It

@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm scePadGetControllerInformation
-.Nd "Reads the information about the controller of a pad: the touch pad, the sticks, the connection count, the connection state and the device class"
+.Nd "Reads the information about the controller of a pad, with the connection count, the connection state and the device class"
 .Sh LIBRARY
 Library
 .Sy "libScePad" ,
@@ -16,15 +16,19 @@ NID
 .Sh SYNOPSIS
 .In prospero/libScePad.h
 .Ft "int32_t"
-.Fn scePadGetControllerInformation "int32_t handle" "void *information"
+.Fn scePadGetControllerInformation "int32_t handle" "ScePadControllerInformation *information"
 .Sh DESCRIPTION
-Reads the information about the controller of a pad: the touch pad, the sticks,
-the connection count, the connection state and the device class.
+Reads the information about the controller of a pad, with the connection count,
+the connection state and the device class.
 .Bl -tag -width Ds
 .It Fa "handle"
 Handle of the pad.
 .It Fa "information"
-Receives 0x1c bytes of information.
+Receives the information, 0x1c bytes. +0xb is the connection count as a byte.
++0xc is 1 when a device is connected, else 0. +0x10 is the device class as a
+32-bit number, 0 to 9, or -1 for another class.
+For some devices the function writes it only for a process with SDK 2.00 or
+newer; else it is 0. The code does not show the meaning of the bytes +0 to +0xa.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -80,19 +84,19 @@ Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-6 libScePad.sprx 0x6af7
 .It
-source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0x673d
-.It
 source of the returns_doc: model-reading claude-opus-5-6 libScePad.sprx 0x6af7
 .It
 source of the errors: model-reading claude-opus-5-6 libScePad.sprx 0x66c9
+.It
+source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0x6620
 .It
 param 0 (handle): source of the type: model-reading claude-opus-5-6
 libScePad.sprx 0x6653; source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0x6653; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0x6653
 .It
-param 1 (information): source of the type: model-reading claude-opus-5-6
-libScePad.sprx 0x664b; source of the name: model-reading claude-opus-5-6
+param 1 (information): source of the name: model-reading claude-opus-5-6
+libScePad.sprx 0x664b; source of the type: model-reading claude-opus-5-6
 libScePad.sprx 0x664b; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0x664b
 .It

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceKeyboard.h
 .Ft "int32_t"
-.Fn sceKeyboardRead "int32_t handle" "void *data" "int32_t count"
+.Fn sceKeyboardRead "int32_t handle" "SceKeyboardData *data" "int32_t count"
 .Sh DESCRIPTION
 Reads the newest input entries of a keyboard, the oldest of them first.
 When no keyboard is connected, the function writes one entry without keys and
@@ -29,7 +29,7 @@ Receives the entries.
 An entry has 0x60 bytes: a 64-bit value from the driver at +0, whose meaning the
 code does not show, a flag at +8, 1 at +0x10 when a keyboard is connected, else
 0, the number of key codes at +0x14, the state of the lights at +0x18, the
-modifier keys at +0x1c, and the key codes as 16-bit numbers from +0x20.
+modifier keys at +0x1c, and at most 16 key codes as 16-bit numbers from +0x20.
 The number of key codes is 1 when no key is down, and the key code is then 0. A
 single key code from 1 to 3 is a status from the driver and not a key; for
 another status that is not 0 the key code is 0. The function does not write all
@@ -102,8 +102,8 @@ libSceKeyboard.sprx 0xa90; source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xa90; source of the doc: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xa90
 .It
-param 1 (data): source of the type: model-reading claude-opus-5-6
-libSceKeyboard.sprx 0xa66; source of the name: model-reading claude-opus-5-6
+param 1 (data): source of the name: model-reading claude-opus-5-6
+libSceKeyboard.sprx 0xa66; source of the type: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xa66; source of the doc: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xa66
 .It

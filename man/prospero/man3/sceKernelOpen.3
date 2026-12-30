@@ -21,6 +21,12 @@ NID
 Opens the file path and returns a file descriptor.
 The function passes its three arguments to open unchanged and converts a failure
 to an SCE error code.
+.Bl -tag -width Ds
+.It Fa "flags"
+Flags for open, which gets them unchanged.
+In Free\&BSD, 0 is O_RDONLY, 1 is O_WRONLY, 2 is O_RDWR, 8 is O_APPEND, 0x200 is
+O_CREAT, 0x400 is O_TRUNC and 0x800 is O_EXCL.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
@@ -123,6 +129,7 @@ param 0 (path): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 .It
 param 1 (flags): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x16136; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x16136; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x16136
 .It
 param 2 (mode): source of the type: model-reading claude-opus-5-6 libkernel.sprx

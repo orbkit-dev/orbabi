@@ -25,9 +25,16 @@ the call.
 .It Fa "handle"
 Handle of the module.
 .It Fa "info"
-Receives the description of the module.
-The caller stores the size of the buffer, 0x160, in its first 8 bytes before the
-call.
+Receives the description of the module, 0x160 bytes.
+The fields come from a console run. +0x000: the size of the structure, 64 bits.
+The caller stores 0x160 there before the call; the other sizes that were tried
+give 0x80020016.
+On success the kernel sets the field to 0; on failure it does not change it.
++0x008: the file name of the module, a text that ends with a zero. +0x108: the
+segments, 16 bytes each, with space for four: the address, 64 bits, the size, 32
+bits, and the protection, 32 bits. +0x148: the number of segments, 32 bits.
++0x14C: 16 bytes that were different for each of the five modules in the run,
+which does not explain them. +0x15C: four bytes that were 0.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.

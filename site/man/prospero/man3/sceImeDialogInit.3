@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceImeDialog.h
 .Ft "int32_t"
-.Fn sceImeDialogInit "const void *param" "const void *extended_param"
+.Fn sceImeDialogInit "const SceImeDialogParam *param" "const SceImeDialogExtendedParam *extended_param"
 .Sh DESCRIPTION
 Opens the IME dialog, which lets the user enter a text.
 The function checks the parameters, connects to the IME server and sends the
@@ -33,7 +33,8 @@ option flags at +0x20, the address of the text buffer at +0x28, the position at
 The last 16 bytes are reserved and must be 0.
 .It Fa "extended_param"
 Address of the extended parameters, a structure of 0x88 bytes with the extended
-option flags at +0. Can be NULL.
+option flags at +0 and the address of a key filter function at +0x38.
+Can be NULL.
 .El
 .Sh RETURN VALUES
 0 on success.
@@ -130,15 +131,15 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceImeDialog.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceImeDialog.sprx 0x10a6
 .It
-param 0 (param): source of the type: model-reading claude-opus-5-6
-libSceImeDialog.sprx 0xc53; source of the name: model-reading claude-opus-5-6
+param 0 (param): source of the name: model-reading claude-opus-5-6
 libSceImeDialog.sprx 0xc53; source of the doc: model-reading claude-opus-5-6
-libSceImeDialog.sprx 0xc87
+libSceImeDialog.sprx 0xc87; source of the type: model-reading claude-opus-5-6
+libSceImeDialog.sprx 0xc53
 .It
-param 1 (extended_param): source of the type: model-reading claude-opus-5-6
-libSceImeDialog.sprx 0xc5c; source of the name: model-reading claude-opus-5-6
+param 1 (extended_param): source of the name: model-reading claude-opus-5-6
+libSceImeDialog.sprx 0xc5c; source of the type: model-reading claude-opus-5-6
 libSceImeDialog.sprx 0xc5c; source of the doc: model-reading claude-opus-5-6
-libSceImeDialog.sprx 0x126c
+libSceImeDialog.sprx 0xc5c
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceImeDialog.yaml gives 2
 integer argument(s), within the measured floor 1 .. no ceiling, which do not fix

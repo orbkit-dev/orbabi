@@ -16,14 +16,12 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "const char *"
-.Fn sceKernelGetFsSandboxRandomWord
+.Fn sceKernelGetFsSandboxRandomWord "void"
 .Sh DESCRIPTION
 Returns the random word that names the sandbox directory of the calling process.
 Each call reads the word from the kernel with __sys_randomized_path into one
 static buffer of the library, so every call that gets a word returns the same
 address.
-.Pp
-The arguments are not known.
 .Sh RETURN VALUES
 The return value is 64 bits wide.
 The address of the static buffer with the word, or NULL when the system call
@@ -130,13 +128,21 @@ unknown, which is a result, and not arity zero
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-31, ABI-38,
 ABI-5, ABI-6, ABI-7.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x1a829
 .It
 source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x1a816
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x1a833
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 0 integer
+argument(s), within the measured no floor .. ceiling 0, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x1a7e0
 .El

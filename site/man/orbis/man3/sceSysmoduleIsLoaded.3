@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleIsLoaded "uint32_t id"
+.Fn sceSysmoduleIsLoaded "SceSysmoduleId id"
 .Sh DESCRIPTION
 Tells if a system module is loaded.
 The function looks at the load count in the module table.
@@ -129,9 +129,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceSysmodule.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x59a
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0x58a; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x58a; source of the doc: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x58a; source of the type: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x58a
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceSysmodule.yaml gives 1 integer

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleUnloadModuleInternal "uint32_t id"
+.Fn sceSysmoduleUnloadModuleInternal "SceSysmoduleId id"
 .Sh DESCRIPTION
 Takes 1 from the load count of an internal system module and of the modules that
 it needs.
@@ -27,7 +27,12 @@ when the load count is 1. The function holds the mutex of the library during the
 unload.
 .Bl -tag -width Ds
 .It Fa "id"
-Number of the module.
+Number of the module to unload.
+The function also takes numbers of modules that are not internal.
+The library has one list of numbers for PS5 programs and one for PS4 programs.
+The text of sceSysmoduleLoadModuleInternal names the internal numbers that only
+a PS4 program can use.
+For a PS5 program, the function handles 0x80000096 as 0xae.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -142,8 +147,8 @@ source of the doc: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x59f
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x57e
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0x56e; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x56e; source of the type: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x56e; source of the doc: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x56e
 .It

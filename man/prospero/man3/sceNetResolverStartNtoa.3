@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetResolverStartNtoa "int32_t resolver_id" "const char *host_name" "void *address" "int32_t timeout" "int32_t retry" "int32_t flags"
+.Fn sceNetResolverStartNtoa "int32_t resolver_id" "const char *host_name" "void *address" "int32_t timeout" "int32_t retry" "SceNetResolverStartNtoaFlags flags"
 .Sh DESCRIPTION
 Finds the IPv4 address for a host name.
 .Bl -tag -width Ds
@@ -177,9 +177,9 @@ libSceNet.sprx 0x3699; source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x3699; source of the doc: model-reading claude-opus-5-6
 libSceNet.sprx 0x3699
 .It
-param 5 (flags): source of the type: model-reading claude-opus-5-6
-libSceNet.sprx 0x3699; source of the name: model-reading claude-opus-5-6
+param 5 (flags): source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x3699; source of the doc: model-reading claude-opus-5-6
+libSceNet.sprx 0x3699; source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0x3699
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceNet.yaml gives 6 integer

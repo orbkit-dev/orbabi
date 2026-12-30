@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleUnloadModuleInternal "uint32_t id"
+.Fn sceSysmoduleUnloadModuleInternal "SceSysmoduleId id"
 .Sh DESCRIPTION
 Takes 1 from the load count of an internal system module and of the modules that
 it needs.
@@ -29,6 +29,7 @@ module 0x80000039.
 .Bl -tag -width Ds
 .It Fa "id"
 Number of the module.
+The function also takes numbers of modules that are not internal.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -161,8 +162,8 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceSysmodule.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x689
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0x64e; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x64e; source of the type: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x64e; source of the doc: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x64e
 .It

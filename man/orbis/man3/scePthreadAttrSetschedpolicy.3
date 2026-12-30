@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn scePthreadAttrSetschedpolicy "pthread_attr_t *attr" "int32_t policy"
+.Fn scePthreadAttrSetschedpolicy "pthread_attr_t *attr" "ScePthreadSchedPolicy policy"
 .Sh DESCRIPTION
 Sets the scheduling policy for a new thread.
 The function calls pthread_attr_setschedpolicy with its arguments unchanged.
@@ -25,7 +25,8 @@ The function converts an error number to an SCE error code.
 .It Fa "attr"
 Thread attributes object.
 .It Fa "policy"
-Scheduling policy, as for pthread_attr_setschedpolicy.
+1 or 3. In Free\&BSD, these are SCHED_FIFO and SCHED_RR.
+The function does not accept 2 (SCHED_OTHER).
 .El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
@@ -33,7 +34,12 @@ The return value is 32 bits wide.
 0 on success.
 A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x80020016"
+attr or *attr is NULL.
+.It Bq Er "0x8002002D"
+policy is not 1 or 3.
+.El
 .Sh SEE ALSO
 .Xr pthread_attr_setschedpolicy 3
 .Pp
@@ -130,12 +136,14 @@ source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x143e4
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x143e9
 .It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x143e4
+.It
 param 0 (attr): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x143e4; source of the name: model-reading claude-opus-5-6 libkernel.sprx
 0x143e4; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x143e4
 .It
-param 1 (policy): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x143e4; source of the name: model-reading claude-opus-5-6
+param 1 (policy): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x143e4; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x143e4; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x143e4
 .It

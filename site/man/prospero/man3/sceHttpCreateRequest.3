@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceHttp.h
 .Ft "int32_t"
-.Fn sceHttpCreateRequest "int32_t connection_id" "int32_t method" "const char *path" "uint64_t content_length"
+.Fn sceHttpCreateRequest "int32_t connection_id" "SceHttpMethod method" "const char *path" "uint64_t content_length"
 .Sh DESCRIPTION
 Makes a request object for a connection. sceHttpSendRequest sends the request.
 .Bl -tag -width Ds
@@ -140,9 +140,9 @@ libSceHttp.sprx 0x11432; source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x11432; source of the doc: model-reading claude-opus-5-6
 libSceHttp.sprx 0x11432
 .It
-param 1 (method): source of the type: model-reading claude-opus-5-6
-libSceHttp.sprx 0x11435; source of the name: model-reading claude-opus-5-6
+param 1 (method): source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x11435; source of the doc: model-reading claude-opus-5-6
+libSceHttp.sprx 0x11435; source of the type: model-reading claude-opus-5-6
 libSceHttp.sprx 0x11435
 .It
 param 2 (path): source of the type: model-reading claude-opus-5-6

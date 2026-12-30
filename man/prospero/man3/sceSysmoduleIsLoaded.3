@@ -16,14 +16,17 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleIsLoaded "int32_t id"
+.Fn sceSysmoduleIsLoaded "SceSysmoduleId id"
 .Sh DESCRIPTION
 Tells if a system module is loaded.
 The function looks in the module table for PS4 modules when the process is a PS4
 process, and in the table for PS5 modules otherwise.
 .Bl -tag -width Ds
 .It Fa "id"
-Id of the module, not 0.
+Id of the module, not 0. The library has one list of numbers for PS5 programs
+and one for PS4 programs.
+The text of sceSysmoduleLoadModule names the numbers that only a PS4 program can
+use.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -105,8 +108,8 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceSysmodule.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x32a
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0x31a; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x31a; source of the type: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x31a; source of the doc: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x31a
 .It

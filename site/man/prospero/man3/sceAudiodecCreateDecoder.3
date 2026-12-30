@@ -10,7 +10,7 @@
 Library
 .Sy "libSceAudiodec" ,
 module
-.Pa "/system/common/lib/libSceAudiodec.sprx" ,
+.Pa "/system/common/lib/libSceAudiodec.native.sprx" ,
 NID
 .Sy "O3f1sLMWRvs" .
 .Sh SYNOPSIS
@@ -29,12 +29,11 @@ This function uses only the first two.
 Each of the two structures starts with its own size, 32 bits, and the size
 depends on the type.
 .It Fa "type"
-The audio type: 1 for AT9, 3 for M4AAC, 4 for AC3 and 6 for M2BC.
-The function also accepts 2, 8 and 10, and the code does not show the names of
-these types.
+The audio type: 1 for AT9, 2, 3 for M4AAC, 4 for AC3, 6 for M2BC, 10, 11 for
+Opus or 12 for raw Opus.
+The code does not show the names of the types 2 and 10.
 .El
 .Sh RETURN VALUES
-The return value is 32 bits wide.
 The handle of the decoder, 0 or more, or a negative SCE_AUDIODEC_ERROR code.
 When the audio job manager fails, the function also writes its error code to the
 information structure.
@@ -49,56 +48,50 @@ The address of the parameters is NULL.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_BSI_INFO_POINTER"
 The address of the information is NULL.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_PARAM_SIZE"
-The size in the parameters is wrong for the type.
+The size in the parameters is wrong.
+The correct sizes are 0xc for the type 1, 0x8 for 2, 0x18, 0x1c or 0x20 for 3,
+0x58 for 4, 0x14 or 0x18 for 6, 0x40 or 0x48 for 10, 0x18 for 11 and 0x2c or
+0x30 for 12.
+For the type 12 also when the value at +0x4 is not 0x18.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_BSI_INFO_SIZE"
-The size in the information is wrong for the type.
-For the types 2 and 3 the function checks it only in a program with the SDK
-version 1.70 or later.
+The size in the information is wrong.
+The correct sizes are 0x24 for the type 1, 0x14 for 2, 0x30 for 4, 0x40 for 6
+and 0x1c for 10, 11 and 12.
+For the type 2 the function checks it only in a program with the SDK version
+1.70 or later, and for the type 3 it does not check it.
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_WORD_LENGTH"
-The word length in the parameters is wrong for the type.
+The word length in the parameters is not 1 or 2. For the type 10 also 0 is
+allowed.
+For the type 12 with more than 2 channels only 1 is allowed.
 .It Bq Er "SCE_AUDIODEC_ERROR_AT9_INVALID_CONFIG_DATA"
 The type is 1, and the four bytes of configuration data in the parameters are
 not valid.
 .It Bq Er "SCE_AUDIODEC_ERROR_API_FAIL"
-A function of the audio job manager failed, or the type is 3 and the function
-could not select a codec for the process, or the type is 2 or 3 and the function
+A function of the audio job manager failed, or the type is 2 and the function
 could not read the SDK version of the program.
-.It Bq Er "0x807f1200"
-The type is 8, and the sampling rate at +0xc of the parameters is wrong.
-.It Bq Er "0x807f1201"
-The type is 8, and the value at +0x10 of the parameters is more than 1.
-.It Bq Er "0x807f1202"
-The type is 8, and the value at +0x14 of the parameters does not fit in 16 bits
-with a sign.
-.It Bq Er "0x807f1203"
-The type is 8, and the value at +0x18 of the parameters is more than 1.
-.It Bq Er "0x807f1204"
-The type is 8, and the value at +0x1c of the parameters is more than 1.
-.It Bq Er "0x807f1205"
-The type is 8, and the value at +0x8 of the parameters is not 1 or 2.
-.It Bq Er "0x807f1206"
-The type is 8, and a field of the parameters is wrong.
-.It Bq Er "0x807f1400"
-The type is 10, and a field of the parameters is wrong.
-.It Bq Er "0x807f1401"
-The type is 10, and the parameters have 72 bytes and the value at +0x8 is more
-than 1.
-.It Bq Er "0x807f1402"
-The type is 10, and a field of the parameters is wrong.
+.It Bq Er "SCE_AUDIODEC_ERROR_ACP_CRASHED"
+The coprocessor for audio crashed: a function of the audio job manager gave
+SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or SCE_AJM_ERROR_INTERNAL_ACP_RESTART.
 .It Bq Er "SCE_AUDIODEC_ERROR_M4AAC_INVALID_CONFIG_NUMBER"
-The type is 3, and the configuration number in the parameters is wrong.
+The type is 3, and the configuration number at +0x8 of the parameters is not 1
+or 2.
 .It Bq Er "SCE_AUDIODEC_ERROR_M4AAC_INVALID_SAMPLING_FREQ"
-The type is 3, and the sampling rate in the parameters is wrong.
+The type is 3, and the number for the sampling rate at +0xc of the parameters is
+more than 11.
+With the configuration number 1 the function does not check it.
 .It Bq Er "SCE_AUDIODEC_ERROR_M4AAC_INVALID_ENABLE_HEAAC"
-The type is 3, and the setting for HE-AAC in the parameters is wrong.
+The type is 3, and the setting for HE-AAC at +0x14 of the parameters is not 0 or
+1, or the audio job manager does not support the settings when it is 1.
 .It Bq Er "SCE_AUDIODEC_ERROR_M4AAC_INVALID_MAX_CHANNELS"
-The type is 3, and the largest number of channels in the parameters is wrong.
+The type is 3, and the largest number of channels at +0x10 of the parameters is
+not 1 to 8, or the audio job manager does not support the settings when the
+setting for HE-AAC is 0.
 .It Bq Er "SCE_AUDIODEC_ERROR_M4AAC_INVALID_ENABLE_NONDELAY_OUTPUT"
-The type is 3, and the setting for output without a delay in the parameters is
-wrong.
+The type is 3, and the setting for output without a delay at +0x18 of the
+parameters is not 0 or 1.
 .It Bq Er "SCE_AUDIODEC_ERROR_M4AAC_INVALID_SURROUND_CHANNEL_INTERLEAVE_ORDER"
-The type is 3, and the order of the surround channels in the parameters is
-wrong.
+The type is 3, and the order of the surround channels at +0x1c of the parameters
+is not 0, 1 or 2.
 .It Bq Er "SCE_AUDIODEC_ERROR_AC3_INVALID_KARAOKE_CAPABLE_REPRODUCTION_MODE"
 The type is 4, and the value at +0x8 of the parameters is more than 3.
 .It Bq Er "SCE_AUDIODEC_ERROR_AC3_INVALID_DYNAMIC_RANGE_COMPRESSION_MODE"
@@ -120,12 +113,52 @@ The type is 4, and the value at +0x28 of the parameters is more than 0x7fffff.
 .It Bq Er "SCE_AUDIODEC_ERROR_AC3_INVALID_LOW_FREQUENCY_DYNAMIC_BOOST_SCALE_FACTOR"
 The type is 4, and the value at +0x2c of the parameters is more than 0x7fffff.
 .It Bq Er "SCE_AUDIODEC_ERROR_AC3_INVALID_OUTPUT_CHANNEL_ROUTING"
-The type is 4, and the list of output channels in the parameters is wrong.
+The type is 4, and one of the six values from +0x30 to +0x44 of the parameters
+is not -1 to 5.
 .It Bq Er "SCE_AUDIODEC_ERROR_M2BC_INVALID_DOWNMIX"
-The type is 6, and the downmix setting in the parameters is wrong.
+The type is 6, and the downmix setting at +0x8 of the parameters is more than 1.
 .It Bq Er "SCE_AUDIODEC_ERROR_M2BC_INVALID_SURROUND_CHANNEL_INTERLEAVE_ORDER"
-The type is 6, and the order of the surround channels in the parameters is
-wrong.
+The type is 6, and the order of the surround channels at +0x14 of the parameters
+is not 0, 1 or 2.
+.It Bq Er "0x807f1400"
+The type is 10, and a field of the parameters has a value that is not allowed.
+.It Bq Er "0x807f1401"
+The type is 10, the parameters have 72 bytes, and the value at +0x8 is more than
+1.
+.It Bq Er "0x807f1402"
+The type is 10, the parameters have 72 bytes with the value 1 at +0x8, and one
+of the values from +0x14 to +0x20 is too large.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_INVALID_NUM_OF_CHANNELS"
+The type is 11, and the number of channels at +0x8 of the parameters is not 1 to
+10, or 1 to 12 with the channel mapping 1; or the type is 12, and the number of
+channels at +0xc is not 1 to 8, or 1 to 12 when the parameters have 0x30 bytes.
+The function also returns this error when the audio job manager does not support
+the settings.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_INVALID_SAMPLE_RATE"
+The type is 11 or 12, and the sampling rate in the parameters is not 8000,
+12000, 16000, 24000 or 48000.
+It is at +0xc for the type 11 and at +0x10 for the type 12.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_INVALID_MAPPING_FAMILY"
+The type is 11 or 12, and the number for the channel mapping is not 0, 1 or
+0xFF, or it is 1 with 9, 10 or 11 channels.
+It is at +0x10 for the type 11 and at +0x14 for the type 12.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_INVALID_CHANNEL_INTERLEAVE_ORDER"
+The type is 11 or 12, the number for the channel mapping is 1, and the channel
+order after it is not 0, 1 or 2.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_RAW_INVALID_STREAM_COUNT"
+The type is 12, and the number of streams at +0x1c of the parameters is not 1 to
+the number of channels, or there are more than 2 channels with the channel
+mapping 0.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_RAW_INVALID_COUPLED_COUNT"
+The type is 12, and the number of coupled streams at +0x20 of the parameters is
+more than the number of streams.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_RAW_STREAM_EXCEEDS_NUMBER_OF_CHANNELS"
+The type is 12, and the streams and the coupled streams together are more than
+the channels.
+.It Bq Er "SCE_AUDIODEC_ERROR_OPUS_RAW_INVALID_CHANNEL_MAPPING"
+The type is 12, and a byte of the channel mapping from +0x24 of the parameters
+is too large.
+It must be less than the streams and the coupled streams together, or 0xFF.
 .El
 .Sh SEE ALSO
 No page is referenced.
@@ -141,7 +174,7 @@ prospero/libSceAudiodec.h links.
 .It
 sceAudiodecCreateDecoder \(em NID O3f1sLMWRvs.
 .It
-arity floor 1 \(em the callee itself at 0x240.
+arity floor 1 \(em the callee itself at 0x9e0.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
@@ -154,41 +187,49 @@ variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
 present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
-the first 32 instruction(s) / 279 byte(s) of the function.
+the first 4 instruction(s) / 17 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
-.It
-return width held to: no caller read rax, and every ret the run reached follows
-a 32-bit write by the function's own code (ABI-18).
 .It
 not established \(em ceiling: 3 call site(s) examined, 0 reached, and none
 counted: a later call must be reached in both import-return modes and agree
 (decision-7)
 .It
-image libSceAudiodec.sprx, firmware 13.60, sha256 e59da53527f0.... ABI-1, ABI-6.
+SDK GATE: the code branches on the SDK the calling process was built with, read
+from sceKernelGetCompiledSdkVersion (jb 0x01700000 at 0x1722 in 0x16b0). The
+facts above are the declared arm's, SDK 0x01700000 and above, run with that
+value planted.
+.It
+Every arm's run has the same floor, syscalls, stub calls and end.
+.It
+image libSceAudiodec.native.sprx, firmware 13.60, sha256 30002741259e.... ABI-1,
+ABI-112, ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libSceAudiodec.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x259
+source of the returns: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0x5fe
 .It
-source of the doc: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x710
+source of the doc: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0x9e2
 .It
-source of the returns_doc: model-reading claude-opus-5-6 libSceAudiodec.sprx
-0x80f
+source of the returns_doc: model-reading claude-opus-5-6
+libSceAudiodec.native.sprx 0x5fe
 .It
-source of the errors: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x840
+source of the errors: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0x9ec
 .It
 param 0 (control): source of the type: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x24c; source of the name: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x252; source of the doc: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x252
+libSceAudiodec.native.sprx 0x9e2; source of the name: model-reading
+claude-opus-5-6 libSceAudiodec.native.sprx 0x9e2; source of the doc:
+model-reading claude-opus-5-6 libSceAudiodec.native.sprx 0x9e2
 .It
 param 1 (type): source of the type: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x25e; source of the name: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x273; source of the doc: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x273
+libSceAudiodec.native.sprx 0x9e0; source of the name: model-reading
+claude-opus-5-6 libSceAudiodec.native.sprx 0x9e0; source of the doc:
+model-reading claude-opus-5-6 libSceAudiodec.native.sprx 0x9e0
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceAudiodec.yaml gives 2 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the
@@ -196,7 +237,8 @@ number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.
 .It
-source of the arity: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x25e
+source of the arity: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0x9e2
 .It
 No float or stack argument: this follows from the parameter list chosen with the
 arity, every parameter an integer or a pointer with a sourced type, not from a

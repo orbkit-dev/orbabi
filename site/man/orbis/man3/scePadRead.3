@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libScePad.h
 .Ft "int32_t"
-.Fn scePadRead "int32_t handle" "void *data" "int32_t count"
+.Fn scePadRead "int32_t handle" "ScePadData *data" "int32_t count"
 .Sh DESCRIPTION
 Reads up to count input entries of a pad, the oldest of them first.
 When no device is connected, or when the pad cannot use the device, the function
@@ -26,6 +26,9 @@ writes one neutral entry and returns 1.
 Handle of an open pad.
 .It Fa "data"
 Receives the entries, 0x78 bytes each.
+An entry has the layout of the state that scePadReadState gives.
+The function does not write all bytes of an entry, for example those of touches
+that are not there.
 .It Fa "count"
 From 1 to 0x40.
 The number of entries that data can hold.
@@ -135,8 +138,8 @@ libScePad.sprx 0xf0e; source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0xf0e; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0xf0e
 .It
-param 1 (data): source of the type: model-reading claude-opus-5-6 libScePad.sprx
-0xf1b; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0xf1b;
+param 1 (data): source of the name: model-reading claude-opus-5-6 libScePad.sprx
+0xf1b; source of the type: model-reading claude-opus-5-6 libScePad.sprx 0xf1b;
 source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0xf1b
 .It
 param 2 (count): source of the type: model-reading claude-opus-5-6

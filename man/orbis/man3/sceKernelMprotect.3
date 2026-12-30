@@ -16,12 +16,18 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMprotect "void *addr" "size_t len" "int32_t prot"
+.Fn sceKernelMprotect "void *addr" "size_t len" "SceKernelProtection prot"
 .Sh DESCRIPTION
 Changes the access protection of the memory range of len bytes that starts at
 addr to prot.
 The function passes the three arguments to mprotect unchanged and converts a
 failure to an SCE error code.
+.Bl -tag -width Ds
+.It Fa "prot"
+New access protection, which mprotect gets unchanged.
+Bits other than 1, 2 and 4 have no name in this set, and the library does not
+show what they mean.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
@@ -133,9 +139,9 @@ param 1 (len): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x14954; source of the name: model-reading claude-opus-5-6 libkernel.sprx
 0x14954
 .It
-param 2 (prot): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x14954; source of the name: model-reading claude-opus-5-6 libkernel.sprx
-0x14954
+param 2 (prot): source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x14954; source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x14954; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x14954
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 3 integer
 argument(s), within the measured floor 3 .. no ceiling, which do not fix the

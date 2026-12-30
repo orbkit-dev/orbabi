@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSysmodule.h
 .Ft "int32_t"
-.Fn sceSysmoduleUnloadModule "uint32_t id"
+.Fn sceSysmoduleUnloadModule "SceSysmoduleId id"
 .Sh DESCRIPTION
 Takes 1 from the load count of a system module and of the modules that it needs.
 When the count of a module becomes 0, the function stops and unloads this
@@ -27,6 +27,9 @@ unload.
 .Bl -tag -width Ds
 .It Fa "id"
 Id of the module to unload.
+The library has one list of numbers for PS5 programs and one for PS4 programs.
+The text of sceSysmoduleLoadModule names the numbers that only a PS4 program can
+use.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -137,8 +140,8 @@ source of the doc: model-reading claude-opus-5-6 libSceSysmodule.sprx 0x2e5
 source of the returns_doc: model-reading claude-opus-5-6 libSceSysmodule.sprx
 0x2e5
 .It
-param 0 (id): source of the type: model-reading claude-opus-5-6
-libSceSysmodule.sprx 0x2aa; source of the name: model-reading claude-opus-5-6
+param 0 (id): source of the name: model-reading claude-opus-5-6
+libSceSysmodule.sprx 0x2aa; source of the type: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x2aa; source of the doc: model-reading claude-opus-5-6
 libSceSysmodule.sprx 0x2aa
 .El

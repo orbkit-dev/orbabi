@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm sceSslTerm
-.Nd "not described"
+.Nd "Ends the use of a context and deletes all its connections"
 .Sh LIBRARY
 Library
 .Sy "libSceSsl" ,
@@ -16,13 +16,23 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSsl.h
 .Ft "int32_t"
-.Fn sceSslTerm "int64_t"
+.Fn sceSslTerm "int32_t context_id"
 .Sh DESCRIPTION
-Not described.
+Ends the use of a context and deletes all its connections.
+The library frees the memory of the context when no function uses it any more.
+.Bl -tag -width Ds
+.It Fa "context_id"
+Context id from sceSslInit.
+.El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+0 on success.
+A negative error code on failure, also an error of the mutex functions.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "SCE_SSL_ERROR_INVALID_ID"
+context_id is not the id of a context.
+.El
 .Sh SEE ALSO
 No page is referenced.
 .Sh HISTORY
@@ -36,15 +46,24 @@ links.
 .Bl -bullet
 .It
 sceSslTerm \(em NID 0K1yQ6Lv-Yc.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 arity floor 1 \(em the callee itself at 0x15f0.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 arity ceiling 1 \(em 8 call site(s) in 5 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 8 call site(s):
+libSceNpEulaDialog.sprx:fn_10c0:0x10dc, libSceNpEulaDialog.sprx:fn_1190:0x11b1,
+libSceNpWebApi2.sprx:fn_ecd0:0xed1f, libSceUgcServiceS3.sprx:fn_cd40:0xcd76,
+libSceVideoStreamingEngineAudioOnly.sprx:fn_19bf0:0x19c18,
+libSceVideoStreamingEngineAudioOnly.sprx:fn_19bf0:0x19c24,
+libSceVideoStreamingEngine_sys.sprx:fn_19be0:0x19c08,
+libSceVideoStreamingEngine_sys.sprx:fn_19be0:0x19c14.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -60,14 +79,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 8 call site(s) in 5 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 8 call site(s) in 5 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 8 call site(s) in 5 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -77,36 +105,34 @@ the first 32 instruction(s) / 101 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 8 call site(s) in 5 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (8 call site(s) of system
+return width held to: most callers read rax at 32 bits (8 call site(s) of system
 modules, /system/common/lib, PS5 firmware 13.60, ABI-28).
-.It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
 .It
 image libSceSsl.sprx, firmware 13.60, sha256 1bc084b5dab6.... ABI-1, ABI-31,
 ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libSceSsl.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libSceSsl.sprx 0x1639
+.It
+source of the doc: model-reading claude-opus-5-6 libSceSsl.sprx 0x1602
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libSceSsl.sprx 0x1639
+.It
+source of the errors: model-reading claude-opus-5-6 libSceSsl.sprx 0x1634
+.It
+param 0 (context_id): source of the type: model-reading claude-opus-5-6
+libSceSsl.sprx 0x1602; source of the name: model-reading claude-opus-5-6
+libSceSsl.sprx 0x1602; source of the doc: model-reading claude-opus-5-6
+libSceSsl.sprx 0x1602
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSsl.yaml gives 1 integer
+argument(s), within the measured floor 1 .. ceiling 1, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libSceSsl.sprx 0x1602
 .El

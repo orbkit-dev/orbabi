@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm sceKernelTitleWorkdaroundIsEnabled
-.Nd "not described"
+.Nd "Tells if one of the special settings for a program is on"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,13 +16,29 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelTitleWorkdaroundIsEnabled "void *" "int64_t" "void *"
+.Fn sceKernelTitleWorkdaroundIsEnabled "const void *settings" "int32_t index" "int32_t *is_enabled"
 .Sh DESCRIPTION
-Not described.
+Tells if one of the special settings for a program is on.
+Each setting is one bit in the 64-bit words from +0x8 of settings.
+.Bl -tag -width Ds
+.It Fa "settings"
+Settings of the program.
+.It Fa "index"
+Number of the setting, 0 to 0x7F.
+.It Fa "is_enabled"
+Receives 1 when the setting is on, or 0.
+.El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Bq Er "0x8002000E"
+settings or is_enabled is NULL.
+.It Bq Er "0x80020016"
+index is negative or more than 0x7F.
+.El
 .Sh SEE ALSO
 No page is referenced.
 .Sh HISTORY
@@ -37,7 +53,6 @@ prospero/libkernel.h links.
 .Bl -bullet
 .It
 sceKernelTitleWorkdaroundIsEnabled \(em NID GST42pfUfMc.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 the same in libkernel_sys.sprx: every fact both images measured agrees
 .It
@@ -46,12 +61,17 @@ arity floor 3 \(em the callee itself at 0x220c0.
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
+.It
 of that floor the other uses in registers give 0, and reads as an operand, a
 move alone not counted, the rest: argument 0 read at 0x220c0, 64 bits; argument
 1 read at 0x220da, 32 bits; argument 2 read at 0x220c6, 64 bits (ABI-130).
 .It
 arity ceiling 3 \(em 1 call site(s) in 1 caller image(s) of system modules,
-/system/common/lib, PS5 firmware 13.60.
+/system/common/lib, PS5 firmware 13.60, from 1 call site(s):
+libSceSystemService.sprx:fn_144d0:0x1452d.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -67,14 +87,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
+float ceiling 0 \(em 1 call site(s) in 1 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 1 call site(s) in 1 caller image(s) of system modules,
+/system/common/lib, PS5 firmware 13.60.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -84,40 +113,45 @@ the first 17 instruction(s) / 51 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, PS5 firmware 13.60.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (1 call site(s) of system
+return width held to: most callers read rax at 32 bits (1 call site(s) of system
 modules, /system/common/lib, PS5 firmware 13.60, ABI-28), and every ret the run
 reached follows a 32-bit write by the function's own code (ABI-18).
 .It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
-.It
-return method: sigprobe run of the callee: at the ret that left the function,
-who last wrote rax, eax, ax or al on the path the run took \(em an instruction
-of the function's own code and the width of the register it wrote, or nothing
-since entry, or a call or syscall whose value was passed through (see
-reproduce[])
-.It
-the class of parameter(s) 0, 2 is what callers passed, not a use in the function
-(1 call site(s) of system modules, /system/common/lib, PS5 firmware 13.60).
-.It
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-1, ABI-130,
-ABI-31, ABI-38, ABI-41, ABI-6, ABI-7.
+ABI-31, ABI-38, ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x220f0
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x220c0
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x220f0
+.It
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x220d5
+.It
+param 0 (settings): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x220c0; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x220c0; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x220c0
+.It
+param 1 (index): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x220da; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x220da; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x220da
+.It
+param 2 (is_enabled): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x220c6; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x220c6; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x220c6
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 3 integer
+argument(s), within the measured floor 3 .. ceiling 3, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x220da
 .El

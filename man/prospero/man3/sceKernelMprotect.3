@@ -22,6 +22,13 @@ Changes the access protection of the memory range of len bytes that starts at
 addr to prot.
 The function passes the three arguments to mprotect unchanged and converts a
 failure to an SCE error code.
+.Bl -tag -width Ds
+.It Fa "prot"
+New access protection, which mprotect gets unchanged.
+In Free\&BSD, 1 is PROT_READ, 2 is PROT_WRITE and 4 is PROT_EXEC.
+System libraries also pass 0x11 and 0x12; the library does not show what the bit
+0x10 means.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
@@ -128,7 +135,7 @@ param 1 (len): source of the type: model-reading claude-opus-5-5 libkernel.sprx
 .It
 param 2 (prot): source of the type: model-reading claude-opus-5-5 libkernel.sprx
 0x15034; source of the name: model-reading claude-opus-5-5 libkernel.sprx
-0x15034
+0x15034; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x15034
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 3 integer
 argument(s), within the measured no floor .. ceiling 3, which do not fix the

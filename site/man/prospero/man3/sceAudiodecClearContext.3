@@ -10,7 +10,7 @@
 Library
 .Sy "libSceAudiodec" ,
 module
-.Pa "/system/common/lib/libSceAudiodec.sprx" ,
+.Pa "/system/common/lib/libSceAudiodec.native.sprx" ,
 NID
 .Sy "6Vf9WTLDoss" .
 .Sh SYNOPSIS
@@ -26,17 +26,19 @@ The function waits for the audio job manager to finish.
 Handle from sceAudiodecCreateDecoder.
 .El
 .Sh RETURN VALUES
-The return value is 32 bits wide.
-0, or a negative error code.
-For the type 1, an error of sceAjmBatchStartBuffer or sceAjmBatchWait comes back
+0 on success, or a negative error code.
+For the type 1, an error of a function of the audio job manager comes back
 unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
 .It Bq Er "SCE_AUDIODEC_ERROR_INVALID_HANDLE"
 handle is not the handle of a decoder.
 .It Bq Er "SCE_AUDIODEC_ERROR_API_FAIL"
-A job of the audio job manager failed.
-For the type 1 it means only that the result of the job is an error.
+A function or a job of the audio job manager failed.
+For the type 1 only when the job failed.
+.It Bq Er "SCE_AUDIODEC_ERROR_ACP_CRASHED"
+The coprocessor for audio crashed: a function of the audio job manager gave
+SCE_AJM_ERROR_INTERNAL_ACP_CRASHED or SCE_AJM_ERROR_INTERNAL_ACP_RESTART.
 .El
 .Sh SEE ALSO
 No page is referenced.
@@ -52,53 +54,50 @@ prospero/libSceAudiodec.h links.
 .It
 sceAudiodecClearContext \(em NID 6Vf9WTLDoss.
 .It
-arity floor 1 \(em the callee itself at 0x560, on the path its planted values
-select.
+arity floor 1 \(em the callee itself at 0xa90.
 .It
 floor method: sigprobe run of the callee: the highest integer argument register
 seen in use, plus one (see reproduce[])
 .It
-floor assumes: the run that established it planted the values named in
-`planted`, so it followed the path the function takes for them; a register it
-never reached is silence and not absence, and the overridden register itself is
-seen only where an instruction read it as an operand (ABI-130), and is otherwise
-implied by position
+floor assumes: the run followed one path through the function, so a register it
+never reached is silence and not absence.
+Nothing about a kernel or a caller is assumed
 .It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
 present AND all eight of xmm0..xmm7 spilled distinctly by movaps/vmovaps within
-the first 49 instruction(s) / 170 byte(s) of the function.
+the first 3 instruction(s) / 14 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
-.It
-return width held to: no caller read rax, and every ret the run reached follows
-a 32-bit write by the function's own code (ABI-18).
 .It
 not established \(em ceiling: 1 call site(s) examined, 0 reached, and none
 counted: a later call must be reached in both import-return modes and agree
 (decision-7)
 .It
-image libSceAudiodec.sprx, firmware 13.60, sha256 e59da53527f0.... ABI-30,
+image libSceAudiodec.native.sprx, firmware 13.60, sha256 30002741259e.... ABI-1,
 ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libSceAudiodec.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x56d
+source of the returns: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0x98c
 .It
-source of the doc: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x595
+source of the doc: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0xa90
 .It
-source of the returns_doc: model-reading claude-opus-5-6 libSceAudiodec.sprx
-0x5fe
+source of the returns_doc: model-reading claude-opus-5-6
+libSceAudiodec.native.sprx 0xa99
 .It
-source of the errors: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x13c0
+source of the errors: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0xa99
 .It
 param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x566; source of the name: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x566; source of the doc: model-reading claude-opus-5-6
-libSceAudiodec.sprx 0x566
+libSceAudiodec.native.sprx 0xa90; source of the name: model-reading
+claude-opus-5-6 libSceAudiodec.native.sprx 0xa90; source of the doc:
+model-reading claude-opus-5-6 libSceAudiodec.native.sprx 0xa90
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceAudiodec.yaml gives 1 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the
@@ -106,7 +105,8 @@ number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.
 .It
-source of the arity: model-reading claude-opus-5-6 libSceAudiodec.sprx 0x566
+source of the arity: model-reading claude-opus-5-6 libSceAudiodec.native.sprx
+0xa90
 .It
 No float or stack argument: this follows from the parameter list chosen with the
 arity, every parameter an integer or a pointer with a sourced type, not from a

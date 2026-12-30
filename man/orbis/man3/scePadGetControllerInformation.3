@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libScePad.h
 .Ft "int32_t"
-.Fn scePadGetControllerInformation "int32_t handle" "void *information"
+.Fn scePadGetControllerInformation "int32_t handle" "ScePadControllerInformation *information"
 .Sh DESCRIPTION
 Reads the information about the device of a pad.
 When no device is connected, or when the pad cannot use the device, the function
@@ -27,9 +27,9 @@ Handle of an open pad.
 .It Fa "information"
 Receives the information, 0x1c bytes. +0xb is the connection count as a byte.
 +0xc is 1 when a device is connected, else 0. +0x10 is the device class as a
-32-bit number, for a process with SDK 2.00 or newer. +0 holds a 32-bit
-floating-point number, +4 and +6 hold 16-bit numbers, and +8, +9 and +0xa hold
-bytes.
+32-bit number, or -1 for a device of another class, for a process with SDK 2.00
+or newer. +0 holds a 32-bit floating-point number, +4 and +6 hold 16-bit
+numbers, and +8, +9 and +0xa hold bytes.
 The code does not show their meaning.
 The function clears the other bytes.
 .El
@@ -142,8 +142,8 @@ libScePad.sprx 0x36e1; source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0x36e1; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0x36e1
 .It
-param 1 (information): source of the type: model-reading claude-opus-5-6
-libScePad.sprx 0x36d5; source of the name: model-reading claude-opus-5-6
+param 1 (information): source of the name: model-reading claude-opus-5-6
+libScePad.sprx 0x36d5; source of the type: model-reading claude-opus-5-6
 libScePad.sprx 0x36d5; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0x36d5
 .It

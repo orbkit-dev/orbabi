@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceNetCtlInit
-.Nd "not described"
+.Nd "Prepares the library for use and connects it to the network control service"
 .Sh LIBRARY
 Library
 .Sy "libSceNetCtl" ,
@@ -18,9 +18,15 @@ NID
 .Ft "int32_t"
 .Fn sceNetCtlInit "void"
 .Sh DESCRIPTION
-Not described.
+Prepares the library for use and connects it to the network control service.
+When the IPMI client already exists, the function does nothing more, also when
+an earlier call failed after it created the client.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+0 or more on success.
+After an earlier call that failed, 0 or more does not show that the service is
+connected.
+A negative error code on failure.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -38,10 +44,10 @@ links.
 .Bl -bullet
 .It
 sceNetCtlInit \(em NID gky0+oaNM4k.
-DECLARED FROM MEASUREMENT ALONE (decision-14).
 .It
 arity ceiling 0 \(em 2 call site(s) in 2 caller image(s) of system modules,
-/system/common/lib, firmware 11.00.
+/system/common/lib, firmware 11.00, from 2 call site(s):
+libSceOrbisCompat.sprx:fn_13630:0x1365c, libSceRudp.sprx:fn_2670:0x2686.
 .It
 ceiling method: the caller run to each call site in both import-return modes,
 and the argument registers read at the call: 1 + the highest position not
@@ -57,14 +63,23 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float arguments: none \(em ceiling 0, 1 call site(s) in 1 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
+float ceiling 0 \(em 1 call site(s) in 1 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
 .It
 float ceiling method: the caller run to each call site in both import-return
 modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
 clobber marker an earlier emulated call left there (decision-7, applied to the
 vector registers). A later call counts only when both modes reach it and agree;
 the ceiling is the lowest such site's
+.It
+stack ceiling 0 \(em 2 call site(s) in 2 caller image(s) of system modules,
+/system/common/lib, firmware 11.00.
+.It
+stack ceiling method: the caller run to each call site in both import-return
+modes, and the eightbytes above rsp at the call that the caller's own code wrote
+since its previous call, pushes included: 1 + the highest.
+A later call counts only when both modes reach it and agree; the ceiling is the
+lowest such site's
 .It
 variadic: no.
 .It
@@ -74,30 +89,36 @@ the first 64 instruction(s) / 935 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-stack arguments: none \(em ceiling 0, 2 call site(s) in 2 caller image(s) of
-system modules, /system/common/lib, firmware 11.00.
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
-returns int32_t: most callers read rax at 32 bits (3 call site(s) of system
+return width held to: most callers read rax at 32 bits (3 call site(s) of system
 modules, /system/common/lib, firmware 11.00, ABI-28).
 .It
-return method: each caller run to its call site, the call emulated, and the
-caller's own code followed to its first use of rax: a read (its width, whether
-sign- or zero-extended, whether as an address), a write before any read, a
-return with it unread, or another call first.
-Counted over the call sites reached
+not established \(em arity: the run returned without a use of any integer
+argument register, so nothing was established in either direction: arity
+unknown, which is a result, and not arity zero
+.It
+not established \(em end: the run did not return: it ended fault at 0x1abf.
+Nothing past that point was reached, so every absence below is also bounded by
+where the run stopped
 .It
 image libSceNetCtl.sprx, firmware 11.00, sha256 8b918e5049a5.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No names entry: the parameters are unnamed, and their types are a
-convention over the measurement, not Sony's. void * where a use showed a
-pointer, int64_t where a use showed an integer, which passes the whole register
-whatever width the function reads.
-The return type's signedness is not measured.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libSceNetCtl.yaml.
+Nothing here measures a name or a return type.
+.It
+source of the returns: model-reading claude-opus-5-6 libSceNetCtl.sprx 0x1a9d
+.It
+source of the doc: model-reading claude-opus-5-6 libSceNetCtl.sprx 0x1a9d
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libSceNetCtl.sprx
+0x1a9d
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libSceNetCtl.yaml gives 0 integer
+argument(s), within the measured no floor .. ceiling 0, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libSceNetCtl.sprx 0x1a10
 .El
