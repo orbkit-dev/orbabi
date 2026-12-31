@@ -52,45 +52,6 @@ orbis/libSceMsgDialog.h links.
 .It
 sceMsgDialogInitialize \(em NID lDqxaY1UbEo.
 .It
-arity ceiling 0 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libSceMsgDialog/), from 1 call site(s):
-eboot.bin:fn_1c241d0:0x1c241e5.
-.It
-ceiling method: the caller run to each call site in both import-return modes,
-and the argument registers read at the call: 1 + the highest position not
-holding the clobber marker an earlier emulated call left (decision-7). A later
-call counts only when both modes reach it and agree; the ceiling is the lowest
-such site's
-.It
-ceiling assumes: each caller was compiled against Sony's prototype and
-type-checked against it, so a register it provably did not set since an earlier
-call is no argument.
-Warning: An untouched register proves only that the caller did not set it; that
-assumption is the whole of the ceiling.
-It bounds the integer register arguments only: a seventh argument would go on
-the stack, which nothing here reads
-.It
-float ceiling 0 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libSceMsgDialog/).
-.It
-float ceiling method: the caller run to each call site in both import-return
-modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
-clobber marker an earlier emulated call left there (decision-7, applied to the
-vector registers). A later call counts only when both modes reach it and agree;
-the ceiling is the lowest such site's
-.It
-stack ceiling 0 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libSceMsgDialog/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -99,10 +60,8 @@ the first 46 instruction(s) / 156 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: most callers read rax at 32 bits (1 call site(s) of retail
-title CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libSceMsgDialog/), ABI-28), and every ret the
-run reached follows a 32-bit write by the function's own code (ABI-18).
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
 .It
 not established \(em arity: the run returned without a use of any integer
 argument register, so nothing was established in either direction: arity
@@ -111,8 +70,7 @@ unknown, which is a result, and not arity zero
 not established \(em ceiling: no call site in the caller corpus (system modules,
 /system/common/lib, firmware 11.00): nothing bounds the arity from above
 .It
-image libSceMsgDialog.sprx, firmware 11.00, sha256 3547ef449250.... ABI-31,
-ABI-38, ABI-6, ABI-7.
+image libSceMsgDialog.sprx, firmware 11.00, sha256 3547ef449250.... ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceMsgDialog.yaml.
@@ -128,10 +86,14 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceMsgDialog.sprx
 source of the errors: model-reading claude-opus-5-6 libSceMsgDialog.sprx 0x617
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceMsgDialog.yaml gives 0 integer
-argument(s), within the measured no floor .. ceiling 0, which do not fix the
+argument(s), within the measured no floor .. no ceiling, which do not fix the
 number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.
 .It
 source of the arity: model-reading claude-opus-5-6 libSceMsgDialog.sprx 0x5b7
+.It
+No float or stack argument: this follows from the argument count chosen, 0, a
+person's reading that the function takes no argument, not from a measurement
+(orbatlas decision-15).
 .El

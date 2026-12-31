@@ -114,9 +114,8 @@ the first 12 instruction(s) / 32 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: the callers whose use of rax is summed up did not read it,
-1 call site(s) of another corpus did, and every ret the run reached follows a
-32-bit write by the function's own code (ABI-18).
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-130,
 ABI-31, ABI-38, ABI-6, ABI-7.

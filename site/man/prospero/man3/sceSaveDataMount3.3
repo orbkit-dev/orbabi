@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSaveData_native.h
 .Ft "int32_t"
-.Fn sceSaveDataMount3 "const void *mount_param" "void *mount_result"
+.Fn sceSaveDataMount3 "const void *mount_param" "SceSaveDataMountResult *mount_result"
 .Sh DESCRIPTION
 Mounts save data.
 When there is not enough free space, the library keeps the number of missing
@@ -39,8 +39,8 @@ for an SDK before 5.00, 0 or 0xffffffffffffffff for SDK 5.00 to before 12.00,
 and 0xffffffffffffffff or 0xfffffffffffffffe for SDK 12.00 or later.
 The 0x20 bytes at +0x2c must be 0.
 .It Fa "mount_result"
-Receives the result, 0x40 bytes: the mount point at +0x0 and a 32-bit status at
-+0x1c.
+Receives the result, 0x40 bytes: the mount point at +0x0 and a 32-bit status, 0
+or 1, at +0x1c.
 The 32-bit value at +0x18 and the bytes from +0x20 to +0x3b must be 0 before the
 call.
 .El
@@ -146,10 +146,10 @@ libSceSaveData.native.sprx 0x278b4; source of the name: model-reading
 claude-opus-5-6 libSceSaveData.native.sprx 0x278b4; source of the doc:
 model-reading claude-opus-5-6 libSceSaveData.native.sprx 0x278b4
 .It
-param 1 (mount_result): source of the type: model-reading claude-opus-5-6
-libSceSaveData.native.sprx 0x278b7; source of the name: model-reading
+param 1 (mount_result): source of the name: model-reading claude-opus-5-6
+libSceSaveData.native.sprx 0x278b7; source of the type: model-reading
 claude-opus-5-6 libSceSaveData.native.sprx 0x278b7; source of the doc:
-model-reading claude-opus-5-6 libSceSaveData.native.sprx 0x278b7
+model-reading claude-opus-5-6 libSceSaveData.native.sprx 0x279ee
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSaveData_native.yaml gives 2
 integer argument(s), within the measured no floor .. no ceiling, which do not

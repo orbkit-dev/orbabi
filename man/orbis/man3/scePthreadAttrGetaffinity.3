@@ -69,9 +69,8 @@ the first 30 instruction(s) / 91 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: the callers whose use of rax is summed up did not read it,
-1 call site(s) of another corpus did, and every ret the run reached follows a
-32-bit write by the function's own code (ABI-18).
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
 .It
 not established \(em ceiling: 8 call site(s) examined, 6 reached, and none
 counted: a later call must be reached in both import-return modes and agree

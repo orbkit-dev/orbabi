@@ -28,7 +28,6 @@ Must be NULL.
 The function does not check it when the library is initialized already.
 .El
 .Sh RETURN VALUES
-The return value is 32 bits wide.
 0 on success.
 A negative SCE error code on failure.
 The function converts the errors of the library and of the server.
@@ -62,16 +61,6 @@ floor assumes: the run followed one path through the function, so a register it
 never reached is silence and not absence.
 Nothing about a kernel or a caller is assumed
 .It
-stack ceiling 3 \(em 2 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libSceSaveData/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -80,10 +69,6 @@ the first 34 instruction(s) / 114 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: most callers read rax at 32 bits (3 call site(s) of retail
-title CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libSceSaveData/), ABI-28).
-.It
 not established \(em ceiling: no call site in the caller corpus (system modules,
 /system/common/lib, firmware 11.00): nothing bounds the arity from above
 .It
@@ -91,8 +76,7 @@ not established \(em end: the run did not return: it ended exception at 0x328c4.
 Nothing past that point was reached, so every absence below is also bounded by
 where the run stopped
 .It
-image libSceSaveData.sprx, firmware 11.00, sha256 20214bc23776.... ABI-1,
-ABI-31, ABI-6.
+image libSceSaveData.sprx, firmware 11.00, sha256 20214bc23776.... ABI-1, ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceSaveData.yaml.

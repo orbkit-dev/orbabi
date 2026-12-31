@@ -166,16 +166,6 @@ assumption is the whole of the ceiling.
 It bounds the integer register arguments only: a seventh argument would go on
 the stack, which nothing here reads
 .It
-float ceiling 0 \(em 2 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libkernel/).
-.It
-float ceiling method: the caller run to each call site in both import-return
-modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
-clobber marker an earlier emulated call left there (decision-7, applied to the
-vector registers). A later call counts only when both modes reach it and agree;
-the ceiling is the lowest such site's
-.It
 stack ceiling 1 \(em 2 call site(s) in 2 caller image(s) of system modules,
 /system/common/lib, firmware 11.00.
 .It
@@ -218,7 +208,7 @@ Nothing past that point was reached, so every absence below is also bounded by
 where the run stopped
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-125, ABI-144,
-ABI-31, ABI-38, ABI-5, ABI-6, ABI-7, ABI-71.
+ABI-31, ABI-5, ABI-6, ABI-7, ABI-71.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libkernel.yaml.
@@ -247,8 +237,8 @@ the measurement.
 .It
 source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x139a4
 .It
-No stack argument: this follows from the parameter list chosen with the arity,
-every parameter an integer or a pointer with a sourced type, not from a
+No float or stack argument: this follows from the parameter list chosen with the
+arity, every parameter an integer or a pointer with a sourced type, not from a
 measurement (orbatlas decision-15).
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its

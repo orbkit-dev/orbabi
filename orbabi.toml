@@ -5,7 +5,7 @@ format = 1
 
 [orbdata]
 source = "https://github.com/orbkit-dev/orbdata"
-commit = "0f28f5595e849e7745d0f90f058e220adcf8c084"
+commit = "a9fb8bd45529e9cea528190995e94ff84b0da244"
 
 [orbatlas]
 source = "https://github.com/orbkit-dev/orbatlas"

@@ -49,35 +49,6 @@ MARKED READY in names/libkernel.yaml: a person judged this entry finished
 (ABI-104). A judgement, not a measurement: every fact below still says what it
 rests on.
 .It
-arity ceiling 0 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libkernel/), from 1 call site(s):
-eboot.bin:fn_33ea50:0x33ea9f.
-.It
-ceiling method: the caller run to each call site in both import-return modes,
-and the argument registers read at the call: 1 + the highest position not
-holding the clobber marker an earlier emulated call left (decision-7). A later
-call counts only when both modes reach it and agree; the ceiling is the lowest
-such site's
-.It
-ceiling assumes: each caller was compiled against Sony's prototype and
-type-checked against it, so a register it provably did not set since an earlier
-call is no argument.
-Warning: An untouched register proves only that the caller did not set it; that
-assumption is the whole of the ceiling.
-It bounds the integer register arguments only: a seventh argument would go on
-the stack, which nothing here reads
-.It
-float ceiling 0 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libkernel/).
-.It
-float ceiling method: the caller run to each call site in both import-return
-modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
-clobber marker an earlier emulated call left there (decision-7, applied to the
-vector registers). A later call counts only when both modes reach it and agree;
-the ceiling is the lowest such site's
-.It
 stack ceiling 3 \(em 2 call site(s) in 2 caller image(s) of system modules,
 /system/common/lib, firmware 11.00.
 .It
@@ -130,8 +101,8 @@ not established \(em end: the run did not return: it ended exception at 0x7767.
 Nothing past that point was reached, so every absence below is also bounded by
 where the run stopped
 .It
-image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-31, ABI-38,
-ABI-5, ABI-6, ABI-7.
+image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-31, ABI-5,
+ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libkernel.yaml.
@@ -144,14 +115,14 @@ source of the doc: reading libkernel.sprx 0x170f8
 source of the returns_doc: reading libkernel.sprx 0x170f8
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 0 integer
-argument(s), within the measured no floor .. ceiling 0, which do not fix the
+argument(s), within the measured no floor .. no ceiling, which do not fix the
 number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.
 .It
 source of the arity: reading libkernel.sprx 0x16fd0
 .It
-No stack argument: this follows from the argument count chosen, 0, a person's
-reading that the function takes no argument, not from a measurement (orbatlas
-decision-15).
+No float or stack argument: this follows from the argument count chosen, 0, a
+person's reading that the function takes no argument, not from a measurement
+(orbatlas decision-15).
 .El

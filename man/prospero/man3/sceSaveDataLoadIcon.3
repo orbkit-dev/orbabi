@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSaveData_native.h
 .Ft "int32_t"
-.Fn sceSaveDataLoadIcon "const char *mount_point" "void *icon"
+.Fn sceSaveDataLoadIcon "const char *mount_point" "SceSaveDataLoadIconParam *icon"
 .Sh DESCRIPTION
 Loads the icon of mounted save data.
 .Bl -tag -width Ds
@@ -111,9 +111,9 @@ libSceSaveData.native.sprx 0x285a4; source of the name: model-reading
 claude-opus-5-6 libSceSaveData.native.sprx 0x285a4; source of the doc:
 model-reading claude-opus-5-6 libSceSaveData.native.sprx 0x285a4
 .It
-param 1 (icon): source of the type: model-reading claude-opus-5-6
-libSceSaveData.native.sprx 0x285a7; source of the name: model-reading
-claude-opus-5-6 libSceSaveData.native.sprx 0x285a7; source of the doc:
+param 1 (icon): source of the name: model-reading claude-opus-5-6
+libSceSaveData.native.sprx 0x285a7; source of the doc: model-reading
+claude-opus-5-6 libSceSaveData.native.sprx 0x285a7; source of the type:
 model-reading claude-opus-5-6 libSceSaveData.native.sprx 0x285a7
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSaveData_native.yaml gives 2

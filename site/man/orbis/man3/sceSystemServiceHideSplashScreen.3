@@ -43,16 +43,6 @@ which orbis/libSceSystemService.h links.
 .It
 sceSystemServiceHideSplashScreen \(em NID Vo5V8KAwCmk.
 .It
-stack ceiling 7 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libSceSystemService/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -76,7 +66,7 @@ planted.
 Every arm's run has the same floor, syscalls, stub calls and end.
 .It
 image libSceSystemService.sprx, firmware 11.00, sha256 54fac564c42c.... ABI-112,
-ABI-31, ABI-6.
+ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceSystemService.yaml.

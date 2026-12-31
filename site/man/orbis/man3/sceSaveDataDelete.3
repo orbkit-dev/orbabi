@@ -60,16 +60,6 @@ orbis/libSceSaveData.h links.
 .It
 sceSaveDataDelete \(em NID S1GkePI17zQ.
 .It
-stack ceiling 15 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libSceSaveData/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -90,8 +80,7 @@ unknown, which is a result, and not arity zero
 not established \(em ceiling: no call site in the caller corpus (system modules,
 /system/common/lib, firmware 11.00): nothing bounds the arity from above
 .It
-image libSceSaveData.sprx, firmware 11.00, sha256 20214bc23776.... ABI-31,
-ABI-6.
+image libSceSaveData.sprx, firmware 11.00, sha256 20214bc23776.... ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceSaveData.yaml.

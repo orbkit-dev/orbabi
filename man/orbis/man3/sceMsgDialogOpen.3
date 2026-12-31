@@ -75,45 +75,6 @@ of that floor the other uses in registers give 0, and reads as an operand, a
 move alone not counted, the rest: argument 0 read at 0x67f, 64 bits, in the copy
 the move at 0x668 made (ABI-130).
 .It
-arity ceiling 1 \(em 2 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libSceMsgDialog/), from 2 call site(s):
-eboot.bin:fn_3393170:0x339321d, eboot.bin:fn_3393270:0x339331d.
-.It
-ceiling method: the caller run to each call site in both import-return modes,
-and the argument registers read at the call: 1 + the highest position not
-holding the clobber marker an earlier emulated call left (decision-7). A later
-call counts only when both modes reach it and agree; the ceiling is the lowest
-such site's
-.It
-ceiling assumes: each caller was compiled against Sony's prototype and
-type-checked against it, so a register it provably did not set since an earlier
-call is no argument.
-Warning: An untouched register proves only that the caller did not set it; that
-assumption is the whole of the ceiling.
-It bounds the integer register arguments only: a seventh argument would go on
-the stack, which nothing here reads
-.It
-float ceiling 1 \(em 2 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libSceMsgDialog/).
-.It
-float ceiling method: the caller run to each call site in both import-return
-modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
-clobber marker an earlier emulated call left there (decision-7, applied to the
-vector registers). A later call counts only when both modes reach it and agree;
-the ceiling is the lowest such site's
-.It
-stack ceiling 1 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libSceMsgDialog/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -122,10 +83,8 @@ the first 64 instruction(s) / 855 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: most callers read rax at 32 bits (1 call site(s) of retail
-title CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libSceMsgDialog/), ABI-28), and every ret the
-run reached follows a 32-bit write by the function's own code (ABI-18).
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
 .It
 not established \(em ceiling: no call site in the caller corpus (system modules,
 /system/common/lib, firmware 11.00): nothing bounds the arity from above
@@ -138,7 +97,7 @@ value planted.
 Every arm's run has the same floor, syscalls, stub calls and end.
 .It
 image libSceMsgDialog.sprx, firmware 11.00, sha256 3547ef449250.... ABI-1,
-ABI-112, ABI-130, ABI-31, ABI-38, ABI-6, ABI-7.
+ABI-112, ABI-130, ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceMsgDialog.yaml.
@@ -159,7 +118,7 @@ libSceMsgDialog.sprx 0x696; source of the type: model-reading claude-opus-5-6
 libSceMsgDialog.sprx 0x696
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceMsgDialog.yaml gives 1 integer
-argument(s), within the measured floor 1 .. ceiling 1, which do not fix the
+argument(s), within the measured floor 1 .. no ceiling, which do not fix the
 number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.

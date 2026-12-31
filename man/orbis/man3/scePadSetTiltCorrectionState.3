@@ -56,16 +56,6 @@ orbis/libScePad.h links.
 .It
 scePadSetTiltCorrectionState \(em NID vDLMoJLde8I.
 .It
-stack ceiling 1 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libScePad/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -86,7 +76,7 @@ unknown, which is a result, and not arity zero
 not established \(em ceiling: no call site in the caller corpus (system modules,
 /system/common/lib, firmware 11.00): nothing bounds the arity from above
 .It
-image libScePad.sprx, firmware 11.00, sha256 5e6ec9d7d374.... ABI-31, ABI-6.
+image libScePad.sprx, firmware 11.00, sha256 5e6ec9d7d374.... ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libScePad.yaml.

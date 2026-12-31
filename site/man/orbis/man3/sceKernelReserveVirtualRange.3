@@ -71,45 +71,6 @@ Nothing about a kernel or a caller is assumed
 of that floor the other uses in registers give 0, and reads as an operand, a
 move alone not counted, the rest: argument 3 read at 0x1861e, 64 bits (ABI-130).
 .It
-arity ceiling 4 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libkernel/), from 1 call site(s):
-eboot.bin:fn_6d9360:0x6d93b2.
-.It
-ceiling method: the caller run to each call site in both import-return modes,
-and the argument registers read at the call: 1 + the highest position not
-holding the clobber marker an earlier emulated call left (decision-7). A later
-call counts only when both modes reach it and agree; the ceiling is the lowest
-such site's
-.It
-ceiling assumes: each caller was compiled against Sony's prototype and
-type-checked against it, so a register it provably did not set since an earlier
-call is no argument.
-Warning: An untouched register proves only that the caller did not set it; that
-assumption is the whole of the ceiling.
-It bounds the integer register arguments only: a seventh argument would go on
-the stack, which nothing here reads
-.It
-float ceiling 0 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libkernel/).
-.It
-float ceiling method: the caller run to each call site in both import-return
-modes, and xmm0-xmm7 read at the call: 1 + the highest one not holding the
-clobber marker an earlier emulated call left there (decision-7, applied to the
-vector registers). A later call counts only when both modes reach it and agree;
-the ceiling is the lowest such site's
-.It
-stack ceiling 5 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libkernel/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -118,16 +79,14 @@ the first 64 instruction(s) / 252 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: most callers read rax at 32 bits (1 call site(s) of retail
-title CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libkernel/), ABI-28), and every ret the run
-reached follows a 32-bit write by the function's own code (ABI-18).
+return width held to: no caller read rax, and every ret the run reached follows
+a 32-bit write by the function's own code (ABI-18).
 .It
 not established \(em ceiling: no call site in the caller corpus (system modules,
 /system/common/lib, firmware 11.00): nothing bounds the arity from above
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-130,
-ABI-31, ABI-38, ABI-6, ABI-7.
+ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libkernel.yaml.
@@ -158,15 +117,15 @@ libkernel.sprx 0x1861e; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x1861e
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 4 integer
-argument(s), within the measured floor 4 .. ceiling 4, which do not fix the
+argument(s), within the measured floor 4 .. no ceiling, which do not fix the
 number alone.
 The list below is declared on that choice (decision-39); the bounds above stay
 the measurement.
 .It
 source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x1861e
 .It
-No stack argument: this follows from the parameter list chosen with the arity,
-every parameter an integer or a pointer with a sourced type, not from a
+No float or stack argument: this follows from the parameter list chosen with the
+arity, every parameter an integer or a pointer with a sourced type, not from a
 measurement (orbatlas decision-15).
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: the

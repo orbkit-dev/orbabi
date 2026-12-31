@@ -4228,7 +4228,7 @@ None.
 
 ### `_sceKernelRtldSetApplicationHeapAPI`
 
-- NID `p5EcQeEeJAE`; measured: integer floor -, ceiling -; float ceiling 0; not variadic; 0 parameter class(es) shown by a use
+- NID `p5EcQeEeJAE`; measured: integer floor -, ceiling -; not variadic; 0 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: no manual page
 - FreeBSD 9 @ 4e26149e5c0c: no manual page
 
@@ -6779,12 +6779,11 @@ None.
 
 ### `sigprocmask`
 
-- NID `aPcyptbOiZs`; measured: integer floor 3, ceiling 3; float ceiling 0; not variadic; 5 parameter class(es) shown by a use
+- NID `aPcyptbOiZs`; measured: integer floor 3, ceiling -; not variadic; 2 parameter class(es) shown by a use
 - FreeBSD 11 @ 5ed7eb0d97ba: `int sigprocmask(int how, const sigset_t * restrict set, sigset_t * restrict oset)` (lib/libc/sys/sigprocmask.2:42) agrees with every fact measured
 - FreeBSD 9 @ 4e26149e5c0c: `int sigprocmask(int how, const sigset_t * restrict set, sigset_t * restrict oset)` (lib/libc/sys/sigprocmask.2:42) agrees with every fact measured
 - against FreeBSD 11 @ 5ed7eb0d97ba: as FreeBSD 11 @ 5ed7eb0d97ba (decided by: the prototype); constants: not measured
   - arg 1: const sigset_t * restrict: not decidable against FreeBSD 11 @ 5ed7eb0d97ba: struct __sigset (sys/sys/_sigset.h:51): no extent was measured, and every access lies within one member
-  - arg 2: sigset_t * restrict: not decidable against FreeBSD 11 @ 5ed7eb0d97ba: struct __sigset (sys/sys/_sigset.h:51): no extent was measured, and every access lies within one member
 
 ### `sigqueue`
 

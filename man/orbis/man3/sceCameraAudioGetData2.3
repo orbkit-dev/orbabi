@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceCamera.h
 .Ft "int32_t"
-.Fn sceCameraAudioGetData2 "void *audio_data" "int32_t is_waiting"
+.Fn sceCameraAudioGetData2 "SceCameraAudioData2 *audio_data" "int32_t is_waiting"
 .Sh DESCRIPTION
 Gets the newest sound of the camera, with one more value than
 sceCameraAudioGetData.
@@ -27,8 +27,8 @@ Receives 0x78 bytes.
 At +0x08 and +0x20 are 64-bit values of the driver.
 At +0x30, +0x40, +0x50 and +0x60 are four entries of 0x10 bytes: a 32-bit value
 of the driver at +0x00, and the address of the 16-bit samples at +0x08.
-The values at +0x70 and +0x74 are the frame rates of the two channels in the
-configuration of the device.
+The values at +0x70 and +0x74 are the frame rates of channel 1 and channel 2 in
+the configuration of the device.
 The function sets the 32-bit value at +0x10 and the 64-bit values at +0x18 and
 +0x28 to 0. It does not write +0x00 to +0x07, +0x14 to +0x17 and the 4 bytes
 after the 32-bit value of each entry.
@@ -109,10 +109,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceCamera.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceCamera.sprx 0x5d94
 .It
-param 0 (audio_data): source of the type: model-reading claude-opus-5-6
-libSceCamera.sprx 0x5cd8; source of the name: model-reading claude-opus-5-6
+param 0 (audio_data): source of the name: model-reading claude-opus-5-6
+libSceCamera.sprx 0x5cd8; source of the type: model-reading claude-opus-5-6
 libSceCamera.sprx 0x5cd8; source of the doc: model-reading claude-opus-5-6
-libSceCamera.sprx 0x5cd8
+libSceCamera.sprx 0x5e89
 .It
 param 1 (is_waiting): source of the type: model-reading claude-opus-5-6
 libSceCamera.sprx 0x5ce2; source of the name: model-reading claude-opus-5-6

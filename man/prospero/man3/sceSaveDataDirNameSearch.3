@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSaveData_native.h
 .Ft "int32_t"
-.Fn sceSaveDataDirNameSearch "const void *condition" "void *result"
+.Fn sceSaveDataDirNameSearch "const void *condition" "SceSaveDataDirNameSearchResult *result"
 .Sh DESCRIPTION
 Searches the save data directories.
 .Bl -tag -width Ds
@@ -118,9 +118,9 @@ libSceSaveData.native.sprx 0x28b44; source of the name: model-reading
 claude-opus-5-6 libSceSaveData.native.sprx 0x28b44; source of the doc:
 model-reading claude-opus-5-6 libSceSaveData.native.sprx 0x28b44
 .It
-param 1 (result): source of the type: model-reading claude-opus-5-6
-libSceSaveData.native.sprx 0x28b47; source of the name: model-reading
-claude-opus-5-6 libSceSaveData.native.sprx 0x28b47; source of the doc:
+param 1 (result): source of the name: model-reading claude-opus-5-6
+libSceSaveData.native.sprx 0x28b47; source of the doc: model-reading
+claude-opus-5-6 libSceSaveData.native.sprx 0x28b47; source of the type:
 model-reading claude-opus-5-6 libSceSaveData.native.sprx 0x28b47
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSaveData_native.yaml gives 2

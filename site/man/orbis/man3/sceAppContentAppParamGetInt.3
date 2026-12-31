@@ -58,16 +58,6 @@ orbis/libSceAppContent.h links.
 .It
 sceAppContentAppParamGetInt \(em NID 99b82IKXpH4.
 .It
-stack ceiling 9 \(em 1 call site(s) in 1 caller image(s) of retail title
-CUSA05952, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-05952/libSceAppContent/).
-.It
-stack ceiling method: the caller run to each call site in both import-return
-modes, and the eightbytes above rsp at the call that the caller's own code wrote
-since its previous call, pushes included: 1 + the highest.
-A later call counts only when both modes reach it and agree; the ceiling is the
-lowest such site's
-.It
 variadic: no.
 .It
 variadic method: prologue read with atlas-probe's disassembler: `test al,al`
@@ -91,7 +81,7 @@ value planted.
 Every arm's run has the same floor, syscalls, stub calls and end.
 .It
 image libSceAppContent.sprx, firmware 11.00, sha256 0a9524f531fe.... ABI-112,
-ABI-31, ABI-6.
+ABI-6.
 .It
 Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceAppContent.yaml.

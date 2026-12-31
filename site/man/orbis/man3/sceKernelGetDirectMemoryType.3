@@ -31,7 +31,6 @@ Receives the start of the range.
 Receives the end of the range.
 .El
 .Sh RETURN VALUES
-The return value is 32 bits wide.
 0 on success.
 A negative SCE error code on failure.
 .Sh ERRORS
@@ -114,10 +113,6 @@ floor-equals-arity catches a function that reads more or fewer registers than
 the syscall, and is not independent evidence of the arity: a caller's ceiling is
 (ABI-7). And an agreeing arity is evidence about shape, not behaviour: whether
 Sony changed what the syscall does behind the same number is not measured
-.It
-return width held to: most callers read rax at 32 bits (1 call site(s) of retail
-title CUSA03173, decrypted, eboot.bin and sce_module
-(measured/ps4/callers/cusa-03173/libkernel/), ABI-28).
 .It
 not established \(em ceiling: 1 call site(s) examined, 0 reached, and none
 counted: a later call must be reached in both import-return modes and agree
