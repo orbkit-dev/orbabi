@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSsl.h
 .Ft "int32_t"
-.Fn sceSslFreeSslCertName "int32_t context_id" "const void *name"
+.Fn sceSslFreeSslCertName "int32_t context_id" "void *name"
 .Sh DESCRIPTION
 Checks its arguments.
 On PS5 a name belongs to its certificate, so the function frees nothing.
@@ -45,7 +45,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSsl/sceSslFreeSslCertName.html#evidence-ps5, which
+abi.orbkit.dev/libSceSsl/sceSslFreeSslCertName.html#evidence-ps5, which
 prospero/libSceSsl.h links.
 .Bl -bullet
 .It
@@ -98,9 +98,9 @@ libSceSsl.sprx 0x36f3; source of the name: model-reading claude-opus-5-6
 libSceSsl.sprx 0x36f3; source of the doc: model-reading claude-opus-5-6
 libSceSsl.sprx 0x36f3
 .It
-param 1 (name): source of the type: model-reading claude-opus-5-6 libSceSsl.sprx
-0x36ea; source of the name: model-reading claude-opus-5-6 libSceSsl.sprx 0x36ea;
-source of the doc: model-reading claude-opus-5-6 libSceSsl.sprx 0x36ea
+param 1 (name): source of the name: model-reading claude-opus-5-6 libSceSsl.sprx
+0x36ea; source of the doc: model-reading claude-opus-5-6 libSceSsl.sprx 0x36ea;
+source of the type: model-reading claude-opus-5-6 libSceSsl.sprx 0x36ea
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSsl.yaml gives 2 integer
 argument(s), within the measured floor 2 .. no ceiling, which do not fix the

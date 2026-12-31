@@ -41,11 +41,11 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80433060"
+.It Er SCE_HTTP_ERROR_INVALID_URL Pq 0x80433060
 in_element is NULL.
-.It Bq Er "0x804311FE"
+.It Er SCE_HTTP_ERROR_INVALID_VALUE Pq 0x804311fe
 required_size is NULL, and out_element or pool is NULL too.
-.It Bq Er "0x80431022"
+.It Er SCE_HTTP_ERROR_OUT_OF_MEMORY Pq 0x80431022
 pool is too small.
 .El
 .Sh SEE ALSO
@@ -56,7 +56,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpUriCopy.html#evidence-ps5, which
+abi.orbkit.dev/libSceHttp/sceHttpUriCopy.html#evidence-ps5, which
 prospero/libSceHttp.h links.
 .Bl -bullet
 .It

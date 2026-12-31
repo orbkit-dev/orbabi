@@ -35,27 +35,27 @@ An error of the driver comes back unchanged.
 After an error other than 0x80290009 and 0x8029000B, the port is closed.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80290009"
+.It Er SCE_VIDEO_OUT_ERROR_RESOURCE_BUSY Pq 0x80290009
 The driver says that the port is still in use.
 The port stays open.
 For a driver of class 4, the kernel can also give this error when the function
 gives back the port context; the port is then closed.
-.It Bq Er "0x8029000B"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not the handle of an open port, or the mutex of the output
 configuration cannot be locked.
-.It Bq Er "0x802900FF"
+.It Er SCE_VIDEO_OUT_ERROR_FATAL Pq 0x802900ff
 The memory of the port cannot be unmapped, or, for a driver of class 4, the
 kernel refuses to give back the port context with EBADF.
-.It Bq Er "0x80290001"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_VALUE Pq 0x80290001
 For a driver of class 4, the kernel refuses to give back the port context with
 EPERM or EINVAL.
-.It Bq Er "0x802900FE"
+.It Er SCE_VIDEO_OUT_ERROR_UNKNOWN Pq 0x802900fe
 For a driver of class 4, the kernel refuses to give back the port context with
 an errno value that the function does not know.
-.It Bq Er "0x8029100C"
+.It Er SCE_VIDEO_OUT_ERROR_ENOMEM Pq 0x8029100c
 For a driver of class 4, the kernel refuses to give back the port context with
 ENOMEM.
-.It Bq Er "0x80290002"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS Pq 0x80290002
 For a driver of class 4, the kernel refuses to give back the port context with
 EFAULT.
 .El
@@ -69,7 +69,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutClose.html#evidence, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutClose.html#evidence, which
 orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

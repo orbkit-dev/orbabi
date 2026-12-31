@@ -26,14 +26,14 @@ is mounted.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x809F0001"
+.It Er SCE_SAVE_DATA_ERROR_NOT_INITIALIZED Pq 0x809f0001
 The library is not initialized.
-.It Bq Er "0x809F0003"
+.It Er SCE_SAVE_DATA_ERROR_BUSY Pq 0x809f0003
 The number at +0x8 of the answer about mounted save data is not 0.
-.It Bq Er "0x809F000B"
+.It Er SCE_SAVE_DATA_ERROR_INTERNAL Pq 0x809f000b
 The function cannot read the SDK version of the program, or an error has no
 conversion.
-.It Bq Er "0x809F0002"
+.It Er SCE_SAVE_DATA_ERROR_OUT_OF_MEMORY Pq 0x809f0002
 There is not enough memory.
 .El
 .Sh SEE ALSO
@@ -44,8 +44,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSaveData_native/sceSaveDataTerminate.html#evidence-ps5, which
-prospero/libSceSaveData_native.h links.
+abi.orbkit.dev/libSceSaveData_native/sceSaveDataTerminate.html#evidence-ps5,
+which prospero/libSceSaveData_native.h links.
 .Bl -bullet
 .It
 sceSaveDataTerminate \(em NID yKDy8S5yLA0.

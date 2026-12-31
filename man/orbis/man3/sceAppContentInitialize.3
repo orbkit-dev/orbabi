@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceAppContent.h
 .Ft "int32_t"
-.Fn sceAppContentInitialize "const void *init_param" "void *boot_param"
+.Fn sceAppContentInitialize "const void *init_param" "SceAppContentBootParam *boot_param"
 .Sh DESCRIPTION
 Prepares the library for use.
 The function checks the two structures and tells the application content server
@@ -58,7 +58,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAppContent/sceAppContentInitialize.html#evidence, which
+abi.orbkit.dev/libSceAppContent/sceAppContentInitialize.html#evidence, which
 orbis/libSceAppContent.h links.
 .Bl -bullet
 .It
@@ -119,10 +119,10 @@ libSceAppContent.sprx 0x1f14; source of the name: model-reading claude-opus-5-6
 libSceAppContent.sprx 0x1f14; source of the doc: model-reading claude-opus-5-6
 libSceAppContent.sprx 0x1f14
 .It
-param 1 (boot_param): source of the type: model-reading claude-opus-5-6
-libSceAppContent.sprx 0x1f14; source of the name: model-reading claude-opus-5-6
+param 1 (boot_param): source of the name: model-reading claude-opus-5-6
 libSceAppContent.sprx 0x1f14; source of the doc: model-reading claude-opus-5-6
-libSceAppContent.sprx 0x1f14
+libSceAppContent.sprx 0x1f14; source of the type: model-reading claude-opus-5-6
+libSceAppContent.sprx 0x1da7
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceAppContent.yaml gives 2 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the

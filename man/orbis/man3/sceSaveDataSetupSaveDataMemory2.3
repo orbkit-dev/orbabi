@@ -48,21 +48,21 @@ A negative SCE error code on failure.
 The function converts the errors of the library and of the server.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x809F0001"
+.It Er SCE_SAVE_DATA_ERROR_NOT_INITIALIZED Pq 0x809f0001
 The library is not initialized.
-.It Bq Er "0x809F0000"
+.It Er SCE_SAVE_DATA_ERROR_PARAMETER Pq 0x809f0000
 An argument is not valid.
-.It Bq Er "0x809F0011"
+.It Er SCE_SAVE_DATA_ERROR_INVALID_LOGIN_USER Pq 0x809f0011
 No user with this user_id is logged in.
-.It Bq Er "0x809F0017"
+.It Er SCE_SAVE_DATA_ERROR_LIMITATION_OVER Pq 0x809f0017
 The memories have more than 0x2000000 bytes together, or, for SDK 6.50 or newer,
 there are 4 memories already.
-.It Bq Er "0x809F000B"
+.It Er SCE_SAVE_DATA_ERROR_INTERNAL Pq 0x809f000b
 All 10 tries to block the suspend failed with 0x80940025.
 An internal error without a conversion also gives this code.
-.It Bq Er "0x809F0003"
+.It Er SCE_SAVE_DATA_ERROR_BUSY Pq 0x809f0003
 The memory of this user is prepared already, or the save data is mounted.
-.It Bq Er "0x809F0016"
+.It Er SCE_SAVE_DATA_ERROR_BUSY_FOR_SAVING Pq 0x809f0016
 The internal error 0x809F8602 of the save data memory.
 The code read here does not show its meaning.
 .El
@@ -76,8 +76,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSaveData/sceSaveDataSetupSaveDataMemory2.html#evidence, which
-orbis/libSceSaveData.h links.
+abi.orbkit.dev/libSceSaveData/sceSaveDataSetupSaveDataMemory2.html#evidence,
+which orbis/libSceSaveData.h links.
 .Bl -bullet
 .It
 sceSaveDataSetupSaveDataMemory2 \(em NID oQySEUfgXRA.

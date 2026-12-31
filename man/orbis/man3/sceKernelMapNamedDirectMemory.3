@@ -34,7 +34,7 @@ A negative SCE error code on failure: 0x80020016, or 0x80020000 + errno when the
 mapping or the naming fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 An argument is not valid, for example an alignment that is not 0 and is below
 0x4000, above 0x40000000 or not a power of two.
 Also when *address is null and flags has the bit 0x10, for a program built with
@@ -51,7 +51,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelMapNamedDirectMemory.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelMapNamedDirectMemory.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

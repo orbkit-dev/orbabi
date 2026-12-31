@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceKeyboard.h
 .Ft "int32_t"
-.Fn sceKeyboardGetKey2Char "int32_t handle" "int32_t layout" "uint32_t lights" "uint32_t modifiers" "uint16_t key_code" "void *character"
+.Fn sceKeyboardGetKey2Char "int32_t handle" "uint32_t layout" "uint32_t lights" "uint32_t modifiers" "uint16_t key_code" "void *character"
 .Sh DESCRIPTION
 Converts a key code to a character with a key table of the library.
 .Bl -tag -width Ds
@@ -46,14 +46,14 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80da0005"
+.It Er SCE_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 sceKeyboardInit was not called.
-.It Bq Er "0x80da0001"
+.It Er SCE_KEYBOARD_ERROR_INVALID_ARG Pq 0x80da0001
 layout is more than 1, key_code is less than 4 or more than 231, or character is
 NULL.
-.It Bq Er "0x80da0003"
+.It Er SCE_KEYBOARD_ERROR_INVALID_HANDLE Pq 0x80da0003
 handle is not an open keyboard.
-.It Bq Er "0x80da00ff"
+.It Er SCE_KEYBOARD_ERROR_FATAL Pq 0x80da00ff
 The table entry of the key has the character 0, or the list that the num lock
 state selects has no entry for the key.
 .El
@@ -65,7 +65,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardGetKey2Char.html#evidence-ps5, which
+abi.orbkit.dev/libSceKeyboard/sceKeyboardGetKey2Char.html#evidence-ps5, which
 prospero/libSceKeyboard.h links.
 .Bl -bullet
 .It
@@ -109,9 +109,9 @@ libSceKeyboard.sprx 0xe78; source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xe78; source of the doc: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xe78
 .It
-param 1 (layout): source of the type: model-reading claude-opus-5-6
-libSceKeyboard.sprx 0xe82; source of the name: model-reading claude-opus-5-6
+param 1 (layout): source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xe82; source of the doc: model-reading claude-opus-5-6
+libSceKeyboard.sprx 0xe82; source of the type: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xe82
 .It
 param 2 (lights): source of the type: model-reading claude-opus-5-6

@@ -26,10 +26,10 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8024000B"
+.It Er SCE_USBD_ERROR_NO_MEM Pq 0x8024000b
 There is no memory for the context.
 Or the function cannot make a mutex or the condition variable.
-.It Bq Er "0x802400FF"
+.It Er SCE_USBD_ERROR_FATAL Pq 0x802400ff
 The function cannot set the clock of the condition variable, or cannot make the
 pipe.
 .El
@@ -43,7 +43,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdInit.html#evidence, which orbis/libSceUsbd.h links.
+abi.orbkit.dev/libSceUsbd/sceUsbdInit.html#evidence, which orbis/libSceUsbd.h
+links.
 .Bl -bullet
 .It
 sceUsbdInit \(em NID TOhg7P6kTH4.

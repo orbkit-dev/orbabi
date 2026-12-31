@@ -30,16 +30,16 @@ When the audio service does not accept the process, its error comes back
 unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000e"
+.It Er SCE_AUDIO_OUT_ERROR_ALREADY_INIT Pq 0x8026000e
 The library is already started, or an earlier call failed: the function does not
 clear its start mark after a failure.
-.It Bq Er "0x80260010"
+.It Er SCE_AUDIO_OUT_ERROR_MEMORY Pq 0x80260010
 The function could not make the mutex or a shared memory, or a part that it
 starts reported that memory is short.
-.It Bq Er "0x80260011"
+.It Er SCE_AUDIO_OUT_ERROR_SYSTEM_RESOURCE Pq 0x80260011
 The message bus of the system did not start, or the audio service did not make
 the event flag for the mixer.
-.It Bq Er "0x80260012"
+.It Er SCE_AUDIO_OUT_ERROR_TRANS_EVENT Pq 0x80260012
 The connection to the audio service failed, or the library could not open the
 event flag for the mixer.
 .El
@@ -53,7 +53,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutInit.html#evidence, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutInit.html#evidence, which
 orbis/libSceAudioOut.h links.
 .Bl -bullet
 .It

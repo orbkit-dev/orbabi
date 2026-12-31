@@ -68,39 +68,39 @@ kernel for an error of the socket.
 The function also stores the error number for sceNetErrnoLoc.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410116"
+.It Er SCE_NET_ERROR_EINVAL Pq 0x80410116
 host_name or records is NULL, the name is empty or too long, or timeout, retry
 or flags is not valid.
-.It Bq Er "0x80410109"
+.It Er SCE_NET_ERROR_EBADF Pq 0x80410109
 resolver_id is not a valid id, or another thread deletes the resolver, or, with
 0x2000000, the id at +0x14C of records is not valid.
-.It Bq Er "0x804101DD"
+.It Er SCE_NET_ERROR_RESOLVER_EBUSY Pq 0x804101dd
 The resolver works already.
-.It Bq Er "0x80410104"
+.It Er SCE_NET_ERROR_EINTR Pq 0x80410104
 The resolver was aborted, or sceNetResolverAbort with the bit 0 of flags came
 before this call.
-.It Bq Er "0x804101E1"
+.It Er SCE_NET_ERROR_RESOLVER_ENODNS Pq 0x804101e1
 There is no DNS server of the wanted kind, or, without 0x100000 and 0x200000, no
 interface has a suitable IPv6 address.
-.It Bq Er "0x804101E2"
+.It Er SCE_NET_ERROR_RESOLVER_ETIMEDOUT Pq 0x804101e2
 No server answered within the time limit.
-.It Bq Er "0x804101E4"
+.It Er SCE_NET_ERROR_RESOLVER_EFORMAT Pq 0x804101e4
 The server reports a wrong format of the query.
-.It Bq Er "0x804101E5"
+.It Er SCE_NET_ERROR_RESOLVER_ESERVERFAILURE Pq 0x804101e5
 The server reports a failure.
-.It Bq Er "0x804101E6"
+.It Er SCE_NET_ERROR_RESOLVER_ENOHOST Pq 0x804101e6
 The name does not exist.
-.It Bq Er "0x804101E7"
+.It Er SCE_NET_ERROR_RESOLVER_ENOTIMPLEMENTED Pq 0x804101e7
 The server does not support the query.
-.It Bq Er "0x804101E8"
+.It Er SCE_NET_ERROR_RESOLVER_ESERVERREFUSED Pq 0x804101e8
 The server refuses the query.
-.It Bq Er "0x804101E9"
+.It Er SCE_NET_ERROR_RESOLVER_ENORECORD Pq 0x804101e9
 The answer has no entry of the right kind.
-.It Bq Er "0x804101DF"
+.It Er SCE_NET_ERROR_RESOLVER_EPACKET Pq 0x804101df
 The answer of the server is not valid.
-.It Bq Er "0x804101DE"
+.It Er SCE_NET_ERROR_RESOLVER_ENOSPACE Pq 0x804101de
 A packet does not fit into the buffer, or the answer is cut short.
 .El
 .Sh SEE ALSO
@@ -113,7 +113,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetResolverStartNtoaMultipleRecordsEx.html#evidence,
+abi.orbkit.dev/libSceNet/sceNetResolverStartNtoaMultipleRecordsEx.html#evidence,
 which orbis/libSceNet.h links.
 .Bl -bullet
 .It

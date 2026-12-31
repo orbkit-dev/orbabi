@@ -29,7 +29,7 @@ On failure it returns 0x80020000 | errno.
 A negative SCE error code on failure: 0x80020000 + errno.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020009"
+.It Er SCE_KERNEL_ERROR_EBADF Pq 0x80020009
 device is greater than 1, or the library could not open the notification device.
 .El
 .Sh SEE ALSO
@@ -43,7 +43,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelSendNotificationRequest.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelSendNotificationRequest.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

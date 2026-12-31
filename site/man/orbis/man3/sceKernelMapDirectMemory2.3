@@ -47,10 +47,10 @@ A negative SCE error code on failure: 0x80020016, 0x8002002D, or 0x80020000 +
 the error number when the mapping fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 flags has a bit of 0x1f000000, or alignment is below 0x4000 and not 0, above
 0x40000000 or not a power of two.
-.It Bq Er "0x8002002D"
+.It Er SCE_KERNEL_ERROR_EOPNOTSUPP Pq 0x8002002d
 The memory configuration of the process does not support this function.
 .El
 .Sh SEE ALSO
@@ -64,7 +64,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelMapDirectMemory2.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelMapDirectMemory2.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

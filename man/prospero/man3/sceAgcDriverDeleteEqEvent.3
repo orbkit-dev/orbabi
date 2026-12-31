@@ -34,9 +34,9 @@ When kevent fails, its errno value as an SCE error code.
 Values that are not in the list are possible.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020009"
+.It Er SCE_KERNEL_ERROR_EBADF Pq 0x80020009
 kevent fails with EBADF: eq is not a valid event queue.
-.It Bq Er "0x80020002"
+.It Er SCE_KERNEL_ERROR_ENOENT Pq 0x80020002
 kevent fails with ENOENT: the event queue does not have this event.
 .El
 .Sh SEE ALSO
@@ -47,8 +47,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAgcDriver/sceAgcDriverDeleteEqEvent.html#evidence-ps5, which
-prospero/libSceAgcDriver.h links.
+abi.orbkit.dev/libSceAgcDriver/sceAgcDriverDeleteEqEvent.html#evidence-ps5,
+which prospero/libSceAgcDriver.h links.
 .Bl -bullet
 .It
 sceAgcDriverDeleteEqEvent \(em NID DL2RXaXOy88.

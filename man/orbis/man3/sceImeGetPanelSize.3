@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceImeGetPanelSize
-.Nd "not described"
+.Nd "Gives the size of the IME panel for the parameters"
 .Sh LIBRARY
 Library
 .Sy "libSceIme" ,
@@ -16,15 +16,36 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceIme.h
 .Ft "int32_t"
-.Fn sceImeGetPanelSize
+.Fn sceImeGetPanelSize "const SceImeParam *param" "uint32_t *width" "uint32_t *height"
 .Sh DESCRIPTION
-Not described.
-.Pp
-The arguments are not known.
+Gives the size of the IME panel for the parameters.
+The IME does not need to be open.
+The size is 370 x 402 for the type 4 and 793 x 408 for the other types.
+In a program made with an SDK version before 1.70 the height is 368 for the
+types 1 and 4, and for every type with the option bit 0x4.
+Both numbers are two times larger with the option bit 0x4000.
+.Bl -tag -width Ds
+.It Fa "param"
+Parameters for sceImeOpen, 0x60 bytes.
+The function reads the type at +4 and the option bits at +0x20.
+.It Fa "width"
+Receives the width in pixels.
+.It Fa "height"
+Receives the height in pixels.
+.El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+0 on success.
+A negative error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Er SCE_IME_ERROR_INVALID_TYPE Pq 0x80bc0011
+The type is more than 4.
+.It Er SCE_IME_ERROR_INVALID_OPTION Pq 0x80bc0015
+An option bit is not known for the SDK version of the program.
+.It Er SCE_IME_ERROR_INVALID_ADDRESS Pq 0x80bc0031
+param, width or height is NULL.
+.El
 .Sh SEE ALSO
 No page is referenced.
 .Sh HISTORY
@@ -35,8 +56,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeGetPanelSize.html#evidence, which orbis/libSceIme.h
-links.
+abi.orbkit.dev/libSceIme/sceImeGetPanelSize.html#evidence, which
+orbis/libSceIme.h links.
 .Bl -bullet
 .It
 sceImeGetPanelSize \(em NID ziPDcIjO0Vk.
@@ -70,21 +91,38 @@ Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceIme.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: measurement returns: a 32-bit write to eax before the ret
-(ABI-18); the signedness is a choice
+source of the returns: model-reading claude-opus-5-6 libSceIme.sprx 0x19c8
 .It
-param 0 (unnamed): source of the type: measurement classes[0]: used as an
-address
+source of the returns_doc: model-reading claude-opus-5-6 libSceIme.sprx 0x19c8
 .It
-param 1 (unnamed): source of the type: measurement classes[1]: used as an
-address; 4 bytes written through it
+source of the errors: model-reading claude-opus-5-6 libSceIme.sprx 0x18b1
 .It
-param 2 (unnamed): source of the type: measurement classes[2]: used as an
-address; 4 bytes written through it
+source of the doc: model-reading claude-opus-5-6 libSceIme.sprx 0x1981
 .It
-Warning: PENDING, waiting for exact arity: names/libSceIme.yaml proposes
-sceImeGetPanelSize(void *, uint32_t *, uint32_t *), and the declaration below
-has UNSPECIFIED arguments until the measurement fixes that list.
-Missing: no integer ceiling; no float ceiling; no stack ceiling.
-Once measured, it is declared exactly with no edit to names/libSceIme.yaml.
+param 0 (param): source of the type: model-reading claude-opus-5-6
+libSceIme.sprx 0x18d4; source of the name: model-reading claude-opus-5-6
+libSceIme.sprx 0x18d4; source of the doc: model-reading claude-opus-5-6
+libSceIme.sprx 0x18d4
+.It
+param 1 (width): source of the type: model-reading claude-opus-5-6
+libSceIme.sprx 0x1981; source of the name: model-reading claude-opus-5-6
+libSceIme.sprx 0x1981; source of the doc: model-reading claude-opus-5-6
+libSceIme.sprx 0x1981
+.It
+param 2 (height): source of the type: model-reading claude-opus-5-6
+libSceIme.sprx 0x19c5; source of the name: model-reading claude-opus-5-6
+libSceIme.sprx 0x19c5; source of the doc: model-reading claude-opus-5-6
+libSceIme.sprx 0x19c5
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libSceIme.yaml gives 3 integer
+argument(s), within the measured floor 3 .. no ceiling, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libSceIme.sprx 0x18c8
+.It
+No float or stack argument: this follows from the parameter list chosen with the
+arity, every parameter an integer or a pointer with a sourced type, not from a
+measurement (orbatlas decision-15).
 .El

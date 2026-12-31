@@ -39,9 +39,9 @@ The function converts the errors of the library and of the server.
 The server can also give other errors.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x809F0001"
+.It Er SCE_SAVE_DATA_ERROR_NOT_INITIALIZED Pq 0x809f0001
 The library is not initialized.
-.It Bq Er "0x809F0000"
+.It Er SCE_SAVE_DATA_ERROR_PARAMETER Pq 0x809f0000
 mount_point is not a valid mount point, or another argument is not valid.
 .El
 .Sh SEE ALSO
@@ -54,7 +54,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSaveData/sceSaveDataSaveIcon.html#evidence, which
+abi.orbkit.dev/libSceSaveData/sceSaveDataSaveIcon.html#evidence, which
 orbis/libSceSaveData.h links.
 .Bl -bullet
 .It

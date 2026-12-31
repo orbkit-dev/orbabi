@@ -39,11 +39,11 @@ A negative error code on failure.
 The result of the request to the system comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80B8000D"
+.It Er SCE_COMMON_DIALOG_ERROR_ARG_NULL Pq 0x80b8000d
 parameters is NULL.
-.It Bq Er "0x80B8000A"
+.It Er SCE_COMMON_DIALOG_ERROR_PARAM_INVALID Pq 0x80b8000a
 A value of the parameters is not valid.
-.It Bq Er "0x80B80003"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_INITIALIZED Pq 0x80b80003
 sceMsgDialogInitialize was not called.
 .El
 .Sh SEE ALSO
@@ -56,7 +56,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMsgDialog/sceMsgDialogOpen.html#evidence, which
+abi.orbkit.dev/libSceMsgDialog/sceMsgDialogOpen.html#evidence, which
 orbis/libSceMsgDialog.h links.
 .Bl -bullet
 .It

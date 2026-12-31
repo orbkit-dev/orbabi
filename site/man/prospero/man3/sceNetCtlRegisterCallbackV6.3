@@ -36,11 +36,11 @@ A negative error code on failure: an SCE error code of the library, or the error
 of the mutex lock.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80412101"
+.It Er SCE_NET_CTL_ERROR_NOT_INITIALIZED Pq 0x80412101
 The library is not initialized.
-.It Bq Er "0x80412107"
+.It Er SCE_NET_CTL_ERROR_INVALID_ADDR Pq 0x80412107
 callback or callback_id is NULL.
-.It Bq Er "0x80412103"
+.It Er SCE_NET_CTL_ERROR_CALLBACK_MAX Pq 0x80412103
 All 8 entries are in use.
 .El
 .Sh SEE ALSO
@@ -51,7 +51,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNetCtl/sceNetCtlRegisterCallbackV6.html#evidence-ps5, which
+abi.orbkit.dev/libSceNetCtl/sceNetCtlRegisterCallbackV6.html#evidence-ps5, which
 prospero/libSceNetCtl.h links.
 .Bl -bullet
 .It

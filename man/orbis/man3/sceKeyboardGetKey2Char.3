@@ -47,13 +47,13 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80DA0001"
+.It Er SCE_DBG_KEYBOARD_ERROR_INVALID_ARG Pq 0x80da0001
 character is NULL, layout is above 1, or key_code is not from 4 to 0xe7.
-.It Bq Er "0x80DA0003"
+.It Er SCE_DBG_KEYBOARD_ERROR_INVALID_HANDLE Pq 0x80da0003
 handle is not an open keyboard.
-.It Bq Er "0x80DA0005"
+.It Er SCE_DBG_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 The library is not initialized. sceKeyboardInit does this.
-.It Bq Er "0x80DA00FF"
+.It Er SCE_DBG_KEYBOARD_ERROR_FATAL Pq 0x80da00ff
 The key table has the character 0 for the key, or the list that bit 0 of lights
 selects has no entry for the key.
 .El
@@ -67,7 +67,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardGetKey2Char.html#evidence, which
+abi.orbkit.dev/libSceKeyboard/sceKeyboardGetKey2Char.html#evidence, which
 orbis/libSceKeyboard.h links.
 .Bl -bullet
 .It

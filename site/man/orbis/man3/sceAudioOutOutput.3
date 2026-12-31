@@ -37,17 +37,17 @@ A negative error code on failure.
 An error of sceKernelWaitEventFlag comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000f"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not started.
-.It Bq Er "0x80260003"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT Pq 0x80260003
 handle is not a port handle: its low 8 bits are above 0x19, or the bits of
 0x3f000000 are not 0x20000000.
-.It Bq Er "0x8026000a"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT_TYPE Pq 0x8026000a
 handle has a port type that the function does not accept.
 It accepts 0 to 8, 14, 0x7d and 0x7f.
-.It Bq Er "0x80260001"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_OPENED Pq 0x80260001
 The port is not open.
-.It Bq Er "0x80260002"
+.It Er SCE_AUDIO_OUT_ERROR_BUSY Pq 0x80260002
 The port still has data, and another thread already waits for the port in
 sceAudioOutOutput or sceAudioOutOutputs, or an earlier wait for the port failed.
 .El
@@ -61,7 +61,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutOutput.html#evidence, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutOutput.html#evidence, which
 orbis/libSceAudioOut.h links.
 .Bl -bullet
 .It

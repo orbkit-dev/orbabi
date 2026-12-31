@@ -34,12 +34,12 @@ The library changes errors of the audio out2 part with a table, which can also
 give other codes of the library.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000F"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not initialized, or the audio out2 part gave an error that the
 table of the library changes to this code.
-.It Bq Er "0x80260004"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_POINTER Pq 0x80260004
 state is NULL.
-.It Bq Er "0x80260002"
+.It Er SCE_AUDIO_OUT_ERROR_BUSY Pq 0x80260002
 The audio out2 part gave an error that the table of the library changes to this
 code or does not hold.
 .El
@@ -51,7 +51,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutGetSystemState.html#evidence-ps5, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutGetSystemState.html#evidence-ps5, which
 prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It

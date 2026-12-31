@@ -35,12 +35,12 @@ Number of bytes.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240004"
+.It Er SCE_USBD_ERROR_NO_DEVICE Pq 0x80240004
 device is NULL.
-.It Bq Er "0x80240005"
+.It Er SCE_USBD_ERROR_NOT_FOUND Pq 0x80240005
 The active configuration has no such endpoint, or the library cannot read the
 descriptor of the active configuration.
-.It Bq Er "0x8024000B"
+.It Er SCE_USBD_ERROR_NO_MEM Pq 0x8024000b
 There is no memory for the descriptor.
 .El
 .Sh SEE ALSO
@@ -53,7 +53,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdGetMaxIsoPacketSize.html#evidence, which
+abi.orbkit.dev/libSceUsbd/sceUsbdGetMaxIsoPacketSize.html#evidence, which
 orbis/libSceUsbd.h links.
 .Bl -bullet
 .It

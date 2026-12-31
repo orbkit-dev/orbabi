@@ -36,16 +36,16 @@ The return value is 32 bits wide.
 A negative SCE error code on failure: 0x80020000 plus an error number.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020003"
+.It Er SCE_KERNEL_ERROR_ESRCH Pq 0x80020003
 The system does not know the thread.
-.It Bq Er "0x8002000B"
+.It Er SCE_KERNEL_ERROR_EDEADLK Pq 0x8002000b
 thread is the calling thread.
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 thread or abstime is NULL, abstime is not a correct time, or the thread is
 detached.
-.It Bq Er "0x8002002D"
+.It Er SCE_KERNEL_ERROR_EOPNOTSUPP Pq 0x8002002d
 Another thread already waits for the thread.
-.It Bq Er "0x8002003C"
+.It Er SCE_KERNEL_ERROR_ETIMEDOUT Pq 0x8002003c
 The time is over.
 .El
 .Sh SEE ALSO
@@ -63,8 +63,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadTimedjoin.html#evidence, which orbis/libkernel.h
-links.
+abi.orbkit.dev/libkernel/scePthreadTimedjoin.html#evidence, which
+orbis/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadTimedjoin \(em NID HLUSF4Oi7Pc.

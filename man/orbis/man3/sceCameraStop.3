@@ -32,11 +32,11 @@ An error of the camera driver, of the mutex functions or of
 sceMbusAcquireControlWithStateFlag comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x802E0000"
+.It Er SCE_CAMERA_ERROR_PARAM Pq 0x802e0000
 handle is not positive.
-.It Bq Er "0x802E0004"
+.It Er SCE_CAMERA_ERROR_NOT_OPEN Pq 0x802e0004
 The camera is not open.
-.It Bq Er "0x802E00FF"
+.It Er SCE_CAMERA_ERROR_FATAL Pq 0x802e00ff
 The request to the camera driver failed.
 .El
 .Sh SEE ALSO
@@ -49,8 +49,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceCamera/sceCameraStop.html#evidence, which orbis/libSceCamera.h
-links.
+abi.orbkit.dev/libSceCamera/sceCameraStop.html#evidence, which
+orbis/libSceCamera.h links.
 .Bl -bullet
 .It
 sceCameraStop \(em NID 2G2C0nmd++M.

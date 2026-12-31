@@ -36,9 +36,9 @@ An error of the driver comes back unchanged.
 An error of the mutex functions also comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80df0001"
+.It Er SCE_MOUSE_ERROR_INVALID_ARG Pq 0x80df0001
 speed is more than 8.
-.It Bq Er "0x80df0005"
+.It Er SCE_MOUSE_ERROR_NOT_INITIALIZED Pq 0x80df0005
 The library is not initialized. sceMouseInit does this.
 .El
 .Sh SEE ALSO
@@ -51,7 +51,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMouse/sceMouseSetPointerSpeed.html#evidence, which
+abi.orbkit.dev/libSceMouse/sceMouseSetPointerSpeed.html#evidence, which
 orbis/libSceMouse.h links.
 .Bl -bullet
 .It

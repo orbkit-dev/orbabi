@@ -16,14 +16,12 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int64_t"
-.Fn sceKernelGetProcessTime
+.Fn sceKernelGetProcessTime "void"
 .Sh DESCRIPTION
 Returns the time of clock 15 in microseconds.
 The function reads the clock with clock_gettime and drops the part of the time
 below one microsecond.
 It does not check the result of clock_gettime.
-.Pp
-The arguments are not known.
 .Sh RETURN VALUES
 The return value is 64 bits wide.
 Time in microseconds.
@@ -38,7 +36,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelGetProcessTime.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelGetProcessTime.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It
@@ -111,13 +109,21 @@ unknown, which is a result, and not arity zero
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-5 libkernel.sprx 0x154a7
 .It
 source of the doc: model-reading claude-opus-5-5 libkernel.sprx 0x15474
 .It
 source of the returns_doc: model-reading claude-opus-5-5 libkernel.sprx 0x15493
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 0 integer
+argument(s), within the measured no floor .. ceiling 0, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x15460
 .El

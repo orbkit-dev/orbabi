@@ -35,11 +35,11 @@ A negative SCE error code on failure.
 An error of the camera driver or of the mutex functions comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x802E0000"
+.It Er SCE_CAMERA_ERROR_PARAM Pq 0x802e0000
 value is NULL.
-.It Bq Er "0x802E0002"
+.It Er SCE_CAMERA_ERROR_NOT_INIT Pq 0x802e0002
 The camera is not open.
-.It Bq Er "0x802E0010"
+.It Er SCE_CAMERA_ERROR_NOT_CONNECTED Pq 0x802e0010
 The request to the camera driver failed, or the driver has no calibration data.
 The name of the code says that no camera is connected.
 .El
@@ -53,7 +53,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceCamera/sceCameraGetDeviceID.html#evidence, which
+abi.orbkit.dev/libSceCamera/sceCameraGetDeviceID.html#evidence, which
 orbis/libSceCamera.h links.
 .Bl -bullet
 .It

@@ -38,20 +38,20 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8A6C0003"
+.It Er SCE_AGC_ERROR_FORMAT_MISMATCH Pq 0x8a6c0003
 The first word of header is not the magic value 0x34333231.
-.It Bq Er "0x8A6C0004"
+.It Er SCE_AGC_ERROR_VERSION_MISMATCH Pq 0x8a6c0004
 The version of the header is not 0x18.
-.It Bq Er "0x8A6C001F"
+.It Er SCE_AGC_ERROR_CREATE_SHADER_ALREADY_CALLED Pq 0x8a6c001f
 The shader has a code address already.
-.It Bq Er "0x8A6C002F"
+.It Er SCE_AGC_ERROR_INIT_NOT_CALLED Pq 0x8a6c002f
 The library is not initialized.
-.It Bq Er "0x8A6C003D"
+.It Er SCE_AGC_ERROR_UNSUPPORTED_SHADER Pq 0x8a6c003d
 The library does not accept the shader on this console.
-.It Bq Er "0x8A6C0042"
+.It Er SCE_AGC_ERROR_DEVELOPMENT_SHADER Pq 0x8a6c0042
 Bit 31 of the word at +0x4c of the header is set, and sceAgcDriverIsPaDebug
 returns false.
-.It Bq Er "0x8A6C0005"
+.It Er SCE_AGC_ERROR_SHADER_INCOMPLETE_SH Pq 0x8a6c0005
 The shader has no program register for its type.
 .El
 .Sh SEE ALSO
@@ -62,7 +62,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAgc/sceAgcCreateShader.html#evidence-ps5, which
+abi.orbkit.dev/libSceAgc/sceAgcCreateShader.html#evidence-ps5, which
 prospero/libSceAgc.h links.
 .Bl -bullet
 .It

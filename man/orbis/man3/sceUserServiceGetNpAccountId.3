@@ -36,9 +36,9 @@ When the arguments are valid, this is the result of the request to the user
 service.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80960002"
+.It Er SCE_USER_SERVICE_ERROR_NOT_INITIALIZED Pq 0x80960002
 The library is not initialized.
-.It Bq Er "0x80960005"
+.It Er SCE_USER_SERVICE_ERROR_INVALID_ARGUMENT Pq 0x80960005
 account_id is NULL.
 .El
 .Sh SEE ALSO
@@ -51,8 +51,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUserService/sceUserServiceGetNpAccountId.html#evidence, which
-orbis/libSceUserService.h links.
+abi.orbkit.dev/libSceUserService/sceUserServiceGetNpAccountId.html#evidence,
+which orbis/libSceUserService.h links.
 .Bl -bullet
 .It
 sceUserServiceGetNpAccountId \(em NID 6dfDreosXGY.

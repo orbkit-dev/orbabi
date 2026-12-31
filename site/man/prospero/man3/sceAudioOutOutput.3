@@ -38,15 +38,15 @@ The function gives it also when the audio out2 part refuses the data.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000f"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not started.
-.It Bq Er "0x8026000a"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT_TYPE Pq 0x8026000a
 The port has the type 0x7e.
-.It Bq Er "0x80260003"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT Pq 0x80260003
 handle is not a port handle.
-.It Bq Er "0x80260001"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_OPENED Pq 0x80260001
 The port is not open, or it is closing.
-.It Bq Er "0x80260002"
+.It Er SCE_AUDIO_OUT_ERROR_BUSY Pq 0x80260002
 Another call uses the port.
 .El
 .Sh SEE ALSO
@@ -57,7 +57,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutOutput.html#evidence-ps5, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutOutput.html#evidence-ps5, which
 prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It

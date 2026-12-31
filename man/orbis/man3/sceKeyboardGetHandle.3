@@ -36,9 +36,9 @@ A negative error code on failure.
 An error of the mutex functions comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80DA0005"
+.It Er SCE_DBG_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 The library is not initialized. sceKeyboardInit does this.
-.It Bq Er "0x80DA0008"
+.It Er SCE_DBG_KEYBOARD_ERROR_NO_HANDLE Pq 0x80da0008
 No keyboard with this user, type and index is open.
 .El
 .Sh SEE ALSO
@@ -50,7 +50,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardGetHandle.html#evidence, which
+abi.orbkit.dev/libSceKeyboard/sceKeyboardGetHandle.html#evidence, which
 orbis/libSceKeyboard.h links.
 .Bl -bullet
 .It

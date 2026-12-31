@@ -32,7 +32,7 @@ The return value is 32 bits wide.
 0 on success, or an SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020003"
+.It Er SCE_KERNEL_ERROR_ESRCH Pq 0x80020003
 pthread_getschedparam failed.
 The function gives this code for each error.
 .El
@@ -47,8 +47,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadGetprio.html#evidence, which orbis/libkernel.h
-links.
+abi.orbkit.dev/libkernel/scePthreadGetprio.html#evidence, which
+orbis/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadGetprio \(em NID 1tKyG7RlMJo.

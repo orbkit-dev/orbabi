@@ -31,11 +31,11 @@ Receives two words, one for each trigger.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 state is NULL, or the pad is a VR controller.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 scePadInit was not called.
-.It Bq Er "0x80920003"
+.It Er SCE_PAD_ERROR_INVALID_HANDLE Pq 0x80920003
 handle is not an open pad.
 .El
 .Sh SEE ALSO
@@ -46,7 +46,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadGetTriggerEffectState.html#evidence-ps5, which
+abi.orbkit.dev/libScePad/scePadGetTriggerEffectState.html#evidence-ps5, which
 prospero/libScePad.h links.
 .Bl -bullet
 .It

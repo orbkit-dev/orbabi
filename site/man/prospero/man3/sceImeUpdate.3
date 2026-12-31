@@ -35,14 +35,14 @@ When a keyboard is open with this handler, the result is the one of
 sceImeKeyboardUpdate.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0002"
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
 No IME and no keyboard is open with this handler.
 A PS4 program made with an SDK version before 1.50 gets 0 when the IME is open
 with another handler.
-.It Bq Er "0x80bc00ff"
+.It Er SCE_IME_ERROR_INTERNAL Pq 0x80bc00ff
 The lock of the mutex of the library failed, or the update of the IME failed.
 Then the function does not update the keyboards.
-.It Bq Er "0x80bc0004"
+.It Er SCE_IME_ERROR_CONNECTION_FAILED Pq 0x80bc0004
 There is no connection to the server for the keyboard.
 .El
 .Sh SEE ALSO
@@ -53,8 +53,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeUpdate.html#evidence-ps5, which prospero/libSceIme.h
-links.
+abi.orbkit.dev/libSceIme/sceImeUpdate.html#evidence-ps5, which
+prospero/libSceIme.h links.
 .Bl -bullet
 .It
 sceImeUpdate \(em NID -4GCfYdNF1s.

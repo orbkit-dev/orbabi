@@ -39,9 +39,9 @@ A negative error code on failure.
 An error of the driver or of sceMbusAddHandleByDeviceId comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80DA0004"
+.It Er SCE_DBG_KEYBOARD_ERROR_ALREADY_OPENED Pq 0x80da0004
 No slot is free.
-.It Bq Er "0x80DA0005"
+.It Er SCE_DBG_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 The library is not initialized. sceKeyboardInit does this.
 .El
 .Sh SEE ALSO
@@ -54,7 +54,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardDeviceOpen.html#evidence, which
+abi.orbkit.dev/libSceKeyboard/sceKeyboardDeviceOpen.html#evidence, which
 orbis/libSceKeyboard.h links.
 .Bl -bullet
 .It

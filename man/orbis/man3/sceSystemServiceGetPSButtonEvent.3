@@ -35,7 +35,7 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80A10003"
+.It Er SCE_SYSTEM_SERVICE_ERROR_PARAMETER Pq 0x80a10003
 event or button_event is NULL, or the type of event is not 0x20000001 or
 0x20000002.
 .El
@@ -49,7 +49,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSystemService/sceSystemServiceGetPSButtonEvent.html#evidence,
+abi.orbkit.dev/libSceSystemService/sceSystemServiceGetPSButtonEvent.html#evidence,
 which orbis/libSceSystemService.h links.
 .Bl -bullet
 .It

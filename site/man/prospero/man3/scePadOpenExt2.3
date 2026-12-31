@@ -35,11 +35,11 @@ The handle on success.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 type is not 0x10 or parameter is not NULL.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 scePadInit was not called.
-.It Bq Er "0x80920004"
+.It Er SCE_PAD_ERROR_ALREADY_OPENED Pq 0x80920004
 The device is already open, or no pad slot is free.
 .El
 .Sh SEE ALSO
@@ -50,7 +50,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadOpenExt2.html#evidence-ps5, which
+abi.orbkit.dev/libScePad/scePadOpenExt2.html#evidence-ps5, which
 prospero/libScePad.h links.
 .Bl -bullet
 .It

@@ -48,27 +48,27 @@ The driver of the port has no function for this.
 The main driver gives this: attribute_index is not from 0 to 3, or the call
 needs an attribute that is already registered under this number and there is
 none.
-.It Bq Er "0x80290001"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_VALUE Pq 0x80290001
 The main driver gives this: the 12 bytes of attribute from +0x1c on are not 0,
 the driver does not allow the width or the pixel format with the tiling mode, a
 change needs more memory than the registered attribute, or the kernel refuses
 the values.
-.It Bq Er "0x80290003"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_PIXEL_FORMAT Pq 0x80290003
 The main driver gives this: it does not support the pixel format of attribute.
-.It Bq Er "0x80290004"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_PITCH Pq 0x80290004
 The main driver gives this: the pitch of attribute is not valid, for example
 smaller than the width.
-.It Bq Er "0x80290005"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_RESOLUTION Pq 0x80290005
 The main driver gives this: it does not support the width and height of
 attribute.
-.It Bq Er "0x80290007"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_TILING_MODE Pq 0x80290007
 The main driver gives this: the tiling mode of attribute is not valid.
-.It Bq Er "0x80290008"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ASPECT_RATIO Pq 0x80290008
 The main driver gives this: the aspect ratio of attribute is not 0.
-.It Bq Er "0x80290009"
+.It Er SCE_VIDEO_OUT_ERROR_RESOURCE_BUSY Pq 0x80290009
 The main driver gives this: the state of the attribute does not allow the call,
 or the kernel reports that the resource is busy.
-.It Bq Er "0x8029001A"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_OPTION Pq 0x8029001a
 The main driver gives this: it does not support the option bits at +0x18 of
 attribute.
 .El
@@ -82,7 +82,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutSubmitChangeBufferAttribute.html#evidence,
+abi.orbkit.dev/libSceVideoOut/sceVideoOutSubmitChangeBufferAttribute.html#evidence,
 which orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

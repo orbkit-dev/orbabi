@@ -16,18 +16,18 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMapNamedSystemFlexibleMemory "void **address" "size_t length" "int32_t protection" "int32_t flags" "const char *name"
+.Fn sceKernelMapNamedSystemFlexibleMemory "void **addr" "size_t len" "int32_t prot" "int32_t flags" "const char *name"
 .Sh DESCRIPTION
 Maps anonymous memory and gives the mapped range the name name.
 The function calls sceKernelMapNamedSystemFlexibleMemory2 with extra 0 and the
-same other arguments. *address is the wanted address on entry and the address of
-the mapping on success. length is a multiple of 0x4000.
+same other arguments. *addr is the wanted address on entry and the address of
+the mapping on success. len is a multiple of 0x4000.
 The function adds 0x3000 to flags and calls mmap with the descriptor -1 and the
-offset 0. When *address is null, the wanted address is 0x880000000 for a caller
+offset 0. When *addr is null, the wanted address is 0x880000000 for a caller
 whose return address lies between 0x800000000 and 0x83fffffff, and 0x200000000
 for every other caller.
 When only the naming fails, the function returns an error but the memory stays
-mapped and *address is set.
+mapped and *addr is set.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 0 on success.
@@ -35,10 +35,10 @@ A negative SCE error code on failure: 0x80020016, or 0x80020000 + errno when the
 mapping or the naming fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
-length is 0 or not a multiple of 0x4000, protection has a bit outside 0x3f3, or
-flags has a bit outside 0x488090.
-Also when *address is null, flags has bit 0x10 and the compiled SDK version is
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
+len is 0 or not a multiple of 0x4000, prot has a bit outside 0x3f3, or flags has
+a bit outside 0x488090.
+Also when *addr is null, flags has bit 0x10 and the compiled SDK version is
 0x1700000 or higher; for older programs the function prints a warning and
 removes the bit.
 .El
@@ -51,7 +51,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelMapNamedSystemFlexibleMemory.html#evidence-ps5,
+abi.orbkit.dev/libkernel/sceKernelMapNamedSystemFlexibleMemory.html#evidence-ps5,
 which prospero/libkernel.h links.
 .Bl -bullet
 .It
@@ -129,23 +129,23 @@ Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-5 libkernel.sprx 0x1925e
 .It
-source of the doc: model-reading claude-opus-5-5 libkernel.sprx 0x19276
-.It
 source of the returns_doc: model-reading claude-opus-5-5 libkernel.sprx 0x19256
 .It
-source of the errors: model-reading claude-opus-5-5 libkernel.sprx 0x19100
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x19276
 .It
-param 0 (address): source of the type: model-reading claude-opus-5-5
-libkernel.sprx 0x1923e; source of the name: model-reading claude-opus-5-5
-libkernel.sprx 0x1923e
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x19100
 .It
-param 1 (length): source of the type: model-reading claude-opus-5-5
-libkernel.sprx 0x19123; source of the name: model-reading claude-opus-5-5
-libkernel.sprx 0x19123
+param 0 (addr): source of the type: model-reading claude-opus-5-5 libkernel.sprx
+0x1923e; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x1923e
 .It
-param 2 (protection): source of the type: model-reading claude-opus-5-5
-libkernel.sprx 0x19147; source of the name: model-reading claude-opus-5-5
-libkernel.sprx 0x19147
+param 1 (len): source of the type: model-reading claude-opus-5-5 libkernel.sprx
+0x19123; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x19123
+.It
+param 2 (prot): source of the type: model-reading claude-opus-5-5 libkernel.sprx
+0x19147; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x19147
 .It
 param 3 (flags): source of the type: model-reading claude-opus-5-5
 libkernel.sprx 0x191f5; source of the name: model-reading claude-opus-5-5

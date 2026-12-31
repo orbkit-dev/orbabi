@@ -44,7 +44,7 @@ The return value is 32 bits wide.
 A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 len is 0 or not a multiple of 0x4000, prot or flags has a bit that is not
 allowed, or flags has 0x10, *addr is NULL and the SDK version of the program is
 0x1700000 or later.
@@ -60,8 +60,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelMapNamedSystemFlexibleMemory.html#evidence, which
-orbis/libkernel.h links.
+abi.orbkit.dev/libkernel/sceKernelMapNamedSystemFlexibleMemory.html#evidence,
+which orbis/libkernel.h links.
 .Bl -bullet
 .It
 sceKernelMapNamedSystemFlexibleMemory \(em NID kc+LEEIYakc.

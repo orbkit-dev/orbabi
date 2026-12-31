@@ -38,18 +38,18 @@ A negative SCE error code on failure.
 An error of the camera driver or of the mutex functions comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x802E0000"
+.It Er SCE_CAMERA_ERROR_PARAM Pq 0x802e0000
 handle is not positive, config is NULL or its size is not 0x68.
-.It Bq Er "0x802E0004"
+.It Er SCE_CAMERA_ERROR_NOT_OPEN Pq 0x802e0004
 The camera is not open.
-.It Bq Er "0x802E0007"
+.It Er SCE_CAMERA_ERROR_FORMAT_UNKNOWN Pq 0x802e0007
 The formats, resolutions or frame rates of a configuration of type 0x10 do not
 fit together.
 The function checks this only for a program with SDK 10.00 or later.
-.It Bq Er "0x802E000D"
+.It Er SCE_CAMERA_ERROR_UNKNOWN_CONFIG Pq 0x802e000d
 The type of config is not known, or it is 5 in a program with an SDK before
 4.50.
-.It Bq Er "0x802E0010"
+.It Er SCE_CAMERA_ERROR_NOT_CONNECTED Pq 0x802e0010
 A request to the camera driver failed, or the driver was not ready in 200 tries.
 The name of the code says that no camera is connected.
 .El
@@ -63,7 +63,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceCamera/sceCameraSetConfig.html#evidence, which
+abi.orbkit.dev/libSceCamera/sceCameraSetConfig.html#evidence, which
 orbis/libSceCamera.h links.
 .Bl -bullet
 .It

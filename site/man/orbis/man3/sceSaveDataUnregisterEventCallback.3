@@ -30,11 +30,11 @@ A negative SCE error code on failure.
 The function converts the errors of the library and of the server.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x809F0001"
+.It Er SCE_SAVE_DATA_ERROR_NOT_INITIALIZED Pq 0x809f0001
 The library is not initialized.
-.It Bq Er "0x809F0000"
+.It Er SCE_SAVE_DATA_ERROR_PARAMETER Pq 0x809f0000
 callback is NULL, or the library was started with sceSaveDataInitialize3.
-.It Bq Er "0x809F0015"
+.It Er SCE_SAVE_DATA_ERROR_NOT_REGIST_CALLBACK Pq 0x809f0015
 callback is not the present callback.
 .El
 .Sh SEE ALSO
@@ -47,7 +47,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSaveData/sceSaveDataUnregisterEventCallback.html#evidence,
+abi.orbkit.dev/libSceSaveData/sceSaveDataUnregisterEventCallback.html#evidence,
 which orbis/libSceSaveData.h links.
 .Bl -bullet
 .It

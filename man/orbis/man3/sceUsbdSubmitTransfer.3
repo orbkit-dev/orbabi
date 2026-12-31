@@ -32,10 +32,10 @@ Transfer from sceUsbdAllocTransfer.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 transfer is NULL, its handle is NULL, bits 4 to 6 of its endpoint address are
 not all 0, or the library finds no queue for the endpoint.
-.It Bq Er "0x80240006"
+.It Er SCE_USBD_ERROR_BUSY Pq 0x80240006
 The transfer is queued or in progress already, or it has ended and its callback
 has not run yet.
 .El
@@ -49,7 +49,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdSubmitTransfer.html#evidence, which
+abi.orbkit.dev/libSceUsbd/sceUsbdSubmitTransfer.html#evidence, which
 orbis/libSceUsbd.h links.
 .Bl -bullet
 .It

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceImeDialog.h
 .Ft "int32_t"
-.Fn sceImeDialogGetResult "uint32_t *result"
+.Fn sceImeDialogGetResult "SceImeDialogResult *result"
 .Sh DESCRIPTION
 Gets the result of the IME dialog.
 The function asks the dialog's server for the result and then for the entered
@@ -35,13 +35,13 @@ A negative SCE error code on failure, which can also come from the connection to
 the server or from the server.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80BC0031"
+.It Er SCE_IME_ERROR_INVALID_ADDRESS Pq 0x80bc0031
 result is NULL.
-.It Bq Er "0x80BC0032"
+.It Er SCE_IME_ERROR_INVALID_RESERVED Pq 0x80bc0032
 A reserved byte of result is not 0.
-.It Bq Er "0x80BC0106"
+.It Er SCE_IME_DIALOG_ERROR_NOT_FINISHED Pq 0x80bc0106
 The dialog has not finished.
-.It Bq Er "0x80BC0107"
+.It Er SCE_IME_DIALOG_ERROR_NOT_IN_USE Pq 0x80bc0107
 The dialog is not in use.
 .El
 .Sh SEE ALSO
@@ -52,7 +52,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceImeDialog/sceImeDialogGetResult.html#evidence-ps5, which
+abi.orbkit.dev/libSceImeDialog/sceImeDialogGetResult.html#evidence-ps5, which
 prospero/libSceImeDialog.h links.
 .Bl -bullet
 .It
@@ -91,10 +91,10 @@ source of the returns_doc: model-reading claude-opus-5-5 libSceImeDialog.sprx
 .It
 source of the errors: model-reading claude-opus-5-5 libSceImeDialog.sprx 0x1a36
 .It
-param 0 (result): source of the type: model-reading claude-opus-5-5
-libSceImeDialog.sprx 0x1a2f; source of the name: model-reading claude-opus-5-5
+param 0 (result): source of the name: model-reading claude-opus-5-5
 libSceImeDialog.sprx 0x1a2f; source of the doc: model-reading claude-opus-5-5
-libSceImeDialog.sprx 0x19e4
+libSceImeDialog.sprx 0x19e4; source of the type: model-reading claude-opus-5-6
+libSceImeDialog.sprx 0x42b3
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceImeDialog.yaml gives 1
 integer argument(s), within the measured no floor .. no ceiling, which do not

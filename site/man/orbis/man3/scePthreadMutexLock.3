@@ -30,13 +30,13 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 *mutex is 2, or bit 30 of the lock word of the mutex is set.
-.It Bq Er "0x8002000B"
+.It Er SCE_KERNEL_ERROR_EDEADLK Pq 0x8002000b
 The calling thread already holds the mutex, and the mutex has type 1 or 4.
-.It Bq Er "0x8002000C"
+.It Er SCE_KERNEL_ERROR_ENOMEM Pq 0x8002000c
 The function must create the mutex, and there is not enough memory.
-.It Bq Er "0x80020023"
+.It Er SCE_KERNEL_ERROR_EAGAIN Pq 0x80020023
 The calling thread holds a recursive mutex and the count is full.
 .El
 .Sh SEE ALSO
@@ -54,8 +54,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadMutexLock.html#evidence, which orbis/libkernel.h
-links.
+abi.orbkit.dev/libkernel/scePthreadMutexLock.html#evidence, which
+orbis/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadMutexLock \(em NID 9UK1vLZQft4.

@@ -33,15 +33,15 @@ A negative error code on failure.
 An error of the server comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0002"
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
 No keyboard is open.
-.It Bq Er "0x80bc0004"
+.It Er SCE_IME_ERROR_CONNECTION_FAILED Pq 0x80bc0004
 There is no connection to the server.
-.It Bq Er "0x80bc0009"
+.It Er SCE_IME_ERROR_IME_SUSPENDING Pq 0x80bc0009
 The IME server is suspended.
-.It Bq Er "0x80bc0031"
+.It Er SCE_IME_ERROR_INVALID_ADDRESS Pq 0x80bc0031
 info is NULL.
-.It Bq Er "0x80bc00ff"
+.It Er SCE_IME_ERROR_INTERNAL Pq 0x80bc00ff
 The request to the server failed.
 .El
 .Sh SEE ALSO
@@ -54,7 +54,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeKeyboardGetInfo.html#evidence, which
+abi.orbkit.dev/libSceIme/sceImeKeyboardGetInfo.html#evidence, which
 orbis/libSceIme.h links.
 .Bl -bullet
 .It

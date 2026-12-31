@@ -16,13 +16,11 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "uint32_t"
-.Fn sceKernelGetMainSocId
+.Fn sceKernelGetMainSocId "void"
 .Sh DESCRIPTION
 Returns the identifier of the main SoC.
 The function reads the kernel value hw.sce_main_socid with sysctlbyname on each
 call and clears the low 4 bits.
-.Pp
-The arguments are not known.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 The identifier with the low 4 bits set to 0. 0 when sysctlbyname fails.
@@ -37,7 +35,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelGetMainSocId.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelGetMainSocId.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It
@@ -100,13 +98,21 @@ unknown, which is a result, and not arity zero
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-5 libkernel.sprx 0x1f9d9
 .It
 source of the doc: model-reading claude-opus-5-5 libkernel.sprx 0x1f9a2
 .It
 source of the returns_doc: model-reading claude-opus-5-5 libkernel.sprx 0x1f9e1
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 0 integer
+argument(s), within the measured no floor .. ceiling 0, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x1f990
 .El

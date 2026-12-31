@@ -34,12 +34,12 @@ The function also stores the error number for sceNetErrnoLoc, but not when the
 library is not initialized.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410109"
+.It Er SCE_NET_ERROR_EBADF Pq 0x80410109
 The descriptor is not valid (error number 9), or it is not a socket (error
 number 38).
-.It Bq Er "0x80410104"
+.It Er SCE_NET_ERROR_EINTR Pq 0x80410104
 The kernel ends the call with the error number 167.
 .El
 .Sh SEE ALSO
@@ -52,7 +52,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetShutdown.html#evidence, which orbis/libSceNet.h
+abi.orbkit.dev/libSceNet/sceNetShutdown.html#evidence, which orbis/libSceNet.h
 links.
 .Bl -bullet
 .It

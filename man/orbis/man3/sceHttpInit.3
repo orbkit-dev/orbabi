@@ -38,14 +38,14 @@ The function also returns the errors of the memory functions and of
 sceNetCtlInit.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80431001"
+.It Er SCE_HTTP_ERROR_BEFORE_INIT Pq 0x80431001
 The library is not started.
-.It Bq Er "0x80431076"
+.It Er SCE_HTTP_ERROR_INSUFFICIENT_STACKSIZE Pq 0x80431076
 The calling thread has less than 0x3FD0 bytes of stack left.
 Programs for an SDK older than 1.00 do not get this check.
-.It Bq Er "0x80431022"
+.It Er SCE_HTTP_ERROR_OUT_OF_MEMORY Pq 0x80431022
 The memory of the context is too small.
-.It Bq Er "0x80431104"
+.It Er SCE_HTTP_ERROR_OUT_OF_SIZE Pq 0x80431104
 No context is free.
 The library has 128 contexts, and it does not test the one that it gave out
 last.
@@ -61,7 +61,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpInit.html#evidence, which orbis/libSceHttp.h links.
+abi.orbkit.dev/libSceHttp/sceHttpInit.html#evidence, which orbis/libSceHttp.h
+links.
 .Bl -bullet
 .It
 sceHttpInit \(em NID A9cVMUtEp4Y.

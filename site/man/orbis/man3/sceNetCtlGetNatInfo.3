@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceNetCtl.h
 .Ft "int32_t"
-.Fn sceNetCtlGetNatInfo "void *nat_info"
+.Fn sceNetCtlGetNatInfo "SceNetCtlNatInfo *nat_info"
 .Sh DESCRIPTION
 Gets information about the NAT of the network connection.
 .Bl -tag -width Ds
@@ -31,11 +31,11 @@ A negative error code on failure: an SCE error code of the library, of the
 server or of the IPMI call, or the error of the mutex lock.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80412101"
+.It Er SCE_NET_CTL_ERROR_NOT_INITIALIZED Pq 0x80412101
 The library is not initialized.
-.It Bq Er "0x80412107"
+.It Er SCE_NET_CTL_ERROR_INVALID_ADDR Pq 0x80412107
 nat_info is NULL.
-.It Bq Er "0x80412111"
+.It Er SCE_NET_CTL_ERROR_INVALID_SIZE Pq 0x80412111
 The first word of nat_info is not 16.
 .El
 .Sh SEE ALSO
@@ -48,7 +48,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNetCtl/sceNetCtlGetNatInfo.html#evidence, which
+abi.orbkit.dev/libSceNetCtl/sceNetCtlGetNatInfo.html#evidence, which
 orbis/libSceNetCtl.h links.
 .Bl -bullet
 .It
@@ -98,10 +98,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceNetCtl.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceNetCtl.sprx 0x41d1
 .It
-param 0 (nat_info): source of the type: model-reading claude-opus-5-6
-libSceNetCtl.sprx 0x41e7; source of the name: model-reading claude-opus-5-6
+param 0 (nat_info): source of the name: model-reading claude-opus-5-6
 libSceNetCtl.sprx 0x41e7; source of the doc: model-reading claude-opus-5-6
-libSceNetCtl.sprx 0x41e7
+libSceNetCtl.sprx 0x41e7; source of the type: model-reading claude-opus-5-6
+libSceNetCtl.sprx 0x41cd
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceNetCtl.yaml gives 1 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the

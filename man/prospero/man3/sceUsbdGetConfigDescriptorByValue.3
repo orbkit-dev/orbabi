@@ -34,12 +34,12 @@ Free it with sceUsbdFreeConfigDescriptor.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 device or config is NULL.
-.It Bq Er "0x80240005"
+.It Er SCE_USBD_ERROR_NOT_FOUND Pq 0x80240005
 No configuration of the device has this value, or the library cannot read a
 descriptor.
-.It Bq Er "0x8024000B"
+.It Er SCE_USBD_ERROR_NO_MEM Pq 0x8024000b
 There is no memory for the descriptor.
 .El
 .Sh SEE ALSO
@@ -50,8 +50,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdGetConfigDescriptorByValue.html#evidence-ps5, which
-prospero/libSceUsbd.h links.
+abi.orbkit.dev/libSceUsbd/sceUsbdGetConfigDescriptorByValue.html#evidence-ps5,
+which prospero/libSceUsbd.h links.
 .Bl -bullet
 .It
 sceUsbdGetConfigDescriptorByValue \(em NID GQsAVJuy8gM.

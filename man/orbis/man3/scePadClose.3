@@ -33,9 +33,9 @@ When sceMbusRemoveHandle fails, the function returns its error, and else the
 result of the pad driver.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920003"
+.It Er SCE_PAD_ERROR_INVALID_HANDLE Pq 0x80920003
 handle is not an open pad.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library is not initialized. scePadInit does this.
 .El
 .Sh SEE ALSO
@@ -48,7 +48,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadClose.html#evidence, which orbis/libScePad.h links.
+abi.orbkit.dev/libScePad/scePadClose.html#evidence, which orbis/libScePad.h
+links.
 .Bl -bullet
 .It
 scePadClose \(em NID 6ncge5+l5Qs.

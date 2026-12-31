@@ -33,12 +33,12 @@ The return value is 32 bits wide.
 A negative error code on failure, also an error of the thread functions.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80431001"
+.It Er SCE_HTTP_ERROR_BEFORE_INIT Pq 0x80431001
 The library is not started.
-.It Bq Er "0x80431076"
+.It Er SCE_HTTP_ERROR_INSUFFICIENT_STACKSIZE Pq 0x80431076
 The calling thread has less than 0x3FD0 bytes of stack left.
 Programs for an SDK older than 1.00 do not get this check.
-.It Bq Er "0x80431100"
+.It Er SCE_HTTP_ERROR_INVALID_ID Pq 0x80431100
 context_id is not a valid id.
 .El
 .Sh SEE ALSO
@@ -49,7 +49,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpSetCookieMaxNum.html#evidence-ps5, which
+abi.orbkit.dev/libSceHttp/sceHttpSetCookieMaxNum.html#evidence-ps5, which
 prospero/libSceHttp.h links.
 .Bl -bullet
 .It

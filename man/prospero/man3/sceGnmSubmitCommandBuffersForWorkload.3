@@ -48,13 +48,13 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80D11000"
+.It Er SCE_GNM_ERROR_SUBMISSION_FAILED_INVALID_ARGUMENT Pq 0x80d11000
 dcb_gpu_addrs or dcb_sizes_in_bytes is NULL, ccb_gpu_addrs is NULL but
 ccb_sizes_in_bytes is not, a DCB size is 0, or a size is larger than 0x3FFFFC
 bytes.
-.It Bq Er "0x80D11001"
+.It Er SCE_GNM_ERROR_SUBMISSION_NOT_ENOUGH_RESOURCES Pq 0x80d11001
 count is larger than 0x7FFFFFFF.
-.It Bq Er "0x80D110FF"
+.It Er SCE_GNM_ERROR_SUBMISSION_FAILED_INTERNAL_ERROR Pq 0x80d110ff
 The graphics driver did not accept the command buffers.
 .El
 .Sh SEE ALSO
@@ -67,7 +67,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceGnmDriver/sceGnmSubmitCommandBuffersForWorkload.html#evidence-ps5,
+abi.orbkit.dev/libSceGnmDriver/sceGnmSubmitCommandBuffersForWorkload.html#evidence-ps5,
 which prospero/libSceGnmDriver.h links.
 .Bl -bullet
 .It

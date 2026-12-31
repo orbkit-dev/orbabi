@@ -34,9 +34,9 @@ The return value is 32 bits wide.
 A negative SCE error code on failure: 0x80020000 plus an error number.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020003"
+.It Er SCE_KERNEL_ERROR_ESRCH Pq 0x80020003
 The system does not know the thread, or the thread has already ended.
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 thread, policy or param is NULL.
 .El
 .Sh SEE ALSO
@@ -54,7 +54,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadGetschedparam.html#evidence, which
+abi.orbkit.dev/libkernel/scePthreadGetschedparam.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

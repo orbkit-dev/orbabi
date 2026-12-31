@@ -34,20 +34,20 @@ The library changes errors of the audio out2 part with a table, which can also
 give other codes of the library.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000F"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not started, or the audio out2 part gave an error that the table
 of the library changes to this code.
-.It Bq Er "0x80260003"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT Pq 0x80260003
 handle is not a port handle.
 For a PS4 process, also when the type of the port is not 4.
-.It Bq Er "0x8026000A"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT_TYPE Pq 0x8026000a
 The type of the port is not 4, in a process that is not a PS4 process.
-.It Bq Er "0x80260001"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_OPENED Pq 0x80260001
 The port is not open, or the bit 0x40 of its flags at +0x103a is set.
 In a PS4 process, also when the port number of handle is not valid for its type.
-.It Bq Er "0x80260014"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_MIXLEVEL Pq 0x80260014
 level is above 0x8000.
-.It Bq Er "0x80260002"
+.It Er SCE_AUDIO_OUT_ERROR_BUSY Pq 0x80260002
 The audio out2 part gave an error that the table of the library changes to this
 code or does not hold.
 .El
@@ -59,8 +59,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutSetMixLevelPadSpk.html#evidence-ps5, which
-prospero/libSceAudioOut.h links.
+abi.orbkit.dev/libSceAudioOut/sceAudioOutSetMixLevelPadSpk.html#evidence-ps5,
+which prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It
 sceAudioOutSetMixLevelPadSpk \(em NID wVwPU50pS1c.

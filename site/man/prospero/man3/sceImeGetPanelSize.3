@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceIme.h
 .Ft "int32_t"
-.Fn sceImeGetPanelSize "const void *param" "uint32_t *width" "uint32_t *height"
+.Fn sceImeGetPanelSize "const SceImeParam *param" "uint32_t *width" "uint32_t *height"
 .Sh DESCRIPTION
 Calculates the size of the IME panel for the parameters.
 The IME does not need to be open.
@@ -37,11 +37,11 @@ Receives the height in pixels.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0011"
+.It Er SCE_IME_ERROR_INVALID_TYPE Pq 0x80bc0011
 The type is more than 4.
-.It Bq Er "0x80bc0015"
+.It Er SCE_IME_ERROR_INVALID_OPTION Pq 0x80bc0015
 An option bit is not known for the SDK version of the program.
-.It Bq Er "0x80bc0031"
+.It Er SCE_IME_ERROR_INVALID_ADDRESS Pq 0x80bc0031
 param, width or height is NULL.
 .El
 .Sh SEE ALSO
@@ -52,7 +52,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeGetPanelSize.html#evidence-ps5, which
+abi.orbkit.dev/libSceIme/sceImeGetPanelSize.html#evidence-ps5, which
 prospero/libSceIme.h links.
 .Bl -bullet
 .It
@@ -101,10 +101,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceIme.sprx 0x1996
 .It
 source of the errors: model-reading claude-opus-5-6 libSceIme.sprx 0x1868
 .It
-param 0 (param): source of the type: model-reading claude-opus-5-6
-libSceIme.sprx 0x1996; source of the name: model-reading claude-opus-5-6
+param 0 (param): source of the name: model-reading claude-opus-5-6
 libSceIme.sprx 0x1996; source of the doc: model-reading claude-opus-5-6
-libSceIme.sprx 0x1996
+libSceIme.sprx 0x1996; source of the type: model-reading claude-opus-5-6
+libSceIme.sprx 0x1873
 .It
 param 1 (width): source of the type: model-reading claude-opus-5-6
 libSceIme.sprx 0x1996; source of the name: model-reading claude-opus-5-6

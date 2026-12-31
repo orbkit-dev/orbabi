@@ -40,11 +40,11 @@ parts.
 The function also stores the error number for sceNetErrnoLoc.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410116"
+.It Er SCE_NET_ERROR_EINVAL Pq 0x80410116
 connection is NULL or flags is not 0.
-.It Bq Er "0x8041013F"
+.It Er SCE_NET_ERROR_ENAMETOOLONG Pq 0x8041013f
 name is longer than 31 characters.
 .El
 .Sh SEE ALSO
@@ -55,7 +55,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetResolverConnectCreate.html#evidence-ps5, which
+abi.orbkit.dev/libSceNet/sceNetResolverConnectCreate.html#evidence-ps5, which
 prospero/libSceNet.h links.
 .Bl -bullet
 .It

@@ -30,9 +30,9 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80da0005"
+.It Er SCE_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 /dev/hid is not open. sceKeyboardInit opens it.
-.It Bq Er "0x80da0001"
+.It Er SCE_KEYBOARD_ERROR_INVALID_ARG Pq 0x80da0001
 focus is 0.
 .El
 .Sh SEE ALSO
@@ -43,8 +43,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardSetProcessFocus.html#evidence-ps5, which
-prospero/libSceKeyboard.h links.
+abi.orbkit.dev/libSceKeyboard/sceKeyboardSetProcessFocus.html#evidence-ps5,
+which prospero/libSceKeyboard.h links.
 .Bl -bullet
 .It
 sceKeyboardSetProcessFocus \(em NID jqRcNtZmLuE.

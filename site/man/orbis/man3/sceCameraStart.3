@@ -38,14 +38,14 @@ sceMbusAcquireControlWithStateFlag comes back unchanged.
 It is -1 when the write to the driver before the start fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x802E0000"
+.It Er SCE_CAMERA_ERROR_PARAM Pq 0x802e0000
 handle is not positive, parameter is NULL or its size is not 0x18.
-.It Bq Er "0x802E0004"
+.It Er SCE_CAMERA_ERROR_NOT_OPEN Pq 0x802e0004
 The camera is not open.
-.It Bq Er "0x802E0007"
+.It Er SCE_CAMERA_ERROR_FORMAT_UNKNOWN Pq 0x802e0007
 A format level is above 0xF, or both are 0. The function checks this only for a
 program with SDK 2.50 or later.
-.It Bq Er "0x802E00FF"
+.It Er SCE_CAMERA_ERROR_FATAL Pq 0x802e00ff
 The driver was not ready in 200 tries, or the request that starts the frames
 failed.
 .El
@@ -59,8 +59,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceCamera/sceCameraStart.html#evidence, which orbis/libSceCamera.h
-links.
+abi.orbkit.dev/libSceCamera/sceCameraStart.html#evidence, which
+orbis/libSceCamera.h links.
 .Bl -bullet
 .It
 sceCameraStart \(em NID 9EpRYMy7rHU.

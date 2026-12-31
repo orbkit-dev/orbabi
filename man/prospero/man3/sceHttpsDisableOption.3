@@ -35,16 +35,16 @@ A negative error code on failure, also an error of the thread functions that
 check the stack.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80431001"
+.It Er SCE_HTTP_ERROR_BEFORE_INIT Pq 0x80431001
 The library is not started, or the context of the id is not active.
-.It Bq Er "0x80431076"
+.It Er SCE_HTTP_ERROR_INSUFFICIENT_STACKSIZE Pq 0x80431076
 The calling thread has less than 0x3FD0 bytes of stack left.
 Programs for an SDK older than 1.00 do not get this check.
-.It Bq Er "0x804311fe"
+.It Er SCE_HTTP_ERROR_INVALID_VALUE Pq 0x804311fe
 flags has a bit that is not in 0x20FF.
-.It Bq Er "0x80431100"
+.It Er SCE_HTTP_ERROR_INVALID_ID Pq 0x80431100
 id is not a valid id.
-.It Bq Er "0x8043506b"
+.It Er SCE_HTTPS_ERROR_PROHIBITED Pq 0x8043506b
 flags has a bit of 0x25, and the process must not turn these options off: it has
 the authority bit 62, or it has the bit 60 or 61 and the call comes from a
 system module.
@@ -58,7 +58,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpsDisableOption.html#evidence-ps5, which
+abi.orbkit.dev/libSceHttp/sceHttpsDisableOption.html#evidence-ps5, which
 prospero/libSceHttp.h links.
 .Bl -bullet
 .It

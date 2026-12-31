@@ -25,14 +25,14 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0002"
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
 The IME is not open.
-.It Bq Er "0x80bc0009"
+.It Er SCE_IME_ERROR_IME_SUSPENDING Pq 0x80bc0009
 The IME server is suspended.
-.It Bq Er "0x80bc0033"
+.It Er SCE_IME_ERROR_INVALID_TIMING Pq 0x80bc0033
 Bit 1 of the value at +0x40 of the extended parameters of sceImeOpen is set, in
 a program made with SDK version 4.50 or later.
-.It Bq Er "0x80bc00ff"
+.It Er SCE_IME_ERROR_INTERNAL Pq 0x80bc00ff
 The lock of the mutex of the library failed, or the server gave an error.
 .El
 .Sh SEE ALSO
@@ -45,7 +45,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeDisableController.html#evidence, which
+abi.orbkit.dev/libSceIme/sceImeDisableController.html#evidence, which
 orbis/libSceIme.h links.
 .Bl -bullet
 .It

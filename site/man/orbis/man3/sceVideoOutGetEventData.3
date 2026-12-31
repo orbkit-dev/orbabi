@@ -33,9 +33,9 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80290002"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS Pq 0x80290002
 event or data is NULL.
-.It Bq Er "0x8029000D"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_EVENT Pq 0x8029000d
 event is not a video output event.
 .El
 .Sh SEE ALSO
@@ -48,7 +48,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutGetEventData.html#evidence, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutGetEventData.html#evidence, which
 orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

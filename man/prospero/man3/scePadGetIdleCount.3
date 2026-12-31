@@ -15,7 +15,7 @@ NID
 .Sy "kiA9bZhbnAg" .
 .Sh SYNOPSIS
 .In prospero/libScePad.h
-.Ft "uint32_t"
+.Ft "uint64_t"
 .Fn scePadGetIdleCount "uint32_t handle"
 .Sh DESCRIPTION
 Reads the idle count of a pad from the pad driver.
@@ -26,8 +26,7 @@ The pad to ask about.
 The function does not check it.
 .El
 .Sh RETURN VALUES
-The return value is 32 bits wide.
-The low 32 bits of the idle count, or 0 when /dev/hid is not open.
+The idle count, or 0 when the pad driver is not open.
 The unit is not known.
 .Sh ERRORS
 The errors are not known.
@@ -39,7 +38,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadGetIdleCount.html#evidence-ps5, which
+abi.orbkit.dev/libScePad/scePadGetIdleCount.html#evidence-ps5, which
 prospero/libScePad.h links.
 .Bl -bullet
 .It
@@ -53,8 +52,10 @@ the first 32 instruction(s) / 108 byte(s) of the function.
 Warning: The naive form \(em an %al test plus any movaps \(em calls creat and
 nanosleep variadic and is not this rule
 .It
-return width held to: no caller read rax, and every ret the run reached follows
-a 32-bit write by the function's own code (ABI-18).
+return uint64_t, 64 bits, by a reading of the code; the measured write of rax is
+32 bits wide and does not support it: no caller read rax, and every ret the run
+reached follows a 32-bit write by the function's own code (ABI-18). no measured
+caller reads it.
 .It
 not established \(em arity: the run returned without a use of any integer
 argument register, so nothing was established in either direction: arity
@@ -69,11 +70,11 @@ Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libScePad.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libScePad.sprx 0xe383
-.It
 source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0xe378
 .It
-source of the returns_doc: model-reading claude-opus-5-6 libScePad.sprx 0xe383
+source of the returns: model-reading claude-opus-5-6 libScePad.sprx 0xe37d
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libScePad.sprx 0xe37d
 .It
 param 0 (handle): source of the type: model-reading claude-opus-5-6
 libScePad.sprx 0xe340; source of the name: model-reading claude-opus-5-6

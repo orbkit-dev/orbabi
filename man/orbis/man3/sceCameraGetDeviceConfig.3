@@ -33,9 +33,9 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x802E0000"
+.It Er SCE_CAMERA_ERROR_PARAM Pq 0x802e0000
 handle is not positive, config is NULL or its size is not 0x68.
-.It Bq Er "0x802E0004"
+.It Er SCE_CAMERA_ERROR_NOT_OPEN Pq 0x802e0004
 The camera is not open.
 .El
 .Sh SEE ALSO
@@ -48,7 +48,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceCamera/sceCameraGetDeviceConfig.html#evidence, which
+abi.orbkit.dev/libSceCamera/sceCameraGetDeviceConfig.html#evidence, which
 orbis/libSceCamera.h links.
 .Bl -bullet
 .It

@@ -31,11 +31,11 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000f"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not started.
-.It Bq Er "0x80260201"
+.It Er SCE_AUDIO_OUT_ERROR_MASTERING_INVALID_API_PARAM Pq 0x80260201
 flags is not 0.
-.It Bq Er "0x80260200"
+.It Er SCE_AUDIO_OUT_ERROR_MASTERING_FATAL Pq 0x80260200
 Another failure, for example when there is no memory for the parameters.
 .El
 .Sh SEE ALSO
@@ -46,7 +46,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutMasteringInit.html#evidence-ps5, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutMasteringInit.html#evidence-ps5, which
 prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It

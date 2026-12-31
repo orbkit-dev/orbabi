@@ -41,7 +41,7 @@ When value is more than 0x7FFFFFFF, sem_init fails and the result is 0x8001FFFF:
 0x80020000 + the return value -1, not errno.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 flags is not 0.
 .El
 .Sh SEE ALSO
@@ -55,8 +55,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadSemInit.html#evidence, which orbis/libkernel.h
-links.
+abi.orbkit.dev/libkernel/scePthreadSemInit.html#evidence, which
+orbis/libkernel.h links.
 .Bl -bullet
 .It
 scePthreadSemInit \(em NID GEnUkDZoUwY.

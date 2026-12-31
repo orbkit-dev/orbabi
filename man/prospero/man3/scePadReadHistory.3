@@ -39,11 +39,11 @@ The number of entries on success.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 count is not 0x960.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The device /dev/hid is not open.
-.It Bq Er "0x809200ff"
+.It Er SCE_PAD_ERROR_FATAL Pq 0x809200ff
 The function cannot allocate memory.
 .El
 .Sh SEE ALSO
@@ -54,7 +54,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadReadHistory.html#evidence-ps5, which
+abi.orbkit.dev/libScePad/scePadReadHistory.html#evidence-ps5, which
 prospero/libScePad.h links.
 .Bl -bullet
 .It

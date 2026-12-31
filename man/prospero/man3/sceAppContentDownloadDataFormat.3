@@ -29,11 +29,11 @@ The function sends all 16 bytes.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80D90001"
+.It Er SCE_APP_CONTENT_ERROR_NOT_INITIALIZED Pq 0x80d90001
 The library is not initialized.
-.It Bq Er "0x80D90002"
+.It Er SCE_APP_CONTENT_ERROR_PARAMETER Pq 0x80d90002
 mount_point is NULL.
-.It Bq Er "0x80D9000A"
+.It Er SCE_APP_CONTENT_ERROR_INTERNAL Pq 0x80d9000a
 The server gave an error that the library does not pass on.
 .El
 .Sh SEE ALSO
@@ -44,7 +44,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAppContent/sceAppContentDownloadDataFormat.html#evidence-ps5,
+abi.orbkit.dev/libSceAppContent/sceAppContentDownloadDataFormat.html#evidence-ps5,
 which prospero/libSceAppContent.h links.
 .Bl -bullet
 .It

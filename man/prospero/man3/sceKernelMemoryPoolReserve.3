@@ -16,12 +16,12 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMemoryPoolReserve "void *addr" "size_t length" "uint64_t alignment" "uint32_t flags" "void **out"
+.Fn sceKernelMemoryPoolReserve "void *address" "size_t length" "uint64_t alignment" "int32_t flags" "void **result_address"
 .Sh DESCRIPTION
 Reserves an address range for the memory pool of the process.
 The function maps the device of the pool with mmap.
 .Bl -tag -width Ds
-.It Fa "addr"
+.It Fa "address"
 Address for the range, given to mmap.
 .It Fa "length"
 Size of the range in bytes.
@@ -30,7 +30,7 @@ Size of the range in bytes.
 .It Fa "flags"
 Flags for mmap: 0, 0x10 (MAP_FIXED), 0x80 or both.
 The code does not show what 0x80 does.
-.It Fa "out"
+.It Fa "result_address"
 Receives the address of the range.
 .El
 .Sh RETURN VALUES
@@ -39,7 +39,7 @@ On failure it returns 0x80020000 | errno.
 A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 alignment is not allowed, or flags has another bit.
 .El
 .Sh SEE ALSO
@@ -51,7 +51,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelMemoryPoolReserve.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelMemoryPoolReserve.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It
@@ -118,9 +118,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x1aa43
 .It
 source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x1a9d3
 .It
-param 0 (addr): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x1aa0b; source of the name: model-reading claude-opus-5-6 libkernel.sprx
-0x1aa0b; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x1aa0b
+param 0 (address): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x1aa0b; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x1aa0b; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x1aa0b
 .It
 param 1 (length): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x1aa0e; source of the name: model-reading claude-opus-5-6
@@ -132,14 +133,15 @@ libkernel.sprx 0x1a9e6; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x1a9e6; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x1a9e6
 .It
-param 3 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x1a9d9; source of the name: model-reading claude-opus-5-6
+param 3 (flags): source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x1a9d9; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x1a9d9; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x1a9d9
 .It
-param 4 (out): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x1aa27; source of the name: model-reading claude-opus-5-6 libkernel.sprx
-0x1aa27; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x1aa27
+param 4 (result_address): source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x1aa27; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x1aa27; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x1aa27
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 5 integer
 argument(s), within the measured floor 4 .. no ceiling, which do not fix the

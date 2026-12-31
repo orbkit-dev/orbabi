@@ -44,7 +44,7 @@ A negative error code on failure.
 An error of sceAppMessagingTryGetEventFlag comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80A10004"
+.It Er SCE_SYSTEM_SERVICE_ERROR_NO_EVENT Pq 0x80a10004
 No event waits, the message could not be read, or the function dropped the
 message.
 It drops a message with an unknown type.
@@ -61,8 +61,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSystemService/sceSystemServiceReceiveEvent.html#evidence, which
-orbis/libSceSystemService.h links.
+abi.orbkit.dev/libSceSystemService/sceSystemServiceReceiveEvent.html#evidence,
+which orbis/libSceSystemService.h links.
 .Bl -bullet
 .It
 sceSystemServiceReceiveEvent \(em NID 656LMQSrg6U.

@@ -31,7 +31,7 @@ The return value is 32 bits wide.
 0 on success, or 0x80020016.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 sdk_version is NULL, the system call fails, or the program has no correct
 process parameters.
 .El
@@ -46,7 +46,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelGetCompiledSdkVersion.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelGetCompiledSdkVersion.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

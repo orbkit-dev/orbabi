@@ -32,15 +32,15 @@ An error of the request comes back unchanged.
 The function does not report the result that the server gives.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0002"
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
 The IME is not open.
-.It Bq Er "0x80bc0030"
+.It Er SCE_IME_ERROR_INVALID_PARAM Pq 0x80bc0030
 index is not in the list, or the list is empty.
-.It Bq Er "0x80bc0033"
+.It Er SCE_IME_ERROR_INVALID_TIMING Pq 0x80bc0033
 There is no candidate list at this time.
-.It Bq Er "0x80bc00ff"
+.It Er SCE_IME_ERROR_INTERNAL Pq 0x80bc00ff
 The lock of the mutex of the library failed.
-.It Bq Er "0x80bc0009"
+.It Er SCE_IME_ERROR_IME_SUSPENDING Pq 0x80bc0009
 The IME server is suspended.
 .El
 .Sh SEE ALSO
@@ -53,7 +53,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeSetCandidateIndex.html#evidence, which
+abi.orbkit.dev/libSceIme/sceImeSetCandidateIndex.html#evidence, which
 orbis/libSceIme.h links.
 .Bl -bullet
 .It

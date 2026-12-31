@@ -16,13 +16,16 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceIme.h
 .Ft "int32_t"
-.Fn sceImeGetPanelPositionAndForm "void *position_and_form"
+.Fn sceImeGetPanelPositionAndForm "SceImePanelPositionAndForm *position_and_form"
 .Sh DESCRIPTION
 Gets the position and the form of the panel of the open IME.
 .Bl -tag -width Ds
 .It Fa "position_and_form"
-Structure of 0x1c bytes that receives the information.
-The form of the panel is a 32-bit value at +0.
+Structure of 0x1c bytes that receives the information: the horizontal and the
+vertical position of the panel as float at +4 and +8. Without the option bit
+0x4000 of sceImeOpen, the library divides the position and the two 32-bit
+numbers at +0x14 and +0x18 by 2, rounded down.
+The code of the library does not show the other values.
 .El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
@@ -31,13 +34,13 @@ A negative error code on failure.
 An error of the server comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0002"
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
 The IME is not open.
-.It Bq Er "0x80bc0009"
+.It Er SCE_IME_ERROR_IME_SUSPENDING Pq 0x80bc0009
 The IME server is suspended.
-.It Bq Er "0x80bc0031"
+.It Er SCE_IME_ERROR_INVALID_ADDRESS Pq 0x80bc0031
 position_and_form is NULL.
-.It Bq Er "0x80bc00ff"
+.It Er SCE_IME_ERROR_INTERNAL Pq 0x80bc00ff
 The lock of the mutex of the library failed.
 .El
 .Sh SEE ALSO
@@ -50,7 +53,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeGetPanelPositionAndForm.html#evidence, which
+abi.orbkit.dev/libSceIme/sceImeGetPanelPositionAndForm.html#evidence, which
 orbis/libSceIme.h links.
 .Bl -bullet
 .It
@@ -88,10 +91,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceIme.sprx 0x1b6e
 .It
 source of the errors: model-reading claude-opus-5-6 libSceIme.sprx 0x1b4d
 .It
-param 0 (position_and_form): source of the type: model-reading claude-opus-5-6
-libSceIme.sprx 0x1b6e; source of the name: model-reading claude-opus-5-6
+param 0 (position_and_form): source of the name: model-reading claude-opus-5-6
+libSceIme.sprx 0x1b6e; source of the type: model-reading claude-opus-5-6
 libSceIme.sprx 0x1b6e; source of the doc: model-reading claude-opus-5-6
-libSceIme.sprx 0x1b6e
+libSceIme.sprx 0xe0d6
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceIme.yaml gives 1 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the

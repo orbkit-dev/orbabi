@@ -41,11 +41,11 @@ A negative SCE error code on failure.
 An error of sceKernelStopUnloadModule comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x805A1000"
+.It Er SCE_SYSMODULE_ERROR_INVALID_VALUE Pq 0x805a1000
 The low 31 bits of id are 0, or id is not in the module table.
-.It Bq Er "0x805A1001"
+.It Er SCE_SYSMODULE_ERROR_UNLOADED Pq 0x805a1001
 A module of the list is not loaded.
-.It Bq Er "0x805A10FF"
+.It Er SCE_SYSMODULE_ERROR_FATAL Pq 0x805a10ff
 The function cannot lock the mutex of the library, or the table entry of the
 module has no list of modules.
 .El
@@ -57,7 +57,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSysmodule/sceSysmoduleUnloadModuleInternal.html#evidence-ps5,
+abi.orbkit.dev/libSceSysmodule/sceSysmoduleUnloadModuleInternal.html#evidence-ps5,
 which prospero/libSceSysmodule.h links.
 .Bl -bullet
 .It

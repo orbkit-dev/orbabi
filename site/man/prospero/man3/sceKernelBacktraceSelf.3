@@ -38,7 +38,7 @@ The number of frames on the stack, also those that do not fit in frames. 0 when
 flags has the bit 2. 0x80020016 when an argument is not valid.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 frames is NULL and size is not 0, or frames is not NULL and size is less than
 16.
 .El
@@ -51,7 +51,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelBacktraceSelf.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelBacktraceSelf.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It

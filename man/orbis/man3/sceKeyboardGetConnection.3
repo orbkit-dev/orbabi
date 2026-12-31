@@ -32,11 +32,11 @@ A negative error code on failure.
 An error of the driver comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80DA0001"
+.It Er SCE_DBG_KEYBOARD_ERROR_INVALID_ARG Pq 0x80da0001
 is_connected is NULL.
-.It Bq Er "0x80DA0003"
+.It Er SCE_DBG_KEYBOARD_ERROR_INVALID_HANDLE Pq 0x80da0003
 handle is not an open keyboard.
-.It Bq Er "0x80DA0005"
+.It Er SCE_DBG_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 The library is not initialized. sceKeyboardInit does this.
 .El
 .Sh SEE ALSO
@@ -49,7 +49,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardGetConnection.html#evidence, which
+abi.orbkit.dev/libSceKeyboard/sceKeyboardGetConnection.html#evidence, which
 orbis/libSceKeyboard.h links.
 .Bl -bullet
 .It

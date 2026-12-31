@@ -37,11 +37,11 @@ Handle of the keyboard on success.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80da0005"
+.It Er SCE_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 sceKeyboardInit was not called.
-.It Bq Er "0x80da0001"
+.It Er SCE_KEYBOARD_ERROR_INVALID_ARG Pq 0x80da0001
 type is more than 0.
-.It Bq Er "0x80da0004"
+.It Er SCE_KEYBOARD_ERROR_ALREADY_OPENED Pq 0x80da0004
 The same user, type and index are already open, or there is no free slot.
 .El
 .Sh SEE ALSO
@@ -52,7 +52,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardOpen.html#evidence-ps5, which
+abi.orbkit.dev/libSceKeyboard/sceKeyboardOpen.html#evidence-ps5, which
 prospero/libSceKeyboard.h links.
 .Bl -bullet
 .It

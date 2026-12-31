@@ -40,10 +40,10 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x805A10FF"
+.It Er SCE_SYSMODULE_ERROR_FATAL Pq 0x805a10ff
 The function cannot lock the mutex of the library, the table entry of the module
 has no list of modules, or the load count of a module is at its maximum.
-.It Bq Er "0x805A1000"
+.It Er SCE_SYSMODULE_ERROR_INVALID_VALUE Pq 0x805a1000
 id is not valid or is not in the module table, the process must not load this
 module, or a module that cannot be loaded at the same time is loaded.
 .El
@@ -55,7 +55,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSysmodule/sceSysmoduleLoadModuleInternal.html#evidence-ps5,
+abi.orbkit.dev/libSceSysmodule/sceSysmoduleLoadModuleInternal.html#evidence-ps5,
 which prospero/libSceSysmodule.h links.
 .Bl -bullet
 .It

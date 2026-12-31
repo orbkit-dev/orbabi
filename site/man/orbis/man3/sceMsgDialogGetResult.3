@@ -35,18 +35,18 @@ The return value is 32 bits wide.
 The value at +4 of the result: 0 or 1. A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80B8000D"
+.It Er SCE_COMMON_DIALOG_ERROR_ARG_NULL Pq 0x80b8000d
 result is NULL.
-.It Bq Er "0x80B8000A"
+.It Er SCE_COMMON_DIALOG_ERROR_PARAM_INVALID Pq 0x80b8000a
 The 0x20 bytes from +0xc of result are not all 0.
-.It Bq Er "0x80B80003"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_INITIALIZED Pq 0x80b80003
 sceMsgDialogInitialize was not called.
-.It Bq Er "0x80B80005"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_FINISHED Pq 0x80b80005
 The dialog is not finished.
-.It Bq Er "0x80B8000E"
+.It Er SCE_COMMON_DIALOG_ERROR_UNEXPECTED_FATAL Pq 0x80b8000e
 The client of the dialog has no shared data.
 The function also writes this error to +4 of result.
-.It Bq Er "0x80B80007"
+.It Er SCE_COMMON_DIALOG_ERROR_RESULT_NONE Pq 0x80b80007
 The dialog gave no result.
 The function also writes this error to +4 of result.
 .El
@@ -60,7 +60,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMsgDialog/sceMsgDialogGetResult.html#evidence, which
+abi.orbkit.dev/libSceMsgDialog/sceMsgDialogGetResult.html#evidence, which
 orbis/libSceMsgDialog.h links.
 .Bl -bullet
 .It

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceVideoOut.h
 .Ft "int32_t"
-.Fn sceVideoOutGetEventId "struct kevent *event"
+.Fn sceVideoOutGetEventId "const struct kevent *event"
 .Sh DESCRIPTION
 Gets the kind of a video output event.
 The function converts the upper 16 bits of the field ident with a table, so that
@@ -32,9 +32,9 @@ The kind of the event: 0, 1, 2, 8, 10, 12, 14, 15 or 16.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80290002"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS Pq 0x80290002
 event is NULL.
-.It Bq Er "0x8029000D"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_EVENT Pq 0x8029000d
 event is not a video output event, or the table does not have its number.
 .El
 .Sh SEE ALSO
@@ -45,7 +45,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutGetEventId.html#evidence-ps5, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutGetEventId.html#evidence-ps5, which
 prospero/libSceVideoOut.h links.
 .Bl -bullet
 .It
@@ -124,9 +124,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceVideoOut.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceVideoOut.sprx 0x127ea
 .It
-param 0 (event): source of the type: model-reading claude-opus-5-6
-libSceVideoOut.sprx 0x127e5; source of the name: model-reading claude-opus-5-6
+param 0 (event): source of the name: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x127e5; source of the doc: model-reading claude-opus-5-6
+libSceVideoOut.sprx 0x127e5; source of the type: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x127e5
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceVideoOut.yaml gives 1 integer

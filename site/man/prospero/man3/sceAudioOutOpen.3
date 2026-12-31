@@ -53,19 +53,19 @@ The handle of the port, which is a positive number, on success.
 A negative error code on failure, or -1 when a mutex of the library is missing.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80260007"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_FORMAT Pq 0x80260007
 format has a bit that is not allowed.
-.It Bq Er "0x8026000a"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT_TYPE Pq 0x8026000a
 port_type is not known or not allowed.
-.It Bq Er "0x809b0086"
+.It Er SCE_DEVICE_SERVICE_ERROR_PORT_OVER_MAX Pq 0x809b0086
 The program already has 0x79 ports of the type 0x7e.
-.It Bq Er "0x8026000f"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not started.
-.It Bq Er "0x80260005"
+.It Er SCE_AUDIO_OUT_ERROR_PORT_FULL Pq 0x80260005
 All ports of this type are in use.
-.It Bq Er "0x809b0001"
+.It Er SCE_DEVICE_SERVICE_ERROR_INVALID_USER Pq 0x809b0001
 user_id does not fit the port type.
-.It Bq Er "0x80260008"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_SAMPLE_FREQ Pq 0x80260008
 sample_rate is not allowed.
 .El
 .Sh SEE ALSO
@@ -76,7 +76,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutOpen.html#evidence-ps5, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutOpen.html#evidence-ps5, which
 prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It

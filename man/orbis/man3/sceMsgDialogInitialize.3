@@ -28,11 +28,11 @@ When the client of the dialog has an error, the function returns the error of
 the client.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80B80004"
+.It Er SCE_COMMON_DIALOG_ERROR_ALREADY_INITIALIZED Pq 0x80b80004
 The library is already prepared.
-.It Bq Er "0x80B80008"
+.It Er SCE_COMMON_DIALOG_ERROR_BUSY Pq 0x80b80008
 Another common dialog of the process is in use.
-.It Bq Er "0x80B8000E"
+.It Er SCE_COMMON_DIALOG_ERROR_UNEXPECTED_FATAL Pq 0x80b8000e
 The library cannot start the dialog service or cannot prepare the client of the
 dialog.
 .El
@@ -46,7 +46,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMsgDialog/sceMsgDialogInitialize.html#evidence, which
+abi.orbkit.dev/libSceMsgDialog/sceMsgDialogInitialize.html#evidence, which
 orbis/libSceMsgDialog.h links.
 .Bl -bullet
 .It

@@ -27,7 +27,7 @@ On failure it returns 0x80020000 | errno.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8002000E"
+.It Er SCE_KERNEL_ERROR_EFAULT Pq 0x8002000e
 tv is NULL.
 .El
 .Sh SEE ALSO
@@ -39,7 +39,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelGettimeofday.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelGettimeofday.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It

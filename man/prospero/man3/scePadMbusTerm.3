@@ -25,9 +25,9 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x809200ff"
+.It Er SCE_PAD_ERROR_FATAL Pq 0x809200ff
 The pad library is in use, because scePadInit was called.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The device /dev/hid is not open.
 .El
 .Sh SEE ALSO
@@ -38,7 +38,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadMbusTerm.html#evidence-ps5, which
+abi.orbkit.dev/libScePad/scePadMbusTerm.html#evidence-ps5, which
 prospero/libScePad.h links.
 .Bl -bullet
 .It

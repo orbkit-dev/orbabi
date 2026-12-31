@@ -42,9 +42,9 @@ An error of the driver, of the message bus or of the mutex functions comes back
 unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80df0004"
+.It Er SCE_MOUSE_ERROR_ALREADY_OPENED Pq 0x80df0004
 No slot is free.
-.It Bq Er "0x80df0005"
+.It Er SCE_MOUSE_ERROR_NOT_INITIALIZED Pq 0x80df0005
 The library is not initialized. sceMouseInit does this.
 .El
 .Sh SEE ALSO
@@ -55,7 +55,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMouse/sceMouseDeviceOpen.html#evidence-ps5, which
+abi.orbkit.dev/libSceMouse/sceMouseDeviceOpen.html#evidence-ps5, which
 prospero/libSceMouse.h links.
 .Bl -bullet
 .It

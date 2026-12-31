@@ -32,14 +32,14 @@ Number of the interface, 0 to 31.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 handle is NULL or has no device.
 Or interface is not in the range.
-.It Bq Er "0x80240005"
+.It Er SCE_USBD_ERROR_NOT_FOUND Pq 0x80240005
 The interface is not claimed.
-.It Bq Er "0x80240006"
+.It Er SCE_USBD_ERROR_BUSY Pq 0x80240006
 The byte at +0x69 of the handle is not 0, and the interface is claimed.
-.It Bq Er "0x802400FF"
+.It Er SCE_USBD_ERROR_FATAL Pq 0x802400ff
 The byte at +0x69 of the handle is not 0, the interface is not claimed, and the
 request to the device failed.
 .El
@@ -51,7 +51,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdReleaseInterface.html#evidence-ps5, which
+abi.orbkit.dev/libSceUsbd/sceUsbdReleaseInterface.html#evidence-ps5, which
 prospero/libSceUsbd.h links.
 .Bl -bullet
 .It

@@ -34,7 +34,7 @@ A negative error code on failure.
 An error of the driver comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80DA0005"
+.It Er SCE_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 The device /dev/hid is not open. sceKeyboardInit opens it.
 .El
 .Sh SEE ALSO
@@ -45,7 +45,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardConnectPort.html#evidence-ps5, which
+abi.orbkit.dev/libSceKeyboard/sceKeyboardConnectPort.html#evidence-ps5, which
 prospero/libSceKeyboard.h links.
 .Bl -bullet
 .It

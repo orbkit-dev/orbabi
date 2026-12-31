@@ -36,27 +36,27 @@ An error of the kernel, of the driver or of sceAgcCreateShader comes back
 unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8A6C0001"
+.It Er SCE_AGC_ERROR_FAILURE Pq 0x8a6c0001
 The function cannot build the default state: a default context register has a
 number that is not valid, there is no memory, or the commands do not fit.
-.It Bq Er "0x8A6C0004"
+.It Er SCE_AGC_ERROR_VERSION_MISMATCH Pq 0x8a6c0004
 Two other versions are already in use.
-.It Bq Er "0x8A6C002F"
+.It Er SCE_AGC_ERROR_INIT_NOT_CALLED Pq 0x8a6c002f
 The fixed memory area of the library is not set up.
-.It Bq Er "0x8A6D0003"
+.It Er SCE_AGC_DRIVER_ERROR_INVALID Pq 0x8a6d0003
 The driver refuses the default context registers for the clear state.
-.It Bq Er "0x8A6D0005"
+.It Er SCE_AGC_DRIVER_ERROR_SYS Pq 0x8a6d0005
 The driver does not have enough memory for the default registers.
-.It Bq Er "0x8A6D0105"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_LOCK Pq 0x8a6d0105
 The mutex of a queue cannot be locked.
-.It Bq Er "0x8A6D0107"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_SUSPENDPOINT_FINAL Pq 0x8a6d0107
 The kernel refuses the request for the suspend point.
-.It Bq Er "0x8A6D0106"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_FINAL Pq 0x8a6d0106
 In submit mode 1, the kernel refuses the command buffers.
-.It Bq Er "0x8A6D0100"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT Pq 0x8a6d0100
 In a submit mode other than 1, the kernel refuses to submit to a queue, and the
 status of the refusal is not 0x5c.
-.It Bq Er "0x8A6D0101"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_GEN Pq 0x8a6d0101
 In a submit mode other than 1, the kernel refuses to submit to a queue, and the
 status of the refusal is 0x5c.
 .El
@@ -68,8 +68,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAgc/sceAgcInit.html#evidence-ps5, which prospero/libSceAgc.h
-links.
+abi.orbkit.dev/libSceAgc/sceAgcInit.html#evidence-ps5, which
+prospero/libSceAgc.h links.
 .Bl -bullet
 .It
 sceAgcInit \(em NID kW3GLb7QfPg.

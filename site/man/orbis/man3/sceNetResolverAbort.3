@@ -36,13 +36,13 @@ A negative error code on failure, also an error of the kernel when flags is 0.
 The function also stores the error number for sceNetErrnoLoc.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410116"
+.It Er SCE_NET_ERROR_EINVAL Pq 0x80410116
 flags is not 0 to 3.
-.It Bq Er "0x80410109"
+.It Er SCE_NET_ERROR_EBADF Pq 0x80410109
 resolver_id is not a valid id.
-.It Bq Er "0x8041010F"
+.It Er SCE_NET_ERROR_ENOTBLK Pq 0x8041010f
 flags is 0 and the resolver has not started a query yet.
 .El
 .Sh SEE ALSO
@@ -55,8 +55,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetResolverAbort.html#evidence, which orbis/libSceNet.h
-links.
+abi.orbkit.dev/libSceNet/sceNetResolverAbort.html#evidence, which
+orbis/libSceNet.h links.
 .Bl -bullet
 .It
 sceNetResolverAbort \(em NID AzqoBha7js4.

@@ -37,11 +37,11 @@ The number of interfaces that were found on success; for a single interface 0 or
 A negative error code on failure, also an error of the kernel.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410116"
+.It Er SCE_NET_ERROR_EINVAL Pq 0x80410116
 list and count do not fit together for a single interface.
-.It Bq Er "0x804101C9"
+.It Er SCE_NET_ERROR_ENOLIBMEM Pq 0x804101c9
 The library does not have enough memory.
 This can happen only for a single interface.
 .El
@@ -53,7 +53,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetGetIfList.html#evidence-ps5, which
+abi.orbkit.dev/libSceNet/sceNetGetIfList.html#evidence-ps5, which
 prospero/libSceNet.h links.
 .Bl -bullet
 .It

@@ -26,12 +26,12 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80b8000b"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_RUNNING Pq 0x80b8000b
 The dialog is not running.
-.It Bq Er "0x80b80003"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_INITIALIZED Pq 0x80b80003
 The library is not initialized: sceMsgDialogInitialize did not succeed, or
 sceMsgDialogTerminate was called after it.
-.It Bq Er "0x80B8000C"
+.It Er SCE_COMMON_DIALOG_ERROR_ALREADY_CLOSE Pq 0x80b8000c
 The program already asked to close this dialog.
 .El
 .Sh SEE ALSO
@@ -44,7 +44,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMsgDialog/sceMsgDialogClose.html#evidence, which
+abi.orbkit.dev/libSceMsgDialog/sceMsgDialogClose.html#evidence, which
 orbis/libSceMsgDialog.h links.
 .Bl -bullet
 .It

@@ -40,14 +40,14 @@ A negative error code on failure.
 The result of the client of the dialog comes back unchanged when it is not 0.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80B8000D"
+.It Er SCE_COMMON_DIALOG_ERROR_ARG_NULL Pq 0x80b8000d
 result is NULL.
-.It Bq Er "0x80B8000A"
+.It Er SCE_COMMON_DIALOG_ERROR_PARAM_INVALID Pq 0x80b8000a
 The 0x20 bytes from +0xc of result are not all 0.
-.It Bq Er "0x80B80003"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_INITIALIZED Pq 0x80b80003
 The library is not initialized: sceMsgDialogInitialize did not succeed, or
 sceMsgDialogTerminate was called after it.
-.It Bq Er "0x80B80005"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_FINISHED Pq 0x80b80005
 The dialog is not finished.
 .El
 .Sh SEE ALSO
@@ -58,8 +58,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMsgDialog.native/sceMsgDialogGetResult.html#evidence-ps5, which
-prospero/libSceMsgDialog.native.h links.
+abi.orbkit.dev/libSceMsgDialog.native/sceMsgDialogGetResult.html#evidence-ps5,
+which prospero/libSceMsgDialog.native.h links.
 .Bl -bullet
 .It
 sceMsgDialogGetResult \(em NID Lr8ovHH9l6A.

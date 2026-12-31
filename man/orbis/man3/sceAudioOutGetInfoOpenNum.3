@@ -28,7 +28,7 @@ The number of open ports of this type.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000A"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT_TYPE Pq 0x8026000a
 type is not a port type that the function knows.
 .El
 .Sh SEE ALSO
@@ -41,7 +41,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutGetInfoOpenNum.html#evidence, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutGetInfoOpenNum.html#evidence, which
 orbis/libSceAudioOut.h links.
 .Bl -bullet
 .It

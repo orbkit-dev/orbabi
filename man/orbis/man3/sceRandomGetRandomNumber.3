@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceRandomGetRandomNumber
-.Nd "Generates random number  saves it to buffer of given length.and"
+.Nd "Fills a buffer with random bytes from the kernel"
 .Sh LIBRARY
 Library
 .Sy "libSceRandom" ,
@@ -16,15 +16,36 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceRandom.h
 .Ft "int32_t"
-.Fn sceRandomGetRandomNumber
+.Fn sceRandomGetRandomNumber "void *buf" "size_t size"
 .Sh DESCRIPTION
-Generates random number saves it to buffer of given length.and
-.Pp
-The arguments are not known.
+Fills a buffer with random bytes from the kernel.
+One call gives at most 64 bytes.
+.Bl -tag -width Ds
+.It Fa "buf"
+Buffer for the random bytes.
+It must not be NULL.
+.It Fa "size"
+Number of bytes to write to buf.
+The maximum is 64.
+.El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+0 on success.
+A negative SCE error code on failure.
+A program made with an SDK version before 8.00 can also get the result of ioctl,
+when the read of the random device fails.
+A program made with an SDK version before 7.00 gets 0x16 in place of 0x817C0016
+and 0x13 in place of the other two codes.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Er SCE_RANDOM_ERROR_INVALID Pq 0x817c0016
+buf is NULL, or size is larger than 64.
+.It Er SCE_RANDOM_ERROR_OUT_OF_RESOURCES Pq 0x817c001c
+The random device did not open, because there are too many open files.
+.It Er SCE_RANDOM_ERROR_FATAL Pq 0x817c00ff
+The random device did not open for another reason, or the kernel gave no random
+bytes.
+.El
 .Sh SEE ALSO
 No page is referenced.
 .Sh HISTORY
@@ -35,7 +56,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceRandom/sceRandomGetRandomNumber.html#evidence, which
+abi.orbkit.dev/libSceRandom/sceRandomGetRandomNumber.html#evidence, which
 orbis/libSceRandom.h links.
 .Bl -bullet
 .It
@@ -127,17 +148,29 @@ Nothing here measures a name or a return type.
 .It
 source of the returns: reading libSceRandom.sprx 0x2aa
 .It
-source of the doc: reading libSceRandom.sprx 0x2aa
+source of the returns_doc: model-reading claude-opus-5-6 libSceRandom.sprx 0x2aa
+.It
+source of the doc: model-reading claude-opus-5-6 libSceRandom.sprx 0x1ff
+.It
+source of the errors: model-reading claude-opus-5-6 libSceRandom.sprx 0x1e7
 .It
 param 0 (buf): source of the name: reading libSceRandom.sprx 0x263; source of
-the type: reading libSceRandom.sprx 0x263
+the type: reading libSceRandom.sprx 0x263; source of the doc: model-reading
+claude-opus-5-6 libSceRandom.sprx 0x199
 .It
-param 1 (len): source of the name: reading libSceRandom.sprx 0x263; source of
-the type: reading libSceRandom.sprx 0x263
+param 1 (size): source of the type: reading libSceRandom.sprx 0x263; source of
+the name: model-reading claude-opus-5-6 libSceRandom.sprx 0x1c0; source of the
+doc: model-reading claude-opus-5-6 libSceRandom.sprx 0x1c0
 .It
-Warning: PENDING, waiting for exact arity: names/libSceRandom.yaml proposes
-sceRandomGetRandomNumber(void *buf, size_t len), and the declaration below has
-UNSPECIFIED arguments until the measurement fixes that list.
-Missing: stack floor none \(!= ceiling 2. Once measured, it is declared exactly
-with no edit to names/libSceRandom.yaml.
+Warning: ARITY CHOSEN BY A PERSON: names/libSceRandom.yaml gives 2 integer
+argument(s), within the measured floor 2 .. ceiling 2, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libSceRandom.sprx 0x177
+.It
+No stack argument: this follows from the parameter list chosen with the arity,
+every parameter an integer or a pointer with a sourced type, not from a
+measurement (orbatlas decision-15).
 .El

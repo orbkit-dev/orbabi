@@ -1,0 +1,778 @@
+{
+  "schema": "orbatlas-common-headers/1",
+  "generated_by": "atlas-cli generate (atl-107.112): do not edit",
+  "headers": {
+    "orbabi/libSceAgc.h": {
+      "ps5": {
+        "header": "prospero/libSceAgc.h",
+        "libraries": [
+          "libSceAgc"
+        ],
+        "module": "libSceAgc",
+        "image": "libSceAgc.sprx"
+      }
+    },
+    "orbabi/libSceAgcDriver.h": {
+      "ps5": {
+        "header": "prospero/libSceAgcDriver.h",
+        "libraries": [
+          "libSceAgcDriver"
+        ],
+        "module": "libSceAgcDriver",
+        "image": "libSceAgcDriver.sprx"
+      }
+    },
+    "orbabi/libSceAppContent.h": {
+      "ps4": {
+        "header": "orbis/libSceAppContent.h",
+        "libraries": [
+          "libSceAppContent"
+        ],
+        "module": "libSceAppContentUtil",
+        "image": "libSceAppContent.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceAppContent.h",
+        "libraries": [
+          "libSceAppContent"
+        ],
+        "module": "libSceAppContentUtil",
+        "image": "libSceAppContent.sprx"
+      }
+    },
+    "orbabi/libSceAppInstUtil.h": {
+      "ps4": {
+        "header": "orbis/libSceAppInstUtil.h",
+        "libraries": [
+          "libSceAppInstUtil"
+        ],
+        "module": "libSceAppInstUtil",
+        "image": "libSceAppInstUtil.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceAppInstUtil.h",
+        "libraries": [
+          "libSceAppInstUtil"
+        ],
+        "module": "libSceAppInstUtil",
+        "image": "libSceAppInstUtil.sprx"
+      }
+    },
+    "orbabi/libSceAudioOut.h": {
+      "ps4": {
+        "header": "orbis/libSceAudioOut.h",
+        "libraries": [
+          "libSceAudioOut"
+        ],
+        "module": "libSceAudioOut",
+        "image": "libSceAudioOut.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceAudioOut.h",
+        "libraries": [
+          "libSceAudioOut"
+        ],
+        "module": "libSceAudioOut",
+        "image": "libSceAudioOut.sprx"
+      }
+    },
+    "orbabi/libSceAudiodec.h": {
+      "ps4": {
+        "header": "orbis/libSceAudiodec.h",
+        "libraries": [
+          "libSceAudiodec"
+        ],
+        "module": "libSceAudiodec",
+        "image": "libSceAudiodec.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceAudiodec.h",
+        "libraries": [
+          "libSceAudiodec"
+        ],
+        "module": "libSceAudiodec",
+        "image": "libSceAudiodec.native.sprx"
+      }
+    },
+    "orbabi/libSceBgft.h": {
+      "ps4": {
+        "header": "orbis/libSceBgft.h",
+        "libraries": [
+          "libSceBgft"
+        ],
+        "module": "libSceBgft",
+        "image": "libSceBgft.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceBgft.h",
+        "libraries": [
+          "libSceBgft"
+        ],
+        "module": "libSceBgft",
+        "image": "libSceBgft.sprx"
+      }
+    },
+    "orbabi/libSceCamera.h": {
+      "ps4": {
+        "header": "orbis/libSceCamera.h",
+        "libraries": [
+          "libSceCamera"
+        ],
+        "module": "libSceCamera",
+        "image": "libSceCamera.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceCamera.h",
+        "libraries": [
+          "libSceCamera"
+        ],
+        "module": "libSceCamera",
+        "image": "libSceCamera.sprx"
+      }
+    },
+    "orbabi/libSceCommonDialog.h": {
+      "ps4": {
+        "header": "orbis/libSceCommonDialog.h",
+        "libraries": [
+          "libSceCommonDialog"
+        ],
+        "module": "libSceCommonDialog",
+        "image": "libSceCommonDialog.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceCommonDialog.h",
+        "libraries": [
+          "libSceCommonDialog"
+        ],
+        "module": "libSceCommonDialog",
+        "image": "libSceCommonDialog.sprx"
+      }
+    },
+    "orbabi/libSceErrorDialog.h": {
+      "ps4": {
+        "header": "orbis/libSceErrorDialog.h",
+        "libraries": [
+          "libSceErrorDialog"
+        ],
+        "module": "libSceErrorDialog",
+        "image": "libSceErrorDialog.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceErrorDialog.h",
+        "libraries": [
+          "libSceErrorDialog"
+        ],
+        "module": "libSceErrorDialog",
+        "image": "libSceErrorDialog.sprx"
+      }
+    },
+    "orbabi/libSceGnmDriver.h": {
+      "ps4": {
+        "header": "orbis/libSceGnmDriver.h",
+        "libraries": [
+          "libSceGnmDriver"
+        ],
+        "module": "libSceGnmDriver",
+        "image": "libSceGnmDriver.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceGnmDriver.h",
+        "libraries": [
+          "libSceGnmDriver"
+        ],
+        "module": "libSceGnmDriver",
+        "image": "libSceGnmDriver.sprx"
+      }
+    },
+    "orbabi/libSceHttp.h": {
+      "ps4": {
+        "header": "orbis/libSceHttp.h",
+        "libraries": [
+          "libSceHttp"
+        ],
+        "module": "libSceHttp",
+        "image": "libSceHttp.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceHttp.h",
+        "libraries": [
+          "libSceHttp"
+        ],
+        "module": "libSceHttp",
+        "image": "libSceHttp.sprx"
+      }
+    },
+    "orbabi/libSceIme.h": {
+      "ps4": {
+        "header": "orbis/libSceIme.h",
+        "libraries": [
+          "libSceIme"
+        ],
+        "module": "libSceIme",
+        "image": "libSceIme.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceIme.h",
+        "libraries": [
+          "libSceIme"
+        ],
+        "module": "libSceIme",
+        "image": "libSceIme.sprx"
+      }
+    },
+    "orbabi/libSceImeDialog.h": {
+      "ps4": {
+        "header": "orbis/libSceImeDialog.h",
+        "libraries": [
+          "libSceImeDialog"
+        ],
+        "module": "libSceImeDialog",
+        "image": "libSceImeDialog.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceImeDialog.h",
+        "libraries": [
+          "libSceImeDialog"
+        ],
+        "module": "libSceImeDialog",
+        "image": "libSceImeDialog.sprx"
+      }
+    },
+    "orbabi/libSceJpegDec.h": {
+      "ps4": {
+        "header": "orbis/libSceJpegDec.h",
+        "libraries": [
+          "libSceJpegDec"
+        ],
+        "module": "libSceJpegDec",
+        "image": "libSceJpegDec.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceJpegDec.h",
+        "libraries": [
+          "libSceJpegDec"
+        ],
+        "module": "libSceJpegDec",
+        "image": "libSceJpegDec.sprx"
+      }
+    },
+    "orbabi/libSceJpegEnc.h": {
+      "ps4": {
+        "header": "orbis/libSceJpegEnc.h",
+        "libraries": [
+          "libSceJpegEnc"
+        ],
+        "module": "libSceJpegEnc",
+        "image": "libSceJpegEnc.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceJpegEnc.h",
+        "libraries": [
+          "libSceJpegEnc"
+        ],
+        "module": "libSceJpegEnc",
+        "image": "libSceJpegEnc.sprx"
+      }
+    },
+    "orbabi/libSceKeyboard.h": {
+      "ps4": {
+        "header": "orbis/libSceKeyboard.h",
+        "libraries": [
+          "libSceKeyboard"
+        ],
+        "module": "libSceKeyboard",
+        "image": "libSceKeyboard.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceKeyboard.h",
+        "libraries": [
+          "libSceKeyboard"
+        ],
+        "module": "libSceKeyboard",
+        "image": "libSceKeyboard.sprx"
+      }
+    },
+    "orbabi/libSceMouse.h": {
+      "ps4": {
+        "header": "orbis/libSceMouse.h",
+        "libraries": [
+          "libSceMouse"
+        ],
+        "module": "libSceMouse",
+        "image": "libSceMouse.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceMouse.h",
+        "libraries": [
+          "libSceMouse"
+        ],
+        "module": "libSceMouse",
+        "image": "libSceMouse.sprx"
+      }
+    },
+    "orbabi/libSceMsgDialog.h": {
+      "ps4": {
+        "header": "orbis/libSceMsgDialog.h",
+        "libraries": [
+          "libSceMsgDialog"
+        ],
+        "module": "libSceMsgDialog",
+        "image": "libSceMsgDialog.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceMsgDialog.native.h",
+        "libraries": [
+          "libSceMsgDialog.native"
+        ],
+        "module": "libSceMsgDialog",
+        "image": "libSceMsgDialog.native.sprx"
+      }
+    },
+    "orbabi/libSceNet.h": {
+      "ps4": {
+        "header": "orbis/libSceNet.h",
+        "libraries": [
+          "libSceNet"
+        ],
+        "module": "libSceNet",
+        "image": "libSceNet.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceNet.h",
+        "libraries": [
+          "libSceNet"
+        ],
+        "module": "libSceNet",
+        "image": "libSceNet.sprx"
+      }
+    },
+    "orbabi/libSceNetCtl.h": {
+      "ps4": {
+        "header": "orbis/libSceNetCtl.h",
+        "libraries": [
+          "libSceNetCtl"
+        ],
+        "module": "libSceNetCtl",
+        "image": "libSceNetCtl.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceNetCtl.h",
+        "libraries": [
+          "libSceNetCtl"
+        ],
+        "module": "libSceNetCtl",
+        "image": "libSceNetCtl.sprx"
+      }
+    },
+    "orbabi/libSceNpManager.h": {
+      "ps4": {
+        "header": "orbis/libSceNpManager.h",
+        "libraries": [
+          "libSceNpManager"
+        ],
+        "module": "libSceNpManager",
+        "image": "libSceNpManager.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceNpManager.h",
+        "libraries": [
+          "libSceNpManager"
+        ],
+        "module": "libSceNpManager",
+        "image": "libSceNpManager.sprx"
+      }
+    },
+    "orbabi/libSceNpTrophy.h": {
+      "ps4": {
+        "header": "orbis/libSceNpTrophy.h",
+        "libraries": [
+          "libSceNpTrophy"
+        ],
+        "module": "libSceNpTrophy",
+        "image": "libSceNpTrophy.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceNpTrophy.h",
+        "libraries": [
+          "libSceNpTrophy"
+        ],
+        "module": "libSceNpTrophy",
+        "image": "libSceNpTrophy.sprx"
+      }
+    },
+    "orbabi/libScePad.h": {
+      "ps4": {
+        "header": "orbis/libScePad.h",
+        "libraries": [
+          "libScePad"
+        ],
+        "module": "libScePad",
+        "image": "libScePad.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libScePad.h",
+        "libraries": [
+          "libScePad"
+        ],
+        "module": "libScePad",
+        "image": "libScePad.sprx"
+      }
+    },
+    "orbabi/libScePigletv2VSH.h": {
+      "ps4": {
+        "header": "orbis/libScePigletv2VSH.h",
+        "libraries": [
+          "libScePigletv2VSH"
+        ],
+        "module": "libScePigletv2VSH",
+        "image": "libScePigletv2VSH.sprx"
+      }
+    },
+    "orbabi/libScePngDec.h": {
+      "ps4": {
+        "header": "orbis/libScePngDec.h",
+        "libraries": [
+          "libScePngDec"
+        ],
+        "module": "libScePngDec",
+        "image": "libScePngDec.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libScePngDec.h",
+        "libraries": [
+          "libScePngDec"
+        ],
+        "module": "libScePngDec",
+        "image": "libScePngDec.sprx"
+      }
+    },
+    "orbabi/libScePngEnc.h": {
+      "ps4": {
+        "header": "orbis/libScePngEnc.h",
+        "libraries": [
+          "libScePngEnc"
+        ],
+        "module": "libScePngEnc",
+        "image": "libScePngEnc.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libScePngEnc.h",
+        "libraries": [
+          "libScePngEnc"
+        ],
+        "module": "libScePngEnc",
+        "image": "libScePngEnc.sprx"
+      }
+    },
+    "orbabi/libSceRandom.h": {
+      "ps4": {
+        "header": "orbis/libSceRandom.h",
+        "libraries": [
+          "libSceRandom"
+        ],
+        "module": "libSceRandom",
+        "image": "libSceRandom.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceRandom.h",
+        "libraries": [
+          "libSceRandom"
+        ],
+        "module": "libSceRandom",
+        "image": "libSceRandom.sprx"
+      }
+    },
+    "orbabi/libSceRegMgr.h": {
+      "ps4": {
+        "header": "orbis/libSceRegMgr.h",
+        "libraries": [
+          "libSceRegMgr"
+        ],
+        "module": "libSceRegMgr",
+        "image": "libSceRegMgr.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceRegMgr.h",
+        "libraries": [
+          "libSceRegMgr"
+        ],
+        "module": "libSceRegMgr",
+        "image": "libSceRegMgr.sprx"
+      }
+    },
+    "orbabi/libSceRtc.h": {
+      "ps4": {
+        "header": "orbis/libSceRtc.h",
+        "libraries": [
+          "libSceRtc"
+        ],
+        "module": "libSceRtc",
+        "image": "libSceRtc.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceRtc.h",
+        "libraries": [
+          "libSceRtc"
+        ],
+        "module": "libSceRtc",
+        "image": "libSceRtc.sprx"
+      }
+    },
+    "orbabi/libSceSaveData.h": {
+      "ps4": {
+        "header": "orbis/libSceSaveData.h",
+        "libraries": [
+          "libSceSaveData"
+        ],
+        "module": "libSceSaveData",
+        "image": "libSceSaveData.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceSaveData_native.h",
+        "libraries": [
+          "libSceSaveData_native"
+        ],
+        "module": "libSceSaveData_native",
+        "image": "libSceSaveData.native.sprx"
+      }
+    },
+    "orbabi/libSceScreenShot.h": {
+      "ps4": {
+        "header": "orbis/libSceScreenShot.h",
+        "libraries": [
+          "libSceScreenShot"
+        ],
+        "module": "libSceScreenShot",
+        "image": "libSceScreenShot.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceScreenShot.h",
+        "libraries": [
+          "libSceScreenShot"
+        ],
+        "module": "libSceScreenShot",
+        "image": "libSceScreenShot.sprx"
+      }
+    },
+    "orbabi/libSceShellUIUtil.h": {
+      "ps4": {
+        "header": "orbis/libSceShellUIUtil.h",
+        "libraries": [
+          "libSceShellUIUtil"
+        ],
+        "module": "libSceShellUIUtil",
+        "image": "libSceShellUIUtil.sprx"
+      }
+    },
+    "orbabi/libSceSsl.h": {
+      "ps4": {
+        "header": "orbis/libSceSsl.h",
+        "libraries": [
+          "libSceSsl"
+        ],
+        "module": "libSceSsl",
+        "image": "libSceSsl.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceSsl.h",
+        "libraries": [
+          "libSceSsl"
+        ],
+        "module": "libSceSsl",
+        "image": "libSceSsl.sprx"
+      }
+    },
+    "orbabi/libSceSysCore.h": {
+      "ps4": {
+        "header": "orbis/libSceSysCore.h",
+        "libraries": [
+          "libSceSysCore"
+        ],
+        "module": "libSceSysCore",
+        "image": "libSceSysCore.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceSysCore.h",
+        "libraries": [
+          "libSceSysCore"
+        ],
+        "module": "libSceSysCore",
+        "image": "libSceSysCore.sprx"
+      }
+    },
+    "orbabi/libSceSysUtil.h": {
+      "ps4": {
+        "header": "orbis/libSceSysUtil.h",
+        "libraries": [
+          "libSceSysUtil"
+        ],
+        "module": "libSceSysUtil",
+        "image": "libSceSysUtil.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceSysUtil.h",
+        "libraries": [
+          "libSceSysUtil"
+        ],
+        "module": "libSceSysUtil",
+        "image": "libSceSysUtil.sprx"
+      }
+    },
+    "orbabi/libSceSysmodule.h": {
+      "ps4": {
+        "header": "orbis/libSceSysmodule.h",
+        "libraries": [
+          "libSceSysmodule"
+        ],
+        "module": "libSceSysmodule",
+        "image": "libSceSysmodule.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceSysmodule.h",
+        "libraries": [
+          "libSceSysmodule"
+        ],
+        "module": "libSceSysmodule",
+        "image": "libSceSysmodule.sprx"
+      }
+    },
+    "orbabi/libSceSystemService.h": {
+      "ps4": {
+        "header": "orbis/libSceSystemService.h",
+        "libraries": [
+          "libSceSystemService"
+        ],
+        "module": "libSceSystemService",
+        "image": "libSceSystemService.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceSystemService.h",
+        "libraries": [
+          "libSceSystemService"
+        ],
+        "module": "libSceSystemService",
+        "image": "libSceSystemService.sprx"
+      }
+    },
+    "orbabi/libSceUsbd.h": {
+      "ps4": {
+        "header": "orbis/libSceUsbd.h",
+        "libraries": [
+          "libSceUsbd"
+        ],
+        "module": "libSceUsbd",
+        "image": "libSceUsbd.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceUsbd.h",
+        "libraries": [
+          "libSceUsbd"
+        ],
+        "module": "libSceUsbd",
+        "image": "libSceUsbd.sprx"
+      }
+    },
+    "orbabi/libSceUserService.h": {
+      "ps4": {
+        "header": "orbis/libSceUserService.h",
+        "libraries": [
+          "libSceUserService"
+        ],
+        "module": "libSceUserService",
+        "image": "libSceUserService.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceUserService.h",
+        "libraries": [
+          "libSceUserService"
+        ],
+        "module": "libSceUserService",
+        "image": "libSceUserService.sprx"
+      }
+    },
+    "orbabi/libSceVideoOut.h": {
+      "ps4": {
+        "header": "orbis/libSceVideoOut.h",
+        "libraries": [
+          "libSceVideoOut"
+        ],
+        "module": "libSceVideoOut",
+        "image": "libSceVideoOut.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceVideoOut.h",
+        "libraries": [
+          "libSceVideoOut"
+        ],
+        "module": "libSceVideoOut",
+        "image": "libSceVideoOut.sprx"
+      }
+    },
+    "orbabi/libSceZlib.h": {
+      "ps4": {
+        "header": "orbis/libSceZlib.h",
+        "libraries": [
+          "libSceZlib"
+        ],
+        "module": "libSceZlib",
+        "image": "libSceZlib.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libSceZlib.h",
+        "libraries": [
+          "libSceZlib"
+        ],
+        "module": "libSceZlib",
+        "image": "libSceZlib.sprx"
+      }
+    },
+    "orbabi/libkernel.h": {
+      "ps4": {
+        "header": "orbis/libkernel.h",
+        "libraries": [
+          "libkernel"
+        ],
+        "module": "libkernel",
+        "image": "libkernel.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libkernel.h",
+        "libraries": [
+          "libkernel"
+        ],
+        "module": "libkernel",
+        "image": "libkernel.sprx"
+      }
+    },
+    "orbabi/libkernel.unprefixed.h": {
+      "ps4": {
+        "header": "orbis/libkernel.unprefixed.h",
+        "libraries": [
+          "libkernel"
+        ],
+        "module": "libkernel",
+        "image": "libkernel.sprx"
+      }
+    },
+    "orbabi/libkernel_sys.h": {
+      "ps4": {
+        "header": "orbis/libkernel_sys.h",
+        "libraries": [
+          "libkernel",
+          "libkernel_devtoollog"
+        ],
+        "module": "libkernel",
+        "image": "libkernel_sys.sprx"
+      },
+      "ps5": {
+        "header": "prospero/libkernel_sys.h",
+        "libraries": [
+          "libkernel",
+          "libkernel_devtoollog"
+        ],
+        "module": "libkernel",
+        "image": "libkernel_sys.sprx"
+      }
+    }
+  }
+}

@@ -30,7 +30,7 @@ The return value is 32 bits wide.
 The result of sceLncUtilGetAppStatus, or 0x80940005 when status is NULL.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80940005"
+.It Er SCE_LNC_UTIL_ERROR_INVALID_PARAM Pq 0x80940005
 status is NULL.
 .El
 .Sh SEE ALSO
@@ -41,7 +41,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSystemService/sceSystemServiceGetAppStatus.html#evidence-ps5,
+abi.orbkit.dev/libSceSystemService/sceSystemServiceGetAppStatus.html#evidence-ps5,
 which prospero/libSceSystemService.h links.
 .Bl -bullet
 .It

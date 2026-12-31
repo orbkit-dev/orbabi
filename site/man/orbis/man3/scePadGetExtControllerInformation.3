@@ -41,13 +41,13 @@ For a process with an SDK before 4.00, the function returns 0 when the pad was
 closed during the call.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 information is NULL.
-.It Bq Er "0x80920003"
+.It Er SCE_PAD_ERROR_INVALID_HANDLE Pq 0x80920003
 handle is not an open pad.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library is not initialized. scePadInit does this.
-.It Bq Er "0x80920101"
+.It Er SCE_PAD_ERROR_NOT_PERMITTED Pq 0x80920101
 A device is connected, but the pad was opened without a device filter.
 .El
 .Sh SEE ALSO
@@ -60,7 +60,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadGetExtControllerInformation.html#evidence, which
+abi.orbkit.dev/libScePad/scePadGetExtControllerInformation.html#evidence, which
 orbis/libScePad.h links.
 .Bl -bullet
 .It

@@ -40,12 +40,12 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020003"
+.It Er SCE_KERNEL_ERROR_ESRCH Pq 0x80020003
 No loaded module contains the address, or the kernel gave no information about
 the module.
-.It Bq Er "0x8002000E"
+.It Er SCE_KERNEL_ERROR_EFAULT Pq 0x8002000e
 info is NULL and flags is valid.
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 flags is not 1 or 2.
 .El
 .Sh SEE ALSO
@@ -59,7 +59,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelGetModuleInfoFromAddr.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelGetModuleInfoFromAddr.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

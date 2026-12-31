@@ -54,23 +54,23 @@ A negative error code on failure; an error of the audio service or of the
 message bus of the system comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000f"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not started.
-.It Bq Er "0x80260006"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_SIZE Pq 0x80260006
 length is not a multiple of 0x100 from 0x100 to 0x800.
-.It Bq Er "0x80260007"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_FORMAT Pq 0x80260007
 format has bits that are not allowed, or the port type does not accept the
 format.
-.It Bq Er "0x8026000a"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT_TYPE Pq 0x8026000a
 port_type is not one of the known types.
-.It Bq Er "0x80260008"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_SAMPLE_FREQ Pq 0x80260008
 sample_rate is not 48000.
 The type 0x7e skips this check.
-.It Bq Er "0x80260005"
+.It Er SCE_AUDIO_OUT_ERROR_PORT_FULL Pq 0x80260005
 All ports of the type are open.
-.It Bq Er "0x80260010"
+.It Er SCE_AUDIO_OUT_ERROR_MEMORY Pq 0x80260010
 The library could not make the shared memory of the port.
-.It Bq Er "0x80260012"
+.It Er SCE_AUDIO_OUT_ERROR_TRANS_EVENT Pq 0x80260012
 The library has no connection to the audio service.
 .El
 .Sh SEE ALSO
@@ -83,7 +83,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutOpen.html#evidence, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutOpen.html#evidence, which
 orbis/libSceAudioOut.h links.
 .Bl -bullet
 .It

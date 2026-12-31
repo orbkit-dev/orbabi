@@ -65,40 +65,40 @@ A negative SCE error code on failure, which can also come from the request to
 the server.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0001"
+.It Er SCE_IME_ERROR_BUSY Pq 0x80bc0001
 A dialog already exists, or an earlier call failed with 0x80bc0008 and left its
 connection.
-.It Bq Er "0x80bc0004"
+.It Er SCE_IME_ERROR_CONNECTION_FAILED Pq 0x80bc0004
 The connection to the IME server failed.
-.It Bq Er "0x80bc0008"
+.It Er SCE_IME_ERROR_NOT_ACTIVE Pq 0x80bc0008
 The dialog cannot be opened now, because the IME server is not available.
-.It Bq Er "0x80bc0010"
+.It Er SCE_IME_ERROR_INVALID_USER_ID Pq 0x80bc0010
 The user id is not valid.
-.It Bq Er "0x80bc0011"
+.It Er SCE_IME_ERROR_INVALID_TYPE Pq 0x80bc0011
 The type of the dialog is not valid.
-.It Bq Er "0x80bc0012"
+.It Er SCE_IME_ERROR_INVALID_SUPPORTED_LANGUAGES Pq 0x80bc0012
 The supported languages contain a language that is not allowed.
-.It Bq Er "0x80bc0015"
+.It Er SCE_IME_ERROR_INVALID_OPTION Pq 0x80bc0015
 The option flags contain a flag that is not allowed.
-.It Bq Er "0x80bc0017"
+.It Er SCE_IME_ERROR_INVALID_INPUT_TEXT_BUFFER Pq 0x80bc0017
 The address of the text buffer is NULL.
-.It Bq Er "0x80bc0018"
+.It Er SCE_IME_ERROR_INVALID_POSX Pq 0x80bc0018
 The horizontal position is below 0, or is 1920 or more.
 With option flag 0x4000 the limit is 3840.
-.It Bq Er "0x80bc0019"
+.It Er SCE_IME_ERROR_INVALID_POSY Pq 0x80bc0019
 The vertical position is below 0, or is 1080 or more.
 With option flag 0x4000 the limit is 2160.
-.It Bq Er "0x80bc001a"
+.It Er SCE_IME_ERROR_INVALID_HORIZONTAL_ALIGNMENT Pq 0x80bc001a
 The horizontal alignment is not valid.
-.It Bq Er "0x80bc001b"
+.It Er SCE_IME_ERROR_INVALID_VERTICAL_ALIGNMENT Pq 0x80bc001b
 The vertical alignment is not valid.
-.It Bq Er "0x80bc001c"
+.It Er SCE_IME_ERROR_INVALID_EXTENDED Pq 0x80bc001c
 The extended parameters are not valid.
-.It Bq Er "0x80bc0030"
+.It Er SCE_IME_ERROR_INVALID_PARAM Pq 0x80bc0030
 The option flags do not fit each other or the type of the dialog.
-.It Bq Er "0x80bc0031"
+.It Er SCE_IME_ERROR_INVALID_ADDRESS Pq 0x80bc0031
 param is NULL.
-.It Bq Er "0x80bc0032"
+.It Er SCE_IME_ERROR_INVALID_RESERVED Pq 0x80bc0032
 The reserved bytes of param are not 0.
 .El
 .Sh SEE ALSO
@@ -111,7 +111,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceImeDialog/sceImeDialogInit.html#evidence, which
+abi.orbkit.dev/libSceImeDialog/sceImeDialogInit.html#evidence, which
 orbis/libSceImeDialog.h links.
 .Bl -bullet
 .It

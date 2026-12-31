@@ -34,13 +34,13 @@ A negative error code on failure.
 An error of the pad driver comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 color is NULL.
-.It Bq Er "0x80920003"
+.It Er SCE_PAD_ERROR_INVALID_HANDLE Pq 0x80920003
 handle is not an open pad.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library is not initialized. scePadInit does this.
-.It Bq Er "0x80920006"
+.It Er SCE_PAD_ERROR_INVALID_LIGHTBAR_SETTING Pq 0x80920006
 All three values of color are below 13.
 .El
 .Sh SEE ALSO
@@ -53,8 +53,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadSetLightBar.html#evidence, which orbis/libScePad.h
-links.
+abi.orbkit.dev/libScePad/scePadSetLightBar.html#evidence, which
+orbis/libScePad.h links.
 .Bl -bullet
 .It
 scePadSetLightBar \(em NID RR4novUEENY.

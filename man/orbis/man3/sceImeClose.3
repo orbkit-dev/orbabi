@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm sceImeClose
-.Nd "not described"
+.Nd "Closes the IME that sceImeOpen opened"
 .Sh LIBRARY
 Library
 .Sy "libSceIme" ,
@@ -16,15 +16,20 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceIme.h
 .Ft "int32_t"
-.Fn sceImeClose
+.Fn sceImeClose "void"
 .Sh DESCRIPTION
-Not described.
-.Pp
-The arguments are not known.
+Closes the IME that sceImeOpen opened.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+0 on success.
+A negative error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
+The IME is not open.
+.It Er SCE_IME_ERROR_INTERNAL Pq 0x80bc00ff
+The lock of the mutex of the library failed, or the server gave an error.
+.El
 .Sh SEE ALSO
 No page is referenced.
 .Sh HISTORY
@@ -35,7 +40,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeClose.html#evidence, which orbis/libSceIme.h links.
+abi.orbkit.dev/libSceIme/sceImeClose.html#evidence, which orbis/libSceIme.h
+links.
 .Bl -bullet
 .It
 sceImeClose \(em NID TmVP8LzcFcY.
@@ -60,10 +66,27 @@ not established \(em ceiling: no call site in the caller corpus (system modules,
 .It
 image libSceIme.sprx, firmware 11.00, sha256 8f98f2cf5e95.... ABI-6.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libSceIme.yaml.
+Nothing here measures a name or a return type.
 .It
-source of the returns: measurement returns: a 32-bit write to eax before the ret
-(ABI-18); the signedness is a choice
+source of the returns: model-reading claude-opus-5-6 libSceIme.sprx 0x1b1c
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libSceIme.sprx 0x1b1c
+.It
+source of the doc: model-reading claude-opus-5-6 libSceIme.sprx 0x1ad2
+.It
+source of the errors: model-reading claude-opus-5-6 libSceIme.sprx 0x1ab7
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libSceIme.yaml gives 0 integer
+argument(s), within the measured no floor .. no ceiling, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libSceIme.sprx 0x1aa0
+.It
+No float or stack argument: this follows from the argument count chosen, 0, a
+person's reading that the function takes no argument, not from a measurement
+(orbatlas decision-15).
 .El

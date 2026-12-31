@@ -42,9 +42,9 @@ The length of the status line in bytes, with the line end.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804321FE"
+.It Er SCE_HTTP_ERROR_PARSE_HTTP_INVALID_VALUE Pq 0x804321fe
 One of the addresses for the results is NULL.
-.It Bq Er "0x80432060"
+.It Er SCE_HTTP_ERROR_PARSE_HTTP_INVALID_RESPONSE Pq 0x80432060
 line is NULL, size is less than 8, or the text is not a full, valid status line.
 .El
 .Sh SEE ALSO
@@ -57,7 +57,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpParseStatusLine.html#evidence, which
+abi.orbkit.dev/libSceHttp/sceHttpParseStatusLine.html#evidence, which
 orbis/libSceHttp.h links.
 .Bl -bullet
 .It

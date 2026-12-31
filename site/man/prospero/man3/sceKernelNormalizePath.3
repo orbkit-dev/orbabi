@@ -5,7 +5,7 @@
 .Os PS5
 .Sh NAME
 .Nm sceKernelNormalizePath
-.Nd "Writes a normalized copy of the absolute path to normalized_path"
+.Nd "Writes a normalized copy of the absolute path to result"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,9 +16,9 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelNormalizePath "const char *path" "size_t path_size" "char *normalized_path" "size_t normalized_path_size"
+.Fn sceKernelNormalizePath "const char *path" "size_t path_size" "char *result" "size_t result_size"
 .Sh DESCRIPTION
-Writes a normalized copy of the absolute path to normalized_path.
+Writes a normalized copy of the absolute path to result.
 The function works on the text only and calls nothing in the file system.
 It leaves out "." components and repeated slashes, and a ".." component removes
 the component before it; at the root, ".." has no effect.
@@ -32,11 +32,11 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 A pointer is null, path does not start with a slash or has no terminating zero
-within path_size bytes, normalized_path_size is less than 2 or too small for the
-result, or the buffers overlap.
-.It Bq Er "0x8002003F"
+within path_size bytes, result_size is less than 2 or too small for the new
+path, or the buffers overlap.
+.It Er SCE_KERNEL_ERROR_ENAMETOOLONG Pq 0x8002003f
 The path becomes longer than 1023 characters during the normalization.
 .El
 .Sh SEE ALSO
@@ -48,7 +48,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelNormalizePath.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelNormalizePath.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It
@@ -129,9 +129,9 @@ source of the returns: model-reading claude-opus-5-5 libkernel.sprx 0x29023
 .It
 source of the returns_doc: model-reading claude-opus-5-5 libkernel.sprx 0x29217
 .It
-source of the errors: model-reading claude-opus-5-5 libkernel.sprx 0x29225
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x290ee
 .It
-source of the doc: model-reading claude-opus-5-5 libkernel.sprx 0x290ee
+source of the errors: model-reading claude-opus-5-6 libkernel.sprx 0x28feb
 .It
 param 0 (path): source of the type: model-reading claude-opus-5-5 libkernel.sprx
 0x29049; source of the name: model-reading claude-opus-5-5 libkernel.sprx
@@ -141,13 +141,13 @@ param 1 (path_size): source of the type: model-reading claude-opus-5-5
 libkernel.sprx 0x2900c; source of the name: model-reading claude-opus-5-5
 libkernel.sprx 0x2900c
 .It
-param 2 (normalized_path): source of the type: model-reading claude-opus-5-5
-libkernel.sprx 0x29209; source of the name: model-reading claude-opus-5-5
+param 2 (result): source of the type: model-reading claude-opus-5-5
+libkernel.sprx 0x29209; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x29209
 .It
-param 3 (normalized_path_size): source of the type: model-reading
-claude-opus-5-5 libkernel.sprx 0x291f1; source of the name: model-reading
-claude-opus-5-5 libkernel.sprx 0x291f1
+param 3 (result_size): source of the type: model-reading claude-opus-5-5
+libkernel.sprx 0x291f1; source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x291f1
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 4 integer
 argument(s), within the measured floor 3 .. ceiling 4, which do not fix the

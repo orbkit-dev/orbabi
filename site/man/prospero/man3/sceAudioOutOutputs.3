@@ -36,22 +36,22 @@ success.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000F"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not initialized.
-.It Bq Er "0x80260005"
+.It Er SCE_AUDIO_OUT_ERROR_PORT_FULL Pq 0x80260005
 count is above 33.
 In a PS4 program also when count is 0.
-.It Bq Er "0x80260016"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PARAM Pq 0x80260016
 count is 0. A PS4 program gets 0x80260005 instead.
-.It Bq Er "0x80260004"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_POINTER Pq 0x80260004
 outputs is NULL.
-.It Bq Er "0x80260003"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT Pq 0x80260003
 An entry has a handle that is not valid.
-.It Bq Er "0x80260001"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_OPENED Pq 0x80260001
 A port is not open.
-.It Bq Er "0x80260002"
+.It Er SCE_AUDIO_OUT_ERROR_BUSY Pq 0x80260002
 Another call uses one of the ports, or a port occurs twice.
-.It Bq Er "0x80260006"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_SIZE Pq 0x80260006
 The ports do not all take the same number of samples.
 .El
 .Sh SEE ALSO
@@ -62,7 +62,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutOutputs.html#evidence-ps5, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutOutputs.html#evidence-ps5, which
 prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It

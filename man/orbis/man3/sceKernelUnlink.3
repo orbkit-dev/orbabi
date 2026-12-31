@@ -48,7 +48,7 @@ NID
 .In orbis/libkernel.h
 .In orbis/kernel_error.h
 .Ft "int"
-.Fn sceKernelUnlink "char *path"
+.Fn sceKernelUnlink "const char *path"
 .Sh DESCRIPTION
 The
 .Fn sceKernelUnlink
@@ -143,7 +143,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelUnlink.html#evidence, which orbis/libkernel.h
+abi.orbkit.dev/libkernel/sceKernelUnlink.html#evidence, which orbis/libkernel.h
 links.
 .Bl -bullet
 .It
@@ -248,8 +248,9 @@ Nothing here measures a name or a return type.
 source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
 sys/kern/syscalls.master:78
 .It
-param 0 (path): source of the name and type: freebsd
-5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:78
+param 0 (path): source of the name: freebsd
+5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:78; source of
+the type: model-reading claude-opus-5-6 libkernel.sprx 0x159f4
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: its
 errno-wrapper template, ABI-43.

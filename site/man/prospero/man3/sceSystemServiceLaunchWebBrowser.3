@@ -35,11 +35,11 @@ The return value is 32 bits wide.
 A negative error code on failure, also an error of the functions that it calls.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80A10003"
+.It Er SCE_SYSTEM_SERVICE_ERROR_PARAMETER Pq 0x80a10003
 uri is NULL, or sceShellCoreUtilLaunchByUri gave 0x80e30003 or 0x80e30005.
-.It Bq Er "0x80A10007"
+.It Er SCE_SYSTEM_SERVICE_ERROR_INVALID_URI_LEN Pq 0x80a10007
 uri is too long, or sceShellCoreUtilLaunchByUri gave 0x80e30006.
-.It Bq Er "0x80A10008"
+.It Er SCE_SYSTEM_SERVICE_ERROR_INVALID_URI_SCHEME Pq 0x80a10008
 uri does not start with one of the three allowed schemes.
 .El
 .Sh SEE ALSO
@@ -50,7 +50,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSystemService/sceSystemServiceLaunchWebBrowser.html#evidence-ps5,
+abi.orbkit.dev/libSceSystemService/sceSystemServiceLaunchWebBrowser.html#evidence-ps5,
 which prospero/libSceSystemService.h links.
 .Bl -bullet
 .It

@@ -39,26 +39,26 @@ A negative SCE error code on failure.
 A positive result of the driver becomes 0.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8029000B"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not the handle of an open port.
 The main driver also gives this when the kernel refuses the flip with the value
 1.
-.It Bq Er "0x802900FF"
+.It Er SCE_VIDEO_OUT_ERROR_FATAL Pq 0x802900ff
 The driver of the port has no function for this.
 The main driver also gives this when the kernel refuses the flip with the value
 0xe, or when it needs a flip callback and none is set.
-.It Bq Er "0x8029000A"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_INDEX Pq 0x8029000a
 The main driver gives this: buffer_index is not from -1 to 15, or no buffer has
 this index.
-.It Bq Er "0x80290006"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_FLIP_MODE Pq 0x80290006
 The main driver gives this: flip_mode is not from 1 to 6.
-.It Bq Er "0x80290012"
+.It Er SCE_VIDEO_OUT_ERROR_FLIP_QUEUE_FULL Pq 0x80290012
 The main driver gives this: the kernel refuses the flip and gives the value 0x23
 as the reason.
-.It Bq Er "0x8029001C"
+.It Er SCE_VIDEO_OUT_ERROR_UNSUPPORTED_OPERATION Pq 0x8029001c
 The main driver gives this: the port is in a mode that does not allow the
 attribute of the buffer.
-.It Bq Er "0x80290001"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_VALUE Pq 0x80290001
 The main driver gives this: the kernel refuses the flip for a reason that has no
 error code of its own here.
 .El
@@ -72,7 +72,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutSubmitFlip.html#evidence, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutSubmitFlip.html#evidence, which
 orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

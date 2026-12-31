@@ -15,7 +15,7 @@ NID
 .Sy "IADmD4tScBY" .
 .Sh SYNOPSIS
 .In prospero/libSceImeDialog.h
-.Ft "int32_t"
+.Ft "SceImeDialogStatus"
 .Fn sceImeDialogGetStatus "void"
 .Sh DESCRIPTION
 Gets the status of the IME dialog.
@@ -39,7 +39,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceImeDialog/sceImeDialogGetStatus.html#evidence-ps5, which
+abi.orbkit.dev/libSceImeDialog/sceImeDialogGetStatus.html#evidence-ps5, which
 prospero/libSceImeDialog.h links.
 .Bl -bullet
 .It
@@ -69,12 +69,12 @@ Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libSceImeDialog.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libSceImeDialog.sprx 0x1989
-.It
 source of the doc: model-reading claude-opus-5-6 libSceImeDialog.sprx 0x1860
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libSceImeDialog.sprx
 0x187b
+.It
+source of the returns: model-reading claude-opus-5-6 libSceImeDialog.sprx 0x1989
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceImeDialog.yaml gives 0
 integer argument(s), within the measured no floor .. no ceiling, which do not

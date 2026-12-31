@@ -38,9 +38,9 @@ Number of bytes that were read.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 handle or data is NULL, or length is not more than 0.
-.It Bq Er "0x80240004"
+.It Er SCE_USBD_ERROR_NO_DEVICE Pq 0x80240004
 The transfer failed.
 The library gives this code for each failure of the request, also when the
 device refused it.
@@ -53,7 +53,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdGetStringDescriptor.html#evidence-ps5, which
+abi.orbkit.dev/libSceUsbd/sceUsbdGetStringDescriptor.html#evidence-ps5, which
 prospero/libSceUsbd.h links.
 .Bl -bullet
 .It

@@ -43,9 +43,9 @@ unchanged.
 On the first open, the result is -1 when the first request to the driver fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x802E0000"
+.It Er SCE_CAMERA_ERROR_PARAM Pq 0x802e0000
 user_id is not 0xFF, or type or index is not 0.
-.It Bq Er "0x802E00FF"
+.It Er SCE_CAMERA_ERROR_FATAL Pq 0x802e00ff
 The memory of the frames could not be mapped, or the request that opens the
 camera failed.
 .El
@@ -59,8 +59,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceCamera/sceCameraOpen.html#evidence, which orbis/libSceCamera.h
-links.
+abi.orbkit.dev/libSceCamera/sceCameraOpen.html#evidence, which
+orbis/libSceCamera.h links.
 .Bl -bullet
 .It
 sceCameraOpen \(em NID BHn83xrF92E.

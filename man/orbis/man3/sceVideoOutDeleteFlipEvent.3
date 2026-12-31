@@ -34,16 +34,16 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8029000B"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not the handle of an open port.
-.It Bq Er "0x802900FF"
+.It Er SCE_VIDEO_OUT_ERROR_FATAL Pq 0x802900ff
 The port has no event of this kind, or kevent fails for a reason other than
 those below.
-.It Bq Er "0x8029100C"
+.It Er SCE_VIDEO_OUT_ERROR_ENOMEM Pq 0x8029100c
 kevent fails with ENOMEM: there is no memory for the event.
-.It Bq Er "0x8029000C"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_EVENT_QUEUE Pq 0x8029000c
 kevent fails with EBADF: eq is not a valid event queue.
-.It Bq Er "0x8029000D"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_EVENT Pq 0x8029000d
 kevent fails with ENOENT: the event is not in the event queue.
 .El
 .Sh SEE ALSO
@@ -56,7 +56,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutDeleteFlipEvent.html#evidence, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutDeleteFlipEvent.html#evidence, which
 orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

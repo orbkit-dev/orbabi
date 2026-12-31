@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libScePad.h
 .Ft "int32_t"
-.Fn scePadOutputReport "int32_t handle" "uint8_t report_id" "const void *data" "uint64_t size"
+.Fn scePadOutputReport "int32_t handle" "uint8_t report_id" "const void *data" "size_t size"
 .Sh DESCRIPTION
 Sends an output report to the device of a pad.
 The pad must come from scePadOpenExt or scePadOpenExt2.
@@ -36,20 +36,20 @@ A negative error code on failure.
 When handle is not an open pad, the function returns 0 and sends nothing.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920102"
+.It Er SCE_PAD_ERROR_INVALID_BUFFER_LENGTH Pq 0x80920102
 size is more than 0x40.
-.It Bq Er "0x80920104"
+.It Er SCE_PAD_ERROR_INVALID_REPORT_ID Pq 0x80920104
 report_id is not valid.
-.It Bq Er "0x80920007"
+.It Er SCE_PAD_ERROR_DEVICE_NOT_CONNECTED Pq 0x80920007
 The device is not connected, does not match the device filter of the pad, or
 does not allow reports.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 scePadInit was not called.
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 data is NULL.
-.It Bq Er "0x80920101"
+.It Er SCE_PAD_ERROR_NOT_PERMITTED Pq 0x80920101
 The pad was not opened with scePadOpenExt or scePadOpenExt2.
-.It Bq Er "0x80920105"
+.It Er SCE_PAD_ERROR_SEND_AGAIN Pq 0x80920105
 The device is busy.
 Send the report again.
 .El
@@ -61,7 +61,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadOutputReport.html#evidence-ps5, which
+abi.orbkit.dev/libScePad/scePadOutputReport.html#evidence-ps5, which
 prospero/libScePad.h links.
 .Bl -bullet
 .It
@@ -110,9 +110,9 @@ param 2 (data): source of the type: model-reading claude-opus-5-6 libScePad.sprx
 0xc048; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0xc048;
 source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0xc048
 .It
-param 3 (size): source of the type: model-reading claude-opus-5-6 libScePad.sprx
-0xc056; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0xc056;
-source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0xc056
+param 3 (size): source of the name: model-reading claude-opus-5-6 libScePad.sprx
+0xc056; source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0xc056;
+source of the type: model-reading claude-opus-5-6 libScePad.sprx 0xc056
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libScePad.yaml gives 4 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the

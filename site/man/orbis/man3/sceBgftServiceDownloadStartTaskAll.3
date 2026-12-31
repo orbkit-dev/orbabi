@@ -27,7 +27,7 @@ A negative error code on failure.
 When the library has a client, this is the result of the request to the service.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80990002"
+.It Er SCE_BGFT_ERROR_NOT_INITIALIZED Pq 0x80990002
 The library has no client: sceBgftServiceInit or sceBgftServiceIntInit did not
 make one, or sceBgftServiceTerm or sceBgftServiceIntTerm removed it.
 .El
@@ -41,8 +41,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceBgft/sceBgftServiceDownloadStartTaskAll.html#evidence, which
-orbis/libSceBgft.h links.
+abi.orbkit.dev/libSceBgft/sceBgftServiceDownloadStartTaskAll.html#evidence,
+which orbis/libSceBgft.h links.
 .Bl -bullet
 .It
 sceBgftServiceDownloadStartTaskAll \(em NID Q7qj97IDGtU.

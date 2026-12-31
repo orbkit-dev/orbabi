@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceErrorDialog.h
 .Ft "int32_t"
-.Fn sceErrorDialogOpen "const void *param"
+.Fn sceErrorDialogOpen "const SceErrorDialogParam *param"
 .Sh DESCRIPTION
 Opens the dialog that shows an error code to the user.
 .Bl -tag -width Ds
@@ -60,7 +60,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceErrorDialog/sceErrorDialogOpen.html#evidence, which
+abi.orbkit.dev/libSceErrorDialog/sceErrorDialogOpen.html#evidence, which
 orbis/libSceErrorDialog.h links.
 .Bl -bullet
 .It
@@ -107,10 +107,10 @@ source of the errors: model-reading claude-opus-5-6 libSceErrorDialog.sprx 0xa33
 .It
 source of the doc: model-reading claude-opus-5-6 libSceErrorDialog.sprx 0x94e
 .It
-param 0 (param): source of the type: model-reading claude-opus-5-6
-libSceErrorDialog.sprx 0x460; source of the name: model-reading claude-opus-5-6
+param 0 (param): source of the name: model-reading claude-opus-5-6
 libSceErrorDialog.sprx 0x460; source of the doc: model-reading claude-opus-5-6
-libSceErrorDialog.sprx 0x460
+libSceErrorDialog.sprx 0x460; source of the type: model-reading claude-opus-5-6
+libSceErrorDialog.sprx 0x8c6
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceErrorDialog.yaml gives 1 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the

@@ -29,7 +29,7 @@ A negative SCE error code otherwise; an error of
 sceKernelGetProsperoSystemSwVersion is returned unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8002002D"
+.It Er SCE_KERNEL_ERROR_EOPNOTSUPP Pq 0x8002002d
 The upper 16 bits of sdk_version are above those of the system software version.
 .El
 .Sh SEE ALSO
@@ -41,8 +41,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelCheckProsperoSdkVersion.html#evidence-ps5, which
-prospero/libkernel.h links.
+abi.orbkit.dev/libkernel/sceKernelCheckProsperoSdkVersion.html#evidence-ps5,
+which prospero/libkernel.h links.
 .Bl -bullet
 .It
 sceKernelCheckProsperoSdkVersion \(em NID cvFtKaAYbHE.

@@ -39,27 +39,27 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8029000A"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_INDEX Pq 0x8029000a
 index is not 0 or 1.
-.It Bq Er "0x8029000B"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not the handle of an open port.
-.It Bq Er "0x8029001B"
+.It Er SCE_VIDEO_OUT_ERROR_PORT_UNSUPPORTED_FUNCTION Pq 0x8029001b
 The kind of the port has no cursor.
-.It Bq Er "0x81230002"
+.It Er SCE_VIDEO_OUT_SYS_ERROR_CURSOR_PERMISSION_DENIED Pq 0x81230002
 The driver request fails with EPERM.
-.It Bq Er "0x81230003"
+.It Er SCE_VIDEO_OUT_SYS_ERROR_CURSOR_RESOURCE_NOT_READY Pq 0x81230003
 The driver request fails with ESRCH.
-.It Bq Er "0x80290013"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_MEMORY Pq 0x80290013
 The driver request fails with ENOMEM.
-.It Bq Er "0x80290002"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS Pq 0x80290002
 The driver request fails with EFAULT.
-.It Bq Er "0x80290001"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_VALUE Pq 0x80290001
 The driver request fails with EINVAL.
-.It Bq Er "0x81230001"
+.It Er SCE_VIDEO_OUT_SYS_ERROR_CURSOR_INVALID_PROCEDURE Pq 0x81230001
 The driver request fails with ENOTTY.
-.It Bq Er "0x80290017"
+.It Er SCE_VIDEO_OUT_ERROR_OVERFLOW Pq 0x80290017
 The driver request fails with EAGAIN.
-.It Bq Er "0x802900FF"
+.It Er SCE_VIDEO_OUT_ERROR_FATAL Pq 0x802900ff
 handle is -1, or the driver request fails for another reason.
 .El
 .Sh SEE ALSO
@@ -72,7 +72,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutCursorSetHotSpot.html#evidence, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutCursorSetHotSpot.html#evidence, which
 orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

@@ -15,7 +15,7 @@ NID
 .Sy "gyTyVn+bXMw" .
 .Sh SYNOPSIS
 .In orbis/libSceImeDialog.h
-.Ft "uint32_t"
+.Ft "int32_t"
 .Fn sceImeDialogTerm "void"
 .Sh DESCRIPTION
 Terminates the current IME dialog session and releases its associated resources.
@@ -23,7 +23,10 @@ Terminates the current IME dialog session and releases its associated resources.
 The return value is 32 bits wide.
 Returns 0 on success, or an SCE error code on failure.
 .Sh ERRORS
-The errors are not known.
+.Bl -tag -width Er
+.It Er SCE_IME_DIALOG_ERROR_NOT_IN_USE Pq 0x80bc0107
+No dialog is in use.
+.El
 .Sh SEE ALSO
 .Xr sceImeDialogGetStatus 3
 .Sh HISTORY
@@ -34,7 +37,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceImeDialog/sceImeDialogTerm.html#evidence, which
+abi.orbkit.dev/libSceImeDialog/sceImeDialogTerm.html#evidence, which
 orbis/libSceImeDialog.h links.
 .Bl -bullet
 .It
@@ -69,11 +72,13 @@ Warning: Every parameter name and type below, and the return type, are choices
 from names/libSceImeDialog.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: reading libSceImeDialog.sprx 0x2700
-.It
 source of the doc: reading libSceImeDialog.sprx 0x2700
 .It
 source of the returns_doc: reading libSceImeDialog.sprx 0x2700
+.It
+source of the returns: model-reading claude-opus-5-6 libSceImeDialog.sprx 0x271f
+.It
+source of the errors: model-reading claude-opus-5-6 libSceImeDialog.sprx 0x27f3
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceImeDialog.yaml gives 0 integer
 argument(s), within the measured no floor .. no ceiling, which do not fix the

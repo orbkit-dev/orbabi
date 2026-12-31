@@ -49,11 +49,11 @@ The result of the request to the system comes back unchanged, and also an error
 of the first check of the common part of the parameters.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80B8000D"
+.It Er SCE_COMMON_DIALOG_ERROR_ARG_NULL Pq 0x80b8000d
 parameters is NULL.
-.It Bq Er "0x80B8000A"
+.It Er SCE_COMMON_DIALOG_ERROR_PARAM_INVALID Pq 0x80b8000a
 A value of the parameters is not valid.
-.It Bq Er "0x80B80003"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_INITIALIZED Pq 0x80b80003
 The library is not initialized: sceMsgDialogInitialize did not succeed, or
 sceMsgDialogTerminate was called after it.
 .El
@@ -65,7 +65,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMsgDialog.native/sceMsgDialogOpen.html#evidence-ps5, which
+abi.orbkit.dev/libSceMsgDialog.native/sceMsgDialogOpen.html#evidence-ps5, which
 prospero/libSceMsgDialog.native.h links.
 .Bl -bullet
 .It

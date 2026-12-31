@@ -34,12 +34,12 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8A6D0003"
+.It Er SCE_AGC_DRIVER_ERROR_INVALID Pq 0x8a6d0003
 queue is NULL, or the entry address at +0x40 of the queue is 0. In submit mode 1
 the function does not check the entry address of a graphics queue.
-.It Bq Er "0x8A6D0007"
+.It Er SCE_AGC_DRIVER_ERROR_MEM Pq 0x8a6d0007
 The kernel cannot unmap the compute queue.
-.It Bq Er "0x8A6D0008"
+.It Er SCE_AGC_DRIVER_ERROR_KMD Pq 0x8a6d0008
 The device of the GPU cannot be closed.
 .El
 .Sh SEE ALSO
@@ -50,7 +50,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAgcDriver/sceAgcDriverDestroyQueue.html#evidence-ps5, which
+abi.orbkit.dev/libSceAgcDriver/sceAgcDriverDestroyQueue.html#evidence-ps5, which
 prospero/libSceAgcDriver.h links.
 .Bl -bullet
 .It

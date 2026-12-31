@@ -43,41 +43,41 @@ The main driver returns the number of the attribute that it used, 0 to 3. A
 negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80290002"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS Pq 0x80290002
 addresses or attribute is NULL.
-.It Bq Er "0x8029000B"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not the handle of an open port.
-.It Bq Er "0x802900FF"
+.It Er SCE_VIDEO_OUT_ERROR_FATAL Pq 0x802900ff
 The driver of the port has no function for this.
-.It Bq Er "0x80290001"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_VALUE Pq 0x80290001
 The main driver gives this: buffer_count or start_index is not valid, the
 reserved bytes of attribute from +0x1c on are not 0, or the driver does not
 allow the width with the tiling mode.
-.It Bq Er "0x8029000F"
+.It Er SCE_VIDEO_OUT_ERROR_NO_EMPTY_SLOT Pq 0x8029000f
 The main driver gives this: all four attributes of the port are in use.
-.It Bq Er "0x80290010"
+.It Er SCE_VIDEO_OUT_ERROR_SLOT_OCCUPIED Pq 0x80290010
 The main driver gives this: one of the buffer indexes already has a buffer.
-.It Bq Er "0x80290003"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_PIXEL_FORMAT Pq 0x80290003
 The main driver gives this: it does not support the pixel format of attribute.
-.It Bq Er "0x80290004"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_PITCH Pq 0x80290004
 The main driver gives this: the pitch of attribute is not valid, for example
 smaller than the width.
-.It Bq Er "0x80290005"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_RESOLUTION Pq 0x80290005
 The main driver gives this: it does not support the width and height of
 attribute.
-.It Bq Er "0x80290007"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_TILING_MODE Pq 0x80290007
 The main driver gives this: the tiling mode of attribute is not valid.
-.It Bq Er "0x80290008"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ASPECT_RATIO Pq 0x80290008
 The main driver gives this: the aspect ratio of attribute is not 0.
-.It Bq Er "0x8029001A"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_OPTION Pq 0x8029001a
 The main driver gives this: it does not support the option bits at +0x18 of
 attribute.
-.It Bq Er "0x80290013"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_MEMORY Pq 0x80290013
 The main driver gives this: the query of the memory of a buffer fails, or the
 memory does not have the protection bit 0x10 or the kind that the driver needs.
-.It Bq Er "0x80290014"
+.It Er SCE_VIDEO_OUT_ERROR_MEMORY_NOT_PHYSICALLY_CONTIGUOUS Pq 0x80290014
 The main driver gives this: a buffer is not contiguous in physical memory.
-.It Bq Er "0x80290015"
+.It Er SCE_VIDEO_OUT_ERROR_MEMORY_INVALID_ALIGNMENT Pq 0x80290015
 The main driver gives this: the address of a buffer does not have the necessary
 alignment.
 .El
@@ -91,7 +91,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutRegisterBuffers.html#evidence, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutRegisterBuffers.html#evidence, which
 orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

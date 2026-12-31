@@ -33,7 +33,7 @@ A negative SCE error code on failure: 0x80020016, or 0x80020000 + errno when the
 mapping fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 flags has a bit that is not allowed, for example 0x8000 or 0x80000, protection
 has a bit outside 0x3f7, length is 0 or not a multiple of 0x4000, or *address is
 null with the flag 0x10 from SDK version 0x1700000 on.
@@ -47,7 +47,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelMapFlexibleMemory.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelMapFlexibleMemory.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It

@@ -31,10 +31,10 @@ After the library checked the arguments, this is the result of the request to
 the service.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80990002"
+.It Er SCE_BGFT_ERROR_NOT_INITIALIZED Pq 0x80990002
 The library has no client: sceBgftServiceInit or sceBgftServiceIntInit did not
 make one, or sceBgftServiceTerm or sceBgftServiceIntTerm removed it.
-.It Bq Er "0x80990004"
+.It Er SCE_BGFT_ERROR_INVALID_ARGUMENT Pq 0x80990004
 task_id is -1.
 .El
 .Sh SEE ALSO
@@ -45,7 +45,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceBgft/sceBgftServiceIntDownloadPauseTask.html#evidence-ps5,
+abi.orbkit.dev/libSceBgft/sceBgftServiceIntDownloadPauseTask.html#evidence-ps5,
 which prospero/libSceBgft.h links.
 .Bl -bullet
 .It

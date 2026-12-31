@@ -33,13 +33,13 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 address is NULL.
-.It Bq Er "0x80920003"
+.It Er SCE_PAD_ERROR_INVALID_HANDLE Pq 0x80920003
 handle is not an open pad.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library is not initialized. scePadInit does this.
-.It Bq Er "0x80920007"
+.It Er SCE_PAD_ERROR_DEVICE_NOT_CONNECTED Pq 0x80920007
 No device is connected, or the device has another vendor ID or product ID.
 .El
 .Sh SEE ALSO
@@ -52,7 +52,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadGetBluetoothAddress.html#evidence, which
+abi.orbkit.dev/libScePad/scePadGetBluetoothAddress.html#evidence, which
 orbis/libScePad.h links.
 .Bl -bullet
 .It

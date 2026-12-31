@@ -56,7 +56,7 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8002000d"
+.It Er SCE_KERNEL_ERROR_EACCES Pq 0x8002000d
 find_next is 0 and no mapping holds addr.
 .El
 .Sh SEE ALSO
@@ -70,7 +70,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelVirtualQuery.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelVirtualQuery.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

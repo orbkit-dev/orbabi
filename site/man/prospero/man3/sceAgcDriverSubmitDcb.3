@@ -31,22 +31,22 @@ bits at +8, and a byte at +0xc.
 The result of sceAgcDriverSubmitCommandBuffer.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8A6D0105"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_LOCK Pq 0x8a6d0105
 The mutex of the queue cannot be locked.
-.It Bq Er "0x8A6D0106"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_FINAL Pq 0x8a6d0106
 In submit mode 1, the kernel refuses the command buffers.
-.It Bq Er "0x8A6D0100"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT Pq 0x8a6d0100
 In a submit mode other than 1, the kernel refuses to submit to the queue, and
 the status of the refusal is not 0x5c.
-.It Bq Er "0x8A6D0101"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_GEN Pq 0x8a6d0101
 In a submit mode other than 1, the kernel refuses to submit to the queue, and
 the status of the refusal is 0x5c.
-.It Bq Er "0x8A6D0102"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_FRAME Pq 0x8a6d0102
 In a submit mode other than 1, the kernel refuses the default state, and the
 status of the refusal is not 0x5c.
 The driver sends the default state with the first submission and with the first
 one after a suspend point.
-.It Bq Er "0x8A6D0103"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_FRAME_GEN Pq 0x8a6d0103
 In a submit mode other than 1, the kernel refuses the default state, and the
 status of the refusal is 0x5c.
 The driver sends the default state with the first submission and with the first
@@ -60,7 +60,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAgcDriver/sceAgcDriverSubmitDcb.html#evidence-ps5, which
+abi.orbkit.dev/libSceAgcDriver/sceAgcDriverSubmitDcb.html#evidence-ps5, which
 prospero/libSceAgcDriver.h links.
 .Bl -bullet
 .It

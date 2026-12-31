@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceKeyboard.h
 .Ft "int32_t"
-.Fn sceKeyboardSetProcessPrivilege "uint32_t privilege"
+.Fn sceKeyboardSetProcessPrivilege "uint8_t privilege"
 .Sh DESCRIPTION
 Sends a privilege value for the keyboard to the driver.
 .Bl -tag -width Ds
@@ -32,7 +32,7 @@ A negative error code on failure.
 An error of the driver comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80DA0005"
+.It Er SCE_DBG_KEYBOARD_ERROR_NOT_INITIALIZED Pq 0x80da0005
 The device /dev/hid is not open. sceKeyboardInit opens it.
 .El
 .Sh SEE ALSO
@@ -45,8 +45,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceKeyboard/sceKeyboardSetProcessPrivilege.html#evidence, which
-orbis/libSceKeyboard.h links.
+abi.orbkit.dev/libSceKeyboard/sceKeyboardSetProcessPrivilege.html#evidence,
+which orbis/libSceKeyboard.h links.
 .Bl -bullet
 .It
 sceKeyboardSetProcessPrivilege \(em NID K1A7IJp5xYc.
@@ -84,9 +84,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceKeyboard.sprx
 .It
 source of the errors: model-reading claude-opus-5-6 libSceKeyboard.sprx 0x1592
 .It
-param 0 (privilege): source of the type: model-reading claude-opus-5-6
-libSceKeyboard.sprx 0x1573; source of the name: model-reading claude-opus-5-6
+param 0 (privilege): source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0x1573; source of the doc: model-reading claude-opus-5-6
+libSceKeyboard.sprx 0x1573; source of the type: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0x1573
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceKeyboard.yaml gives 1 integer

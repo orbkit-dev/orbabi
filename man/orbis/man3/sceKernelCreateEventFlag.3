@@ -31,7 +31,7 @@ A negative SCE error code on failure: 0x80020000 + errno when the system call
 fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 reserved is not 0.
 .El
 .Sh SEE ALSO
@@ -45,7 +45,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelCreateEventFlag.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelCreateEventFlag.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

@@ -36,9 +36,9 @@ After the library checked the arguments, this is the result of the request to
 the service.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80A30003"
+.It Er SCE_APP_INSTALLER_ERROR_PARAM Pq 0x80a30003
 id or slot is NULL.
-.It Bq Er "0x80A31000"
+.It Er SCE_APP_INST_UTIL_ERROR_NOT_INITIALIZED Pq 0x80a31000
 sceAppInstUtilInitialize was not called, or sceAppInstUtilTerminate was called
 as many times.
 .El
@@ -52,7 +52,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAppInstUtil/sceAppInstUtilGetPrimaryAppSlot.html#evidence,
+abi.orbkit.dev/libSceAppInstUtil/sceAppInstUtilGetPrimaryAppSlot.html#evidence,
 which orbis/libSceAppInstUtil.h links.
 .Bl -bullet
 .It

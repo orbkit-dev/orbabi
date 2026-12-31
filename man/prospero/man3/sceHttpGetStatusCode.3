@@ -33,16 +33,16 @@ check the stack.
 When the request itself failed, the function returns the error of the request.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80431001"
+.It Er SCE_HTTP_ERROR_BEFORE_INIT Pq 0x80431001
 The library is not started, or the context of the id is not active.
-.It Bq Er "0x80431076"
+.It Er SCE_HTTP_ERROR_INSUFFICIENT_STACKSIZE Pq 0x80431076
 The calling thread has less than 0x3FD0 bytes of stack left.
 Programs for an SDK older than 1.00 do not get this check.
-.It Bq Er "0x804311fe"
+.It Er SCE_HTTP_ERROR_INVALID_VALUE Pq 0x804311fe
 status_code is NULL.
-.It Bq Er "0x80431100"
+.It Er SCE_HTTP_ERROR_INVALID_ID Pq 0x80431100
 request_id is not a valid id.
-.It Bq Er "0x80431065"
+.It Er SCE_HTTP_ERROR_BEFORE_SEND Pq 0x80431065
 The request was not sent, or the response header has not arrived.
 .El
 .Sh SEE ALSO
@@ -53,7 +53,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpGetStatusCode.html#evidence-ps5, which
+abi.orbkit.dev/libSceHttp/sceHttpGetStatusCode.html#evidence-ps5, which
 prospero/libSceHttp.h links.
 .Bl -bullet
 .It

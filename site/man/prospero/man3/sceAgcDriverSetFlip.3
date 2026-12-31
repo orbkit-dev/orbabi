@@ -55,7 +55,7 @@ An error of sceVideoOutSubmitEopFlip or sceVideoOutGetBufferLabelAddress comes
 back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8029000A"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_INDEX Pq 0x8029000a
 buffer_index is not from -2 to 15.
 .El
 .Sh SEE ALSO
@@ -66,7 +66,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAgcDriver/sceAgcDriverSetFlip.html#evidence-ps5, which
+abi.orbkit.dev/libSceAgcDriver/sceAgcDriverSetFlip.html#evidence-ps5, which
 prospero/libSceAgcDriver.h links.
 .Bl -bullet
 .It

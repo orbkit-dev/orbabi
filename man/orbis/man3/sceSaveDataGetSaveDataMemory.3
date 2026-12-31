@@ -41,16 +41,16 @@ A negative SCE error code on failure.
 The function converts the errors of the library and of the server.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x809F0001"
+.It Er SCE_SAVE_DATA_ERROR_NOT_INITIALIZED Pq 0x809f0001
 The library is not initialized.
-.It Bq Er "0x809F0000"
+.It Er SCE_SAVE_DATA_ERROR_PARAMETER Pq 0x809f0000
 buffer is NULL, or size and offset do not fit the memory.
-.It Bq Er "0x809F0011"
+.It Er SCE_SAVE_DATA_ERROR_INVALID_LOGIN_USER Pq 0x809f0011
 No user with this user_id is logged in.
-.It Bq Er "0x809F0012"
+.It Er SCE_SAVE_DATA_ERROR_MEMORY_NOT_READY Pq 0x809f0012
 The save data memory of the user is not prepared.
 Use sceSaveDataSetupSaveDataMemory first.
-.It Bq Er "0x809F000B"
+.It Er SCE_SAVE_DATA_ERROR_INTERNAL Pq 0x809f000b
 All 10 tries to block the suspend failed with 0x80940025.
 An internal error without a conversion also gives this code.
 .El
@@ -64,7 +64,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSaveData/sceSaveDataGetSaveDataMemory.html#evidence, which
+abi.orbkit.dev/libSceSaveData/sceSaveDataGetSaveDataMemory.html#evidence, which
 orbis/libSceSaveData.h links.
 .Bl -bullet
 .It

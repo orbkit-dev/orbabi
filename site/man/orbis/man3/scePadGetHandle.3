@@ -34,9 +34,9 @@ Handle of the pad on success.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library is not initialized. scePadInit does this.
-.It Bq Er "0x80920008"
+.It Er SCE_PAD_ERROR_NO_HANDLE Pq 0x80920008
 The user has no open pad with this type and index, or the pad was opened with a
 device filter.
 .El
@@ -50,7 +50,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadGetHandle.html#evidence, which orbis/libScePad.h
+abi.orbkit.dev/libScePad/scePadGetHandle.html#evidence, which orbis/libScePad.h
 links.
 .Bl -bullet
 .It

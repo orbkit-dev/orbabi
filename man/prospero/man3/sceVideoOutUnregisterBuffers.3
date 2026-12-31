@@ -34,9 +34,9 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8029000b"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not an open video output.
-.It Bq Er "0x802900ff"
+.It Er SCE_VIDEO_OUT_ERROR_FATAL Pq 0x802900ff
 The driver of the port has no function to unregister buffers.
 .El
 .Sh SEE ALSO
@@ -47,8 +47,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutUnregisterBuffers.html#evidence-ps5, which
-prospero/libSceVideoOut.h links.
+abi.orbkit.dev/libSceVideoOut/sceVideoOutUnregisterBuffers.html#evidence-ps5,
+which prospero/libSceVideoOut.h links.
 .Bl -bullet
 .It
 sceVideoOutUnregisterBuffers \(em NID N5KDtkIjjJ4.

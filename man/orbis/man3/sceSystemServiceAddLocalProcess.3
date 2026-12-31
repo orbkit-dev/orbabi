@@ -43,9 +43,9 @@ The result of the launch service, 0 or positive, on success.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80940001"
+.It Er SCE_LNC_UTIL_ERROR_NOT_INITIALIZED Pq 0x80940001
 The launch library (LncUtil) of this image is not initialized.
-.It Bq Er "0x80940005"
+.It Er SCE_LNC_UTIL_ERROR_INVALID_PARAM Pq 0x80940005
 path or param is NULL, or the arguments have more than 0x1000 bytes.
 .El
 .Sh SEE ALSO
@@ -58,7 +58,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSystemService/sceSystemServiceAddLocalProcess.html#evidence,
+abi.orbkit.dev/libSceSystemService/sceSystemServiceAddLocalProcess.html#evidence,
 which orbis/libSceSystemService.h links.
 .Bl -bullet
 .It

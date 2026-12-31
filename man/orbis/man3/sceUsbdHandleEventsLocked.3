@@ -34,11 +34,11 @@ NULL sets no limit.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240001"
+.It Er SCE_USBD_ERROR_IO Pq 0x80240001
 The wait for events failed.
-.It Bq Er "0x80240007"
+.It Er SCE_USBD_ERROR_TIMEOUT Pq 0x80240007
 The time limit is over and the error number of the thread is 35 (EAGAIN).
-.It Bq Er "0x8024000A"
+.It Er SCE_USBD_ERROR_INTERRUPTED Pq 0x8024000a
 A signal interrupted the wait.
 .El
 .Sh SEE ALSO
@@ -51,7 +51,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdHandleEventsLocked.html#evidence, which
+abi.orbkit.dev/libSceUsbd/sceUsbdHandleEventsLocked.html#evidence, which
 orbis/libSceUsbd.h links.
 .Bl -bullet
 .It

@@ -32,11 +32,11 @@ Number of devices.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 list is NULL.
-.It Bq Er "0x80240005"
+.It Er SCE_USBD_ERROR_NOT_FOUND Pq 0x80240005
 The library is not initialized.
-.It Bq Er "0x8024000B"
+.It Er SCE_USBD_ERROR_NO_MEM Pq 0x8024000b
 There is no memory.
 .El
 .Sh SEE ALSO
@@ -49,7 +49,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdGetDeviceList.html#evidence, which
+abi.orbkit.dev/libSceUsbd/sceUsbdGetDeviceList.html#evidence, which
 orbis/libSceUsbd.h links.
 .Bl -bullet
 .It

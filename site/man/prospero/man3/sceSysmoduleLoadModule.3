@@ -52,14 +52,14 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x805A1000"
+.It Er SCE_SYSMODULE_ERROR_INVALID_VALUE Pq 0x805a1000
 id is not valid.
-.It Bq Er "0x805A10FF"
+.It Er SCE_SYSMODULE_ERROR_FATAL Pq 0x805a10ff
 The lock of the library failed, or the entry of the module is not valid.
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 The start of the module failed, and the SDK version of the process is before PS5
 9.00 or PS4 11.50.
-.It Bq Er "0x80020064"
+.It Er SCE_KERNEL_ERROR_ESTART Pq 0x80020064
 The start of the module failed, and the SDK version of the process is PS5 9.00,
 PS4 11.50 or later.
 .El
@@ -71,7 +71,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSysmodule/sceSysmoduleLoadModule.html#evidence-ps5, which
+abi.orbkit.dev/libSceSysmodule/sceSysmoduleLoadModule.html#evidence-ps5, which
 prospero/libSceSysmodule.h links.
 .Bl -bullet
 .It

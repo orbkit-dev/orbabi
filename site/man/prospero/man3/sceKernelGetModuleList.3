@@ -38,13 +38,13 @@ Receives the number of modules.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020001"
+.It Er SCE_KERNEL_ERROR_EPERM Pq 0x80020001
 The system call failed with errno 1 (EPERM).
-.It Bq Er "0x8002000c"
+.It Er SCE_KERNEL_ERROR_ENOMEM Pq 0x8002000c
 The system call failed with errno 0xc (ENOMEM).
-.It Bq Er "0x8002000e"
+.It Er SCE_KERNEL_ERROR_EFAULT Pq 0x8002000e
 The system call failed with errno 0xe (EFAULT).
-.It Bq Er "0x80020000"
+.It Er SCE_KERNEL_ERROR_UNKNOWN Pq 0x80020000
 The system call failed with another errno value.
 .El
 .Sh SEE ALSO
@@ -56,7 +56,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelGetModuleList.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelGetModuleList.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It

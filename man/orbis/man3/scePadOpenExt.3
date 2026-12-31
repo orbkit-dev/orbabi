@@ -42,15 +42,15 @@ A negative error code on failure.
 An error of the pad driver or of sceMbusAddHandleByUserId comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 type is not 0 or 2, index is not 0, filter is NULL, the lowest product ID is
 above the highest, or the function reads the option byte and it is above 3.
-.It Bq Er "0x80920004"
+.It Er SCE_PAD_ERROR_ALREADY_OPENED Pq 0x80920004
 The user already has an open pad with this type, the index 0 and the same vendor
 ID, whose product ID range contains the lowest or the highest product ID of
 filter.
 Or no pad slot is free.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library is not initialized. scePadInit does this.
 .El
 .Sh SEE ALSO
@@ -63,7 +63,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadOpenExt.html#evidence, which orbis/libScePad.h links.
+abi.orbkit.dev/libScePad/scePadOpenExt.html#evidence, which orbis/libScePad.h
+links.
 .Bl -bullet
 .It
 scePadOpenExt \(em NID WFIiSfXGUq8.

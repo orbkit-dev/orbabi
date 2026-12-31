@@ -30,11 +30,11 @@ The return value is 32 bits wide.
 A negative SCE error code when it is not loaded or on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x805A1000"
+.It Er SCE_SYSMODULE_ERROR_INVALID_VALUE Pq 0x805a1000
 id is 0 or not in the module table.
-.It Bq Er "0x805A1001"
+.It Er SCE_SYSMODULE_ERROR_UNLOADED Pq 0x805a1001
 The module is not loaded.
-.It Bq Er "0x805A10FF"
+.It Er SCE_SYSMODULE_ERROR_FATAL Pq 0x805a10ff
 The function cannot lock the mutex of the library.
 .El
 .Sh SEE ALSO
@@ -47,7 +47,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSysmodule/sceSysmoduleIsLoaded.html#evidence, which
+abi.orbkit.dev/libSceSysmodule/sceSysmoduleIsLoaded.html#evidence, which
 orbis/libSceSysmodule.h links.
 .Bl -bullet
 .It

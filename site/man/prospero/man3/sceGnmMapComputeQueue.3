@@ -41,17 +41,17 @@ Id of the queue on success: pipe_id * 8 + queue_id + 1. An SCE error code, with
 bit 31 set, on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80d17000"
+.It Er SCE_GNM_ERROR_COMPUTEQUEUE_INVALID_PIPE_ID Pq 0x80d17000
 pipe_id is more than 6.
-.It Bq Er "0x80d17001"
+.It Er SCE_GNM_ERROR_COMPUTEQUEUE_INVALID_QUEUE_ID Pq 0x80d17001
 queue_id is more than 7.
-.It Bq Er "0x80d17002"
+.It Er SCE_GNM_ERROR_COMPUTEQUEUE_INVALID_RING_SIZE Pq 0x80d17002
 ring_size is not a power of two.
-.It Bq Er "0x80d17003"
+.It Er SCE_GNM_ERROR_COMPUTEQUEUE_INVALID_RING_BASE_ADDR Pq 0x80d17003
 ring_base is not a multiple of 256.
-.It Bq Er "0x80d17004"
+.It Er SCE_GNM_ERROR_COMPUTEQUEUE_INVALID_READ_PTR_ADDR Pq 0x80d17004
 read_pointer is not a multiple of 4.
-.It Bq Er "0x80d170ff"
+.It Er SCE_GNM_ERROR_COMPUTEQUEUE_INTERNAL Pq 0x80d170ff
 The driver did not map the queue.
 .El
 .Sh SEE ALSO
@@ -64,7 +64,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceGnmDriver/sceGnmMapComputeQueue.html#evidence-ps5, which
+abi.orbkit.dev/libSceGnmDriver/sceGnmMapComputeQueue.html#evidence-ps5, which
 prospero/libSceGnmDriver.h links.
 .Bl -bullet
 .It

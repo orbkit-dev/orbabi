@@ -34,9 +34,9 @@ A negative SCE error code on another failure.
 For SDK 2.00 or newer, the error 0x80960002 comes back without a conversion.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x809F0001"
+.It Er SCE_SAVE_DATA_ERROR_NOT_INITIALIZED Pq 0x809f0001
 The library is not initialized.
-.It Bq Er "0x809F000B"
+.It Er SCE_SAVE_DATA_ERROR_INTERNAL Pq 0x809f000b
 The system does not know the user, or another internal error.
 .El
 .Sh SEE ALSO
@@ -49,8 +49,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSaveData/sceSaveDataGetUpdatedDataCount.html#evidence, which
-orbis/libSceSaveData.h links.
+abi.orbkit.dev/libSceSaveData/sceSaveDataGetUpdatedDataCount.html#evidence,
+which orbis/libSceSaveData.h links.
 .Bl -bullet
 .It
 sceSaveDataGetUpdatedDataCount \(em NID OYmnApJ9q+U.

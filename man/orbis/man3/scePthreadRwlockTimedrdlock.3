@@ -36,11 +36,11 @@ The return value is 32 bits wide.
 A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8002003C"
+.It Er SCE_KERNEL_ERROR_ETIMEDOUT Pq 0x8002003c
 The time is over.
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 *rwlock is 1: the lock is already destroyed.
-.It Bq Er "0x8002000C"
+.It Er SCE_KERNEL_ERROR_ENOMEM Pq 0x8002000c
 *rwlock is NULL and there is no memory for the lock.
 .El
 .Sh SEE ALSO
@@ -54,7 +54,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadRwlockTimedrdlock.html#evidence, which
+abi.orbkit.dev/libkernel/scePthreadRwlockTimedrdlock.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

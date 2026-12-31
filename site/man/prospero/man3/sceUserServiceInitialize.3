@@ -34,9 +34,9 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80960003"
+.It Er SCE_USER_SERVICE_ERROR_ALREADY_INITIALIZED Pq 0x80960003
 The library is already initialized.
-.It Bq Er "0x80960005"
+.It Er SCE_USER_SERVICE_ERROR_INVALID_ARGUMENT Pq 0x80960005
 *priority is not in the range from 0x100 to 0x2ff.
 .El
 .Sh SEE ALSO
@@ -47,8 +47,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUserService/sceUserServiceInitialize.html#evidence-ps5, which
-prospero/libSceUserService.h links.
+abi.orbkit.dev/libSceUserService/sceUserServiceInitialize.html#evidence-ps5,
+which prospero/libSceUserService.h links.
 .Bl -bullet
 .It
 sceUserServiceInitialize \(em NID j3YMu1MVNNo.

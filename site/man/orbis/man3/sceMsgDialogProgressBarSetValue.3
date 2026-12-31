@@ -34,13 +34,13 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80B8000B"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_RUNNING Pq 0x80b8000b
 The dialog is not running.
-.It Bq Er "0x80B8000F"
+.It Er SCE_COMMON_DIALOG_ERROR_NOT_SUPPORTED Pq 0x80b8000f
 The dialog has no progress bar.
-.It Bq Er "0x80B8000A"
+.It Er SCE_COMMON_DIALOG_ERROR_PARAM_INVALID Pq 0x80b8000a
 bar is not 0.
-.It Bq Er "0x80B8000E"
+.It Er SCE_COMMON_DIALOG_ERROR_UNEXPECTED_FATAL Pq 0x80b8000e
 The client of the dialog has no shared data.
 .El
 .Sh SEE ALSO
@@ -53,8 +53,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMsgDialog/sceMsgDialogProgressBarSetValue.html#evidence, which
-orbis/libSceMsgDialog.h links.
+abi.orbkit.dev/libSceMsgDialog/sceMsgDialogProgressBarSetValue.html#evidence,
+which orbis/libSceMsgDialog.h links.
 .Bl -bullet
 .It
 sceMsgDialogProgressBarSetValue \(em NID wTpfglkmv34.

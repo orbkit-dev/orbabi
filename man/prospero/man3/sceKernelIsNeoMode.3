@@ -16,13 +16,11 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelIsNeoMode
+.Fn sceKernelIsNeoMode "void"
 .Sh DESCRIPTION
 Returns the kernel value kern.neomode.
 The function reads the value with sysctlbyname on each call and does not check
 the result of sysctlbyname.
-.Pp
-The arguments are not known.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 The 32-bit value of kern.neomode, unchanged. 0 when sysctlbyname writes no
@@ -38,7 +36,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelIsNeoMode.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelIsNeoMode.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It
@@ -101,13 +99,21 @@ unknown, which is a result, and not arity zero
 image libkernel.sprx, firmware 13.60, sha256 f89a698bf7a0.... ABI-31, ABI-38,
 ABI-6, ABI-7.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/ps5/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-5 libkernel.sprx 0x217cf
 .It
 source of the doc: model-reading claude-opus-5-5 libkernel.sprx 0x217a0
 .It
 source of the returns_doc: model-reading claude-opus-5-5 libkernel.sprx 0x217bb
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 0 integer
+argument(s), within the measured no floor .. ceiling 0, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x21790
 .El

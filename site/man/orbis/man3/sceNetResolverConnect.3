@@ -47,15 +47,15 @@ A negative error code on failure, also an error of the query or of the socket.
 The function also stores the error number for sceNetErrnoLoc.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410116"
+.It Er SCE_NET_ERROR_EINVAL Pq 0x80410116
 connection is NULL, host_name is NULL, empty or longer than 255 characters,
 timeout or retry in options is not valid, or the value at +0xC of options is not
 0.
 .It Bq Er "0x804101EC"
 The structure is not prepared.
-.It Bq Er "0x80410109"
+.It Er SCE_NET_ERROR_EBADF Pq 0x80410109
 The structure was used already.
 .It Bq Er "0x804101EB"
 The host has no address that accepts the connection within the time limit.
@@ -70,7 +70,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetResolverConnect.html#evidence, which
+abi.orbkit.dev/libSceNet/sceNetResolverConnect.html#evidence, which
 orbis/libSceNet.h links.
 .Bl -bullet
 .It

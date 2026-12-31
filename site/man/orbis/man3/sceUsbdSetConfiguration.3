@@ -31,12 +31,12 @@ For 0 the function selects the configuration number 0xff.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 handle is NULL or has no device.
 Or config is negative, the library finds no configuration with this value, or
 the change failed.
 The search stops at the first descriptor that the library cannot read.
-.It Bq Er "0x80240006"
+.It Er SCE_USBD_ERROR_BUSY Pq 0x80240006
 An interface of the device is claimed.
 .El
 .Sh SEE ALSO
@@ -49,7 +49,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdSetConfiguration.html#evidence, which
+abi.orbkit.dev/libSceUsbd/sceUsbdSetConfiguration.html#evidence, which
 orbis/libSceUsbd.h links.
 .Bl -bullet
 .It

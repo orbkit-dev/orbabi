@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceIme.h
 .Ft "void"
-.Fn sceImeParamInit "void *param"
+.Fn sceImeParamInit "SceImeParam *param"
 .Sh DESCRIPTION
 Sets the first values of the parameters for sceImeOpen: the user ID becomes -1
 and all other bytes become 0. The function does nothing when param is NULL.
@@ -36,7 +36,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeParamInit.html#evidence-ps5, which
+abi.orbkit.dev/libSceIme/sceImeParamInit.html#evidence-ps5, which
 prospero/libSceIme.h links.
 .Bl -bullet
 .It
@@ -72,10 +72,10 @@ source of the returns: model-reading claude-opus-5-6 libSceIme.sprx 0x490
 .It
 source of the doc: model-reading claude-opus-5-6 libSceIme.sprx 0x490
 .It
-param 0 (param): source of the type: model-reading claude-opus-5-6
-libSceIme.sprx 0x490; source of the name: model-reading claude-opus-5-6
+param 0 (param): source of the name: model-reading claude-opus-5-6
 libSceIme.sprx 0x490; source of the doc: model-reading claude-opus-5-6
-libSceIme.sprx 0x490
+libSceIme.sprx 0x490; source of the type: model-reading claude-opus-5-6
+libSceIme.sprx 0x4a7
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceIme.yaml gives 1 integer
 argument(s), within the measured floor 1 .. no ceiling, which do not fix the

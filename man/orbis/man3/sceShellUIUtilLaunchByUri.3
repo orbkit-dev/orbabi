@@ -37,15 +37,15 @@ A negative status that the shell service gives when the function connects also
 comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80BA0020"
+.It Er SCE_SHELL_UTIL_ERROR_PARAM_INVALID Pq 0x80ba0020
 uri is NULL or has 0x1000 characters or more, or param is NULL or its size is
 not 8.
-.It Bq Er "0x80BA0001"
+.It Er SCE_SHELL_UTIL_ERROR_NOT_INITIALIZED Pq 0x80ba0001
 sceShellUIUtilInitialize was not called.
-.It Bq Er "0x80BA001F"
+.It Er SCE_SHELL_UTIL_ERROR_SERVICE_BUSY Pq 0x80ba001f
 The function cannot reach the shell service, or it lost the connection and the
 second try failed too.
-.It Bq Er "0x80BA001E"
+.It Er SCE_SHELL_UTIL_ERROR_UNEXPECTED_FATAL Pq 0x80ba001e
 The function cannot set up the connection, or the shell service gave another
 error.
 .El
@@ -59,7 +59,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceShellUIUtil/sceShellUIUtilLaunchByUri.html#evidence, which
+abi.orbkit.dev/libSceShellUIUtil/sceShellUIUtilLaunchByUri.html#evidence, which
 orbis/libSceShellUIUtil.h links.
 .Bl -bullet
 .It

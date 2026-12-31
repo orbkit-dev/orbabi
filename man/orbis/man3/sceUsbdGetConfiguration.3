@@ -30,9 +30,9 @@ Receives the value of the configuration.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 handle or config is NULL.
-.It Bq Er "0x8024000B"
+.It Er SCE_USBD_ERROR_NO_MEM Pq 0x8024000b
 The library cannot get the descriptor of the active configuration.
 .El
 .Sh SEE ALSO
@@ -45,7 +45,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdGetConfiguration.html#evidence, which
+abi.orbkit.dev/libSceUsbd/sceUsbdGetConfiguration.html#evidence, which
 orbis/libSceUsbd.h links.
 .Bl -bullet
 .It

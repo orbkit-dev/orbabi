@@ -50,7 +50,7 @@ header has wrong values, or the header or the palette is missing, wrong or in
 the wrong place.
 .It Bq Er "SCE_PNG_DEC_ERROR_UNSUPPORT_DATA"
 The width or the height is more than 1000000 and less than 0x80000000.
-.It Bq Er "0x80690012"
+.It Er SCE_PNG_DEC_ERROR_DECODE_ERROR Pq 0x80690012
 Another error of libpng, for example data that ends too early, a wrong checksum,
 an unknown critical chunk, or a width or a height of 0x80000000 or more.
 .It Bq Er "SCE_PNG_DEC_ERROR_FATAL"
@@ -66,7 +66,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePngDec/scePngDecParseHeader.html#evidence, which
+abi.orbkit.dev/libScePngDec/scePngDecParseHeader.html#evidence, which
 orbis/libScePngDec.h links.
 .Bl -bullet
 .It

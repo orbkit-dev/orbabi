@@ -44,21 +44,21 @@ A negative SCE error code on failure: 0x80020000 + the error number when the
 system call that loads the file fails.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80020002"
+.It Er SCE_KERNEL_ERROR_ENOENT Pq 0x80020002
 The system call that loads the file failed with ENOENT, or the library could not
 make an entry for the module.
-.It Bq Er "0x80020003"
+.It Er SCE_KERNEL_ERROR_ESRCH Pq 0x80020003
 The library could not read the parameters of the module.
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 flags is not 0, option is not NULL, or the start of the process is not complete.
 Also when the start function of the module returned a negative value in a
 program with an SDK version of 2.00 or later; the function then unloaded the
 module.
-.It Bq Er "0x80020023"
+.It Er SCE_KERNEL_ERROR_EAGAIN Pq 0x80020023
 There are too many modules.
-.It Bq Er "0x80020008"
+.It Er SCE_KERNEL_ERROR_ENOEXEC Pq 0x80020008
 The parameter block of the module is too small.
-.It Bq Er "0x80020063"
+.It Er SCE_KERNEL_ERROR_ESDKVERSION Pq 0x80020063
 The module needs a newer SDK version than the system supports.
 .El
 .Sh SEE ALSO
@@ -72,7 +72,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelLoadStartModule.html#evidence, which
+abi.orbkit.dev/libkernel/sceKernelLoadStartModule.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

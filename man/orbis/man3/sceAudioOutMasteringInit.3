@@ -34,9 +34,9 @@ The result is -1 when the function cannot make the shared memory.
 An error of the audio service comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000f"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not initialized.
-.It Bq Er "0x80260201"
+.It Er SCE_AUDIO_OUT_ERROR_MASTERING_INVALID_API_PARAM Pq 0x80260201
 flags is not 0.
 .El
 .Sh SEE ALSO
@@ -49,7 +49,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutMasteringInit.html#evidence, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutMasteringInit.html#evidence, which
 orbis/libSceAudioOut.h links.
 .Bl -bullet
 .It

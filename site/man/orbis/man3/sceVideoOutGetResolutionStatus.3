@@ -41,11 +41,11 @@ of its own when the kernel refuses its request: 0x80290001, 0x80290002,
 0x802900FF.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80290002"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS Pq 0x80290002
 status is NULL.
-.It Bq Er "0x8029000B"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not the handle of an open port.
-.It Bq Er "0x8029001B"
+.It Er SCE_VIDEO_OUT_ERROR_PORT_UNSUPPORTED_FUNCTION Pq 0x8029001b
 The driver of the port has no function for this.
 .El
 .Sh SEE ALSO
@@ -58,8 +58,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutGetResolutionStatus.html#evidence, which
-orbis/libSceVideoOut.h links.
+abi.orbkit.dev/libSceVideoOut/sceVideoOutGetResolutionStatus.html#evidence,
+which orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It
 sceVideoOutGetResolutionStatus \(em NID 6kPnj51T62Y.

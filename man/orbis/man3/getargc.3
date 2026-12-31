@@ -5,7 +5,7 @@
 .Os PS4
 .Sh NAME
 .Nm getargc
-.Nd "not described"
+.Nd "Returns the number of arguments that the program got at its start"
 .Sh LIBRARY
 Library
 .Sy "libkernel" ,
@@ -16,13 +16,12 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.unprefixed.h
 .Ft "int32_t"
-.Fn getargc
+.Fn getargc "void"
 .Sh DESCRIPTION
-Not described.
-.Pp
-The arguments are not known.
+Returns the number of arguments that the program got at its start.
 .Sh RETURN VALUES
 The return value is 32 bits wide.
+Number of arguments.
 .Sh ERRORS
 The errors are not known.
 .Sh SEE ALSO
@@ -36,8 +35,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/getargc.html#evidence, which orbis/libkernel.unprefixed.h
-links.
+abi.orbkit.dev/libkernel/getargc.html#evidence, which
+orbis/libkernel.unprefixed.h links.
 .Bl -bullet
 .It
 getargc \(em NID iKJMWrAumPE.
@@ -64,9 +63,25 @@ not established \(em ceiling: no call site in the caller corpus (system modules,
 .It
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-6.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the function and returns: console-run 2026-09-27-nonsce1
+.It
+source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x2a620
+.It
+source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x2a620
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 0 integer
+argument(s), within the measured no floor .. no ceiling, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x2a620
+.It
+No float or stack argument: this follows from the argument count chosen, 0, a
+person's reading that the function takes no argument, not from a measurement
+(orbatlas decision-15).
 .El

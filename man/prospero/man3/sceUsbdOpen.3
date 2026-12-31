@@ -34,16 +34,16 @@ When device is NULL, the function does not write it.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80240002"
+.It Er SCE_USBD_ERROR_INVALID_ARG Pq 0x80240002
 device or handle is NULL.
-.It Bq Er "0x80240006"
+.It Er SCE_USBD_ERROR_BUSY Pq 0x80240006
 The device is open already.
-.It Bq Er "0x8024000B"
+.It Er SCE_USBD_ERROR_NO_MEM Pq 0x8024000b
 There is no memory for the transfers of the device.
-.It Bq Er "0x80240004"
+.It Er SCE_USBD_ERROR_NO_DEVICE Pq 0x80240004
 The library cannot open the file of the device, or another device has this file
 now.
-.It Bq Er "0x802400FF"
+.It Er SCE_USBD_ERROR_FATAL Pq 0x802400ff
 A request to the device failed.
 .El
 .Sh SEE ALSO
@@ -54,8 +54,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceUsbd/sceUsbdOpen.html#evidence-ps5, which prospero/libSceUsbd.h
-links.
+abi.orbkit.dev/libSceUsbd/sceUsbdOpen.html#evidence-ps5, which
+prospero/libSceUsbd.h links.
 .Bl -bullet
 .It
 sceUsbdOpen \(em NID VJ6oMq-Di2U.

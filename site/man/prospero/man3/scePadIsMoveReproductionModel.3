@@ -30,12 +30,12 @@ The return value is 32 bits wide.
 negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920007"
+.It Er SCE_PAD_ERROR_DEVICE_NOT_CONNECTED Pq 0x80920007
 scePadInit was not called, handle is not an open pad, or the pad has no device
 with vendor id 0x54c and product id 0x3d5 or 0xc5e.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library was closed while the function ran.
-.It Bq Er "0x80920003"
+.It Er SCE_PAD_ERROR_INVALID_HANDLE Pq 0x80920003
 The pad was closed while the function ran.
 .El
 .Sh SEE ALSO
@@ -46,7 +46,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadIsMoveReproductionModel.html#evidence-ps5, which
+abi.orbkit.dev/libScePad/scePadIsMoveReproductionModel.html#evidence-ps5, which
 prospero/libScePad.h links.
 .Bl -bullet
 .It

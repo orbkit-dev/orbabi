@@ -37,22 +37,22 @@ The return value is 32 bits wide.
 A negative SCE error code on failure, also an error of the driver of the port.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80290002"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_ADDRESS Pq 0x80290002
 status is NULL, or the request of the main driver fails with EFAULT.
-.It Bq Er "0x8029000B"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_HANDLE Pq 0x8029000b
 handle is not the handle of an open port.
-.It Bq Er "0x8029001B"
+.It Er SCE_VIDEO_OUT_ERROR_PORT_UNSUPPORTED_FUNCTION Pq 0x8029001b
 The driver of the port has no function for the flip status.
 The function tests that entry, but calls the one for the vertical blank status.
-.It Bq Er "0x80290001"
+.It Er SCE_VIDEO_OUT_ERROR_INVALID_VALUE Pq 0x80290001
 The request of the main driver fails with EPERM or EINVAL.
-.It Bq Er "0x8029100C"
+.It Er SCE_VIDEO_OUT_ERROR_ENOMEM Pq 0x8029100c
 The request of the main driver fails with ENOMEM.
-.It Bq Er "0x80290009"
+.It Er SCE_VIDEO_OUT_ERROR_RESOURCE_BUSY Pq 0x80290009
 The request of the main driver fails with EBUSY.
-.It Bq Er "0x8029001C"
+.It Er SCE_VIDEO_OUT_ERROR_UNSUPPORTED_OPERATION Pq 0x8029001c
 The request of the main driver fails with EOPNOTSUPP.
-.It Bq Er "0x802900FF"
+.It Er SCE_VIDEO_OUT_ERROR_FATAL Pq 0x802900ff
 The request of the main driver fails with another error.
 .El
 .Sh SEE ALSO
@@ -65,7 +65,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceVideoOut/sceVideoOutGetVblankStatus.html#evidence, which
+abi.orbkit.dev/libSceVideoOut/sceVideoOutGetVblankStatus.html#evidence, which
 orbis/libSceVideoOut.h links.
 .Bl -bullet
 .It

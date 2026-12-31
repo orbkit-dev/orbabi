@@ -37,15 +37,15 @@ A negative error code on failure.
 The function also stores the error number for sceNetErrnoLoc.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410116"
+.It Er SCE_NET_ERROR_EINVAL Pq 0x80410116
 name is NULL, size is below 0x1000 or flags is not 0.
-.It Bq Er "0x8041013F"
+.It Er SCE_NET_ERROR_ENAMETOOLONG Pq 0x8041013f
 The name is too long.
-.It Bq Er "0x80410117"
+.It Er SCE_NET_ERROR_ENFILE Pq 0x80410117
 All pool entries are in use.
-.It Bq Er "0x804101CE"
+.It Er SCE_NET_ERROR_ENOALLOCMEM Pq 0x804101ce
 There is not enough memory.
 .El
 .Sh SEE ALSO
@@ -56,7 +56,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetPoolCreate.html#evidence-ps5, which
+abi.orbkit.dev/libSceNet/sceNetPoolCreate.html#evidence-ps5, which
 prospero/libSceNet.h links.
 .Bl -bullet
 .It

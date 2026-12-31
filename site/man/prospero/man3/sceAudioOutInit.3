@@ -28,16 +28,16 @@ The return value is 32 bits wide.
 A negative error code on failure, or -1 when the mutex for the start is missing.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000e"
+.It Er SCE_AUDIO_OUT_ERROR_ALREADY_INIT Pq 0x8026000e
 The library is already started.
-.It Bq Er "0x80260002"
+.It Er SCE_AUDIO_OUT_ERROR_BUSY Pq 0x80260002
 The mutex for the ports could not be made, or the audio out2 part failed with an
 error that has no other code.
-.It Bq Er "0x80268002"
+.It Er SCE_AUDIO_OUT2_ERROR_OUT_OF_RESOURCE Pq 0x80268002
 The mutex for the users could not be made: scePthreadMutexInit gave 0x80020023.
-.It Bq Er "0x80268003"
+.It Er SCE_AUDIO_OUT2_ERROR_OUT_OF_MEMORY Pq 0x80268003
 The mutex for the users could not be made: there is not enough memory.
-.It Bq Er "0x80268000"
+.It Er SCE_AUDIO_OUT2_ERROR_FATAL Pq 0x80268000
 The mutex for the users could not be made for another reason.
 .El
 .Sh SEE ALSO
@@ -48,7 +48,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutInit.html#evidence-ps5, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutInit.html#evidence-ps5, which
 prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It

@@ -31,14 +31,14 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80990001"
+.It Er SCE_BGFT_ERROR_ALREADY_INITIALIZED Pq 0x80990001
 The library has a client already.
-.It Bq Er "0x80990004"
+.It Er SCE_BGFT_ERROR_INVALID_ARGUMENT Pq 0x80990004
 param or the heap address is NULL, the size is less than 0x100000, or the number
 at +0xc is not 0.
-.It Bq Er "0x80990011"
+.It Er SCE_BGFT_ERROR_HEAP_NOMEM Pq 0x80990011
 The library cannot allocate memory from the heap.
-.It Bq Er "0x80990050"
+.It Er SCE_BGFT_ERROR_FATAL Pq 0x80990050
 The library cannot make or connect the client.
 .El
 .Sh SEE ALSO
@@ -51,7 +51,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceBgft/sceBgftServiceIntInit.html#evidence, which
+abi.orbkit.dev/libSceBgft/sceBgftServiceIntInit.html#evidence, which
 orbis/libSceBgft.h links.
 .Bl -bullet
 .It

@@ -34,11 +34,11 @@ A negative error code on failure.
 An error of the driver comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x803b0001"
+.It Er SCE_HID_ERROR_INVALID_ARGUMENT Pq 0x803b0001
 The byte at +4 of param is not 0.
-.It Bq Er "0x80df0001"
+.It Er SCE_MOUSE_ERROR_INVALID_ARG Pq 0x80df0001
 param or data is NULL.
-.It Bq Er "0x80df0005"
+.It Er SCE_MOUSE_ERROR_NOT_INITIALIZED Pq 0x80df0005
 The library is not initialized, or the device /dev/hid is not open. sceMouseInit
 does both.
 .El
@@ -50,8 +50,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceMouse/sceMouseVirtualDeviceAddDevice.html#evidence-ps5, which
-prospero/libSceMouse.h links.
+abi.orbkit.dev/libSceMouse/sceMouseVirtualDeviceAddDevice.html#evidence-ps5,
+which prospero/libSceMouse.h links.
 .Bl -bullet
 .It
 sceMouseVirtualDeviceAddDevice \(em NID JB6ycme-yJ8.

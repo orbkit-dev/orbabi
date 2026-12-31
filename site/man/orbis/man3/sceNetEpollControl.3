@@ -43,15 +43,15 @@ The function also stores the error number for sceNetErrnoLoc, but not when the
 library is not initialized.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804101C8"
+.It Er SCE_NET_ERROR_ENOTINIT Pq 0x804101c8
 The library is not initialized.
-.It Bq Er "0x80410116"
+.It Er SCE_NET_ERROR_EINVAL Pq 0x80410116
 operation is not 1 to 3, event is NULL or its event bits are 0 for operation 1
 or 2, or event is not NULL for operation 3.
-.It Bq Er "0x80410111"
+.It Er SCE_NET_ERROR_EEXIST Pq 0x80410111
 The object is already there, for operation 1. The call has then removed its read
 events, or its write events when it had no read events.
-.It Bq Er "0x80410109"
+.It Er SCE_NET_ERROR_EBADF Pq 0x80410109
 The object is not there for operation 3, or epoll_id or id is not valid.
 .El
 .Sh SEE ALSO
@@ -64,8 +64,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNet/sceNetEpollControl.html#evidence, which orbis/libSceNet.h
-links.
+abi.orbkit.dev/libSceNet/sceNetEpollControl.html#evidence, which
+orbis/libSceNet.h links.
 .Bl -bullet
 .It
 sceNetEpollControl \(em NID ZVw46bsasAk.

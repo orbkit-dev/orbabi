@@ -35,9 +35,9 @@ A negative SCE error code on failure: 0x80020000 + the error number.
 .Sh ERRORS
 On failure it returns one of these (orbis/kernel_error.h):
 .Bl -tag -width Er
-.It Er ORBIS_KERNEL_ERROR_ETIMEDOUT Pq 0x8002003c
+.It Er SCE_KERNEL_ERROR_ETIMEDOUT Pq 0x8002003c
 The time is over.
-.It Er ORBIS_KERNEL_ERROR_EINVAL Pq 0x80020016
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 sem is not a semaphore.
 .El
 .Sh SEE ALSO
@@ -51,7 +51,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadSemTimedwait.html#evidence, which
+abi.orbkit.dev/libkernel/scePthreadSemTimedwait.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

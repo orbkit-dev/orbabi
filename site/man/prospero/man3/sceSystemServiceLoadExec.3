@@ -36,9 +36,9 @@ A negative error code.
 The function returns only on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80a10003"
+.It Er SCE_SYSTEM_SERVICE_ERROR_PARAMETER Pq 0x80a10003
 path is NULL, or the arguments are too long.
-.It Bq Er "0x80a10005"
+.It Er SCE_SYSTEM_SERVICE_ERROR_REJECTED Pq 0x80a10005
 The system does not allow the program to start the executable.
 .El
 .Sh SEE ALSO
@@ -49,8 +49,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSystemService/sceSystemServiceLoadExec.html#evidence-ps5, which
-prospero/libSceSystemService.h links.
+abi.orbkit.dev/libSceSystemService/sceSystemServiceLoadExec.html#evidence-ps5,
+which prospero/libSceSystemService.h links.
 .Bl -bullet
 .It
 sceSystemServiceLoadExec \(em NID JoBqSQt1yyA.

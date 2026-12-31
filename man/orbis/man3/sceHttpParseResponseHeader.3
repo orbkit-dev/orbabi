@@ -40,11 +40,11 @@ It is 0 when the value is empty; then *value is NULL.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804321FE"
+.It Er SCE_HTTP_ERROR_PARSE_HTTP_INVALID_VALUE Pq 0x804321fe
 name, value or value_size is NULL.
-.It Bq Er "0x80432025"
+.It Er SCE_HTTP_ERROR_PARSE_HTTP_NOT_FOUND Pq 0x80432025
 There is no field with this name, or size is 0.
-.It Bq Er "0x80432060"
+.It Er SCE_HTTP_ERROR_PARSE_HTTP_INVALID_RESPONSE Pq 0x80432060
 header is NULL.
 .El
 .Sh SEE ALSO
@@ -57,7 +57,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpParseResponseHeader.html#evidence, which
+abi.orbkit.dev/libSceHttp/sceHttpParseResponseHeader.html#evidence, which
 orbis/libSceHttp.h links.
 .Bl -bullet
 .It

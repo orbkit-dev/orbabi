@@ -40,17 +40,17 @@ The text can be replaced also when the function returns such an error or
 0x80bc0009.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0002"
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
 The IME is not open.
-.It Bq Er "0x80bc0006"
+.It Er SCE_IME_ERROR_INVALID_TEXT Pq 0x80bc0006
 The text has a surrogate character or a line break that is not allowed.
-.It Bq Er "0x80bc0030"
+.It Er SCE_IME_ERROR_INVALID_PARAM Pq 0x80bc0030
 length is 0, in a PS4 program made with an SDK version before 1.56.
-.It Bq Er "0x80bc0031"
+.It Er SCE_IME_ERROR_INVALID_ADDRESS Pq 0x80bc0031
 text is NULL.
-.It Bq Er "0x80bc00ff"
+.It Er SCE_IME_ERROR_INTERNAL Pq 0x80bc00ff
 The lock of the mutex of the library failed.
-.It Bq Er "0x80bc0009"
+.It Er SCE_IME_ERROR_IME_SUSPENDING Pq 0x80bc0009
 The IME server is suspended or gone.
 .El
 .Sh SEE ALSO
@@ -61,8 +61,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeSetText.html#evidence-ps5, which prospero/libSceIme.h
-links.
+abi.orbkit.dev/libSceIme/sceImeSetText.html#evidence-ps5, which
+prospero/libSceIme.h links.
 .Bl -bullet
 .It
 sceImeSetText \(em NID ieCNrVrzKd4.

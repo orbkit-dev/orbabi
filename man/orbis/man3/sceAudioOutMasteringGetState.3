@@ -33,11 +33,11 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80260201"
+.It Er SCE_AUDIO_OUT_ERROR_MASTERING_INVALID_API_PARAM Pq 0x80260201
 state is NULL.
-.It Bq Er "0x80260203"
+.It Er SCE_AUDIO_OUT_ERROR_MASTERING_NOT_INITIALIZED Pq 0x80260203
 sceAudioOutMasteringInit was not called.
-.It Bq Er "0x80260204"
+.It Er SCE_AUDIO_OUT_ERROR_MASTERING_INVALID_STATES_ID Pq 0x80260204
 The number at +0 of state is not the number of the state in the shared memory,
 which is 1.
 .El
@@ -51,7 +51,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutMasteringGetState.html#evidence, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutMasteringGetState.html#evidence, which
 orbis/libSceAudioOut.h links.
 .Bl -bullet
 .It

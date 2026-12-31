@@ -37,13 +37,13 @@ system call.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8002000E"
+.It Er SCE_KERNEL_ERROR_EFAULT Pq 0x8002000e
 The system call gave the error number 14 (EFAULT).
-.It Bq Er "0x80020003"
+.It Er SCE_KERNEL_ERROR_ESRCH Pq 0x80020003
 The system call gave the error number 3 (ESRCH).
-.It Bq Er "0x80020001"
+.It Er SCE_KERNEL_ERROR_EPERM Pq 0x80020001
 The system call gave the error number 1 (EPERM).
-.It Bq Er "0x80020016"
+.It Er SCE_KERNEL_ERROR_EINVAL Pq 0x80020016
 The system call failed with another error number.
 .El
 .Sh SEE ALSO
@@ -55,7 +55,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelGetModuleInfoInternal.html#evidence-ps5, which
+abi.orbkit.dev/libkernel/sceKernelGetModuleInfoInternal.html#evidence-ps5, which
 prospero/libkernel.h links.
 .Bl -bullet
 .It

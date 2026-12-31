@@ -47,11 +47,11 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80433060"
+.It Er SCE_HTTP_ERROR_INVALID_URL Pq 0x80433060
 url is NULL or is not a valid URL.
-.It Bq Er "0x804311FE"
+.It Er SCE_HTTP_ERROR_INVALID_VALUE Pq 0x804311fe
 required_size is NULL, and element or pool is NULL too.
-.It Bq Er "0x80431022"
+.It Er SCE_HTTP_ERROR_OUT_OF_MEMORY Pq 0x80431022
 pool is too small.
 .El
 .Sh SEE ALSO
@@ -64,8 +64,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpUriParse.html#evidence, which orbis/libSceHttp.h
-links.
+abi.orbkit.dev/libSceHttp/sceHttpUriParse.html#evidence, which
+orbis/libSceHttp.h links.
 .Bl -bullet
 .It
 sceHttpUriParse \(em NID IWalAn-guFs.

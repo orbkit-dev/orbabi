@@ -1,8 +1,10 @@
 # orbabi
 
-Declarations for the PlayStation 4's system API, generated: C headers (`include/orbis/`), a manual
-page for every declared function (`man/man3/`), the report of which libc functions the system
-provides (`include/libc-report.md`) and the public site (`site/`).
+Declarations for the system API of the PlayStation 4 and the PlayStation 5, generated: C headers for
+each console (`include/orbis/`, `include/prospero/`) and common ones that choose between them
+(`include/orbabi/`), a manual page for every declared function (`man/man3/`), the report of which libc
+functions the system provides (`include/libc-report.md`) and the public site (`site/`), served at
+[abi.orbkit.dev](https://abi.orbkit.dev).
 
 Every file here is **generated** by [orbatlas](https://github.com/orbkit-dev/orbatlas)'s `atlas-cli`
 from [orbdata](https://github.com/orbkit-dev/orbdata), and **never edited by hand**. Every count,
@@ -12,6 +14,24 @@ Each header asserts its sizes and offsets with `_Static_assert`, and names where
 A wrong declaration is fixed in orbdata (or in orbatlas) and this tree generated again.
 
 `orbabi.toml` records the orbdata commit and the orbatlas commit the tree was generated from.
+
+## Using the headers
+
+Put `include/` on the compiler's include path. A program for both consoles includes the common header:
+
+```c
+#include <orbabi/libScePad.h>
+```
+
+It includes `orbis/libScePad.h` where `__ORBIS__` is defined and `prospero/libScePad.h` where
+`__PROSPERO__` is. Neither, both, or a library that the console does not have stops the build with a
+message. The common header declares nothing itself, so where the two consoles declare a function
+differently, the program sees the difference. A program for one console may include that console's
+header directly.
+
+`include/orbabi/libraries.json` lists, for each common header, the library and the module on each
+console, for a script that links: a library's name can differ (`libSceSaveData` on PlayStation 4 is
+`libSceSaveData_native` on PlayStation 5).
 
 ## Generating it again
 

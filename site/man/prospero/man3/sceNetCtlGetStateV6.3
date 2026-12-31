@@ -32,9 +32,9 @@ When the library has an override function for this request, the function returns
 its result.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80412101"
+.It Er SCE_NET_CTL_ERROR_NOT_INITIALIZED Pq 0x80412101
 The library is not initialized.
-.It Bq Er "0x80412107"
+.It Er SCE_NET_CTL_ERROR_INVALID_ADDR Pq 0x80412107
 state is NULL.
 .El
 .Sh SEE ALSO
@@ -45,7 +45,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceNetCtl/sceNetCtlGetStateV6.html#evidence-ps5, which
+abi.orbkit.dev/libSceNetCtl/sceNetCtlGetStateV6.html#evidence-ps5, which
 prospero/libSceNetCtl.h links.
 .Bl -bullet
 .It

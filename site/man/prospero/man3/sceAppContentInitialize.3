@@ -34,14 +34,14 @@ For SDK 1.50 or newer, the bytes 0 to 3 and 8 to 0x27 must be 0 before the call.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80D90001"
+.It Er SCE_APP_CONTENT_ERROR_NOT_INITIALIZED Pq 0x80d90001
 The start code of the library has not run, or the library is stopped.
-.It Bq Er "0x80D90002"
+.It Er SCE_APP_CONTENT_ERROR_PARAMETER Pq 0x80d90002
 init_param or boot_param is NULL or has a byte that must be 0 and is not.
 The function checks this only for SDK 1.50 or newer.
-.It Bq Er "0x80D9000A"
+.It Er SCE_APP_CONTENT_ERROR_INTERNAL Pq 0x80d9000a
 The server gave an error that the library does not pass on.
-.It Bq Er "0x80D90003"
+.It Er SCE_APP_CONTENT_ERROR_BUSY Pq 0x80d90003
 The library is initialized already.
 The function checks this only for SDK 1.50 or newer.
 .El
@@ -53,7 +53,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAppContent/sceAppContentInitialize.html#evidence-ps5, which
+abi.orbkit.dev/libSceAppContent/sceAppContentInitialize.html#evidence-ps5, which
 prospero/libSceAppContent.h links.
 .Bl -bullet
 .It

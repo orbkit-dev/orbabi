@@ -54,18 +54,18 @@ A negative SCE error code on failure.
 Another error of the flip request comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80D11000"
+.It Er SCE_GNM_ERROR_SUBMISSION_FAILED_INVALID_ARGUMENT Pq 0x80d11000
 dcb_gpu_addrs or dcb_sizes_in_bytes is NULL, ccb_gpu_addrs is NULL but
 ccb_sizes_in_bytes is not, a DCB size is 0, or a size is larger than 0x3FFFFC
 bytes.
-.It Bq Er "0x80D11080"
+.It Er SCE_GNM_ERROR_SUBMISSION_AND_FLIP_FAILED_INVALID_COMMAND_BUFFER Pq 0x80d11080
 The last DCB does not end with the packet that prepares the flip, or a GPU
 address in that packet is not valid.
-.It Bq Er "0x80D11081"
+.It Er SCE_GNM_ERROR_SUBMISSION_AND_FLIP_FAILED_INVALID_QUEUE_FULL Pq 0x80d11081
 The flip queue of the video output is full.
-.It Bq Er "0x80D11082"
+.It Er SCE_GNM_ERROR_SUBMISSION_AND_FLIP_FAILED_REQUEST_FAILED Pq 0x80d11082
 display_buffer_index is 0xFFFFFFFF.
-.It Bq Er "0x80D110FF"
+.It Er SCE_GNM_ERROR_SUBMISSION_FAILED_INTERNAL_ERROR Pq 0x80d110ff
 The graphics driver did not accept the command buffers.
 .El
 .Sh SEE ALSO
@@ -80,7 +80,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceGnmDriver/sceGnmSubmitAndFlipCommandBuffers.html#evidence,
+abi.orbkit.dev/libSceGnmDriver/sceGnmSubmitAndFlipCommandBuffers.html#evidence,
 which orbis/libSceGnmDriver.h links.
 .Bl -bullet
 .It

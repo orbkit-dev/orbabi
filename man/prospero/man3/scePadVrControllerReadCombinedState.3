@@ -32,13 +32,13 @@ Receives the data.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920003"
+.It Er SCE_PAD_ERROR_INVALID_HANDLE Pq 0x80920003
 A handle is not an open pad, or a pad is not a VR controller.
 In a process that is not a PS4 process, from SDK version 6.00, also when the
 left pad is not of type 3 or the right pad is not of type 4.
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 data is NULL.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 scePadInit was not called.
 .El
 .Sh SEE ALSO
@@ -49,7 +49,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadVrControllerReadCombinedState.html#evidence-ps5,
+abi.orbkit.dev/libScePad/scePadVrControllerReadCombinedState.html#evidence-ps5,
 which prospero/libScePad.h links.
 .Bl -bullet
 .It

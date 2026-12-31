@@ -40,13 +40,13 @@ The return value is 32 bits wide.
 A negative error code on failure, also an error of the lock of the cache.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80431001"
+.It Er SCE_HTTP_ERROR_BEFORE_INIT Pq 0x80431001
 The library is not started.
-.It Bq Er "0x804311FE"
+.It Er SCE_HTTP_ERROR_INVALID_VALUE Pq 0x804311fe
 buffer and required_size are both NULL.
-.It Bq Er "0x80431100"
+.It Er SCE_HTTP_ERROR_INVALID_ID Pq 0x80431100
 context_id is not a valid id.
-.It Bq Er "0x80431104"
+.It Er SCE_HTTP_ERROR_OUT_OF_SIZE Pq 0x80431104
 buffer is too small.
 .El
 .Sh SEE ALSO
@@ -59,7 +59,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpAuthCacheExport.html#evidence, which
+abi.orbkit.dev/libSceHttp/sceHttpAuthCacheExport.html#evidence, which
 orbis/libSceHttp.h links.
 .Bl -bullet
 .It

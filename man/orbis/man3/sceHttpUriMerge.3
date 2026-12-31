@@ -44,11 +44,11 @@ A negative error code on failure.
 The function also returns the errors of sceHttpUriParse and sceHttpUriBuild.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x804311FE"
+.It Er SCE_HTTP_ERROR_INVALID_VALUE Pq 0x804311fe
 url or relative_url is NULL, or option is not 0.
-.It Bq Er "0x80431022"
+.It Er SCE_HTTP_ERROR_OUT_OF_MEMORY Pq 0x80431022
 out is too small.
-.It Bq Er "0x80433060"
+.It Er SCE_HTTP_ERROR_INVALID_URL Pq 0x80433060
 url or relative_url is not a valid URL.
 .El
 .Sh SEE ALSO
@@ -61,8 +61,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceHttp/sceHttpUriMerge.html#evidence, which orbis/libSceHttp.h
-links.
+abi.orbkit.dev/libSceHttp/sceHttpUriMerge.html#evidence, which
+orbis/libSceHttp.h links.
 .Bl -bullet
 .It
 sceHttpUriMerge \(em NID 3lgQ5Qk42ok.

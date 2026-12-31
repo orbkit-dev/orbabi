@@ -30,9 +30,9 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80bc0002"
+.It Er SCE_IME_ERROR_NOT_OPENED Pq 0x80bc0002
 No keyboard is open.
-.It Bq Er "0x80bc0010"
+.It Er SCE_IME_ERROR_INVALID_USER_ID Pq 0x80bc0010
 No keyboard is open for this user.
 .El
 .Sh SEE ALSO
@@ -43,7 +43,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceIme/sceImeKeyboardClose.html#evidence-ps5, which
+abi.orbkit.dev/libSceIme/sceImeKeyboardClose.html#evidence-ps5, which
 prospero/libSceIme.h links.
 .Bl -bullet
 .It

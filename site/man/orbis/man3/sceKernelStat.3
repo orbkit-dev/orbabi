@@ -48,7 +48,7 @@ NID
 .In orbis/libkernel.h
 .In orbis/kernel_error.h
 .Ft "int"
-.Fn sceKernelStat "char *path" "struct stat *ub"
+.Fn sceKernelStat "const char *path" "struct stat *ub"
 .Sh DESCRIPTION
 The
 .Fn sceKernelStat
@@ -238,7 +238,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/sceKernelStat.html#evidence, which orbis/libkernel.h links.
+abi.orbkit.dev/libkernel/sceKernelStat.html#evidence, which orbis/libkernel.h
+links.
 .Bl -bullet
 .It
 sceKernelStat \(em NID eV9wAD2riIA.
@@ -345,8 +346,9 @@ Nothing here measures a name or a return type.
 source of the returns: freebsd 5ed7eb0d97ba4436218e810f61bd059acba984c2
 sys/kern/syscalls.master:366
 .It
-param 0 (path): source of the name and type: freebsd
-5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:366
+param 0 (path): source of the name: freebsd
+5ed7eb0d97ba4436218e810f61bd059acba984c2 sys/kern/syscalls.master:366; source of
+the type: model-reading claude-opus-5-6 libkernel.sprx 0x163d4
 .It
 param 1 (ub): name and type proposed from Free\&BSD's lib/libc/sys/stat.2:45 at
 Free\&BSD 11 @ 5ed7eb0d97ba (BSD licence), matched by the errno-wrapper

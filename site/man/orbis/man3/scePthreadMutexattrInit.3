@@ -29,7 +29,7 @@ The return value is 32 bits wide.
 A negative SCE error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8002000C"
+.It Er SCE_KERNEL_ERROR_ENOMEM Pq 0x8002000c
 There is not enough memory for the object.
 .El
 .Sh SEE ALSO
@@ -47,7 +47,7 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libkernel/scePthreadMutexattrInit.html#evidence, which
+abi.orbkit.dev/libkernel/scePthreadMutexattrInit.html#evidence, which
 orbis/libkernel.h links.
 .Bl -bullet
 .It

@@ -32,13 +32,13 @@ A negative SCE error code on failure.
 An error of the driver comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8A6C002F"
+.It Er SCE_AGC_ERROR_INIT_NOT_CALLED Pq 0x8a6c002f
 The library is not initialized.
-.It Bq Er "0x8A6D0105"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_LOCK Pq 0x8a6d0105
 The mutex of the graphics queue cannot be locked.
 When the driver handled its second graphics queue first, it returns the result
 for that queue instead.
-.It Bq Er "0x8A6D0107"
+.It Er SCE_AGC_DRIVER_ERROR_SUBMIT_SUSPENDPOINT_FINAL Pq 0x8a6d0107
 The kernel refuses the request for the suspend point.
 .El
 .Sh SEE ALSO
@@ -49,8 +49,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAgc/sceAgcSuspendPointAndCheckStatus.html#evidence-ps5, which
-prospero/libSceAgc.h links.
+abi.orbkit.dev/libSceAgc/sceAgcSuspendPointAndCheckStatus.html#evidence-ps5,
+which prospero/libSceAgc.h links.
 .Bl -bullet
 .It
 sceAgcSuspendPointAndCheckStatus \(em NID b+fis+WZ3Ig.

@@ -35,9 +35,9 @@ which comes back unchanged, or -1 when the request itself fails; errno then has
 the reason.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The pad driver is not open.
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 capability is NULL.
 .El
 .Sh SEE ALSO
@@ -50,8 +50,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadGetCapability.html#evidence, which orbis/libScePad.h
-links.
+abi.orbkit.dev/libScePad/scePadGetCapability.html#evidence, which
+orbis/libScePad.h links.
 .Bl -bullet
 .It
 scePadGetCapability \(em NID qtasqbvwgV4.

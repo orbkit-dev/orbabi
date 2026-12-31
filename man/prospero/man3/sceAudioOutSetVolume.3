@@ -37,17 +37,17 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x8026000f"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_INIT Pq 0x8026000f
 The library is not started.
-.It Bq Er "0x80260004"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_POINTER Pq 0x80260004
 volumes is NULL.
-.It Bq Er "0x80260003"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_PORT Pq 0x80260003
 handle is not a port handle.
-.It Bq Er "0x80260013"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_FLAG Pq 0x80260013
 The low 8 bits of channel_mask are 0.
-.It Bq Er "0x80260001"
+.It Er SCE_AUDIO_OUT_ERROR_NOT_OPENED Pq 0x80260001
 The port is not open, or it is closing.
-.It Bq Er "0x80260009"
+.It Er SCE_AUDIO_OUT_ERROR_INVALID_VOLUME Pq 0x80260009
 A volume is more than 0x8000 or negative.
 .El
 .Sh SEE ALSO
@@ -58,7 +58,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceAudioOut/sceAudioOutSetVolume.html#evidence-ps5, which
+abi.orbkit.dev/libSceAudioOut/sceAudioOutSetVolume.html#evidence-ps5, which
 prospero/libSceAudioOut.h links.
 .Bl -bullet
 .It

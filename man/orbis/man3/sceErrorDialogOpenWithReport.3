@@ -16,15 +16,17 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceErrorDialog.h
 .Ft "int32_t"
-.Fn sceErrorDialogOpenWithReport "const void *param" "const char *report"
+.Fn sceErrorDialogOpenWithReport "const SceErrorDialogParam *param" "const char *report"
 .Sh DESCRIPTION
 Opens the dialog that shows an error code to the user, and gives the dialog
 service a report text.
 .Bl -tag -width Ds
 .It Fa "param"
-The parameters, 16 bytes: the size of the structure, 16, at +0x0, the error code
-to show at +0x4 and the user ID at +0x8, 32 bits each.
+The parameters, the same 16 bytes as for sceErrorDialogOpen: the size of the
+structure, 16, at +0x0, the error code to show at +0x4 and the user ID at +0x8,
+32 bits each.
 The 32 bits at +0xc must be 0. The error code must be negative.
+This function does not check the user ID.
 .It Fa "report"
 The text of the report, up to 16383 characters.
 .El
@@ -60,8 +62,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceErrorDialog/sceErrorDialogOpenWithReport.html#evidence, which
-orbis/libSceErrorDialog.h links.
+abi.orbkit.dev/libSceErrorDialog/sceErrorDialogOpenWithReport.html#evidence,
+which orbis/libSceErrorDialog.h links.
 .Bl -bullet
 .It
 sceErrorDialogOpenWithReport \(em NID wktCiyWoDTI.
@@ -103,10 +105,10 @@ source of the errors: model-reading claude-opus-5-6 libSceErrorDialog.sprx 0xb9f
 source of the returns_doc: model-reading claude-opus-5-6 libSceErrorDialog.sprx
 0xb9f
 .It
-param 0 (param): source of the type: model-reading claude-opus-5-6
-libSceErrorDialog.sprx 0x473; source of the name: model-reading claude-opus-5-6
-libSceErrorDialog.sprx 0x473; source of the doc: model-reading claude-opus-5-6
-libSceErrorDialog.sprx 0x473
+param 0 (param): source of the name: model-reading claude-opus-5-6
+libSceErrorDialog.sprx 0x473; source of the type: model-reading claude-opus-5-6
+libSceErrorDialog.sprx 0xa89; source of the doc: model-reading claude-opus-5-6
+libSceErrorDialog.sprx 0xa89
 .It
 param 1 (report): source of the type: model-reading claude-opus-5-6
 libSceErrorDialog.sprx 0x470; source of the name: model-reading claude-opus-5-6

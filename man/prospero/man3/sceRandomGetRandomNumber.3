@@ -37,11 +37,11 @@ When the read of the random device fails, the function returns the result of
 ioctl.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x817C0016"
+.It Er SCE_RANDOM_ERROR_INVALID Pq 0x817c0016
 buf is NULL, or size is larger than 64.
-.It Bq Er "0x817C001C"
+.It Er SCE_RANDOM_ERROR_OUT_OF_RESOURCES Pq 0x817c001c
 The random device did not open, because there are too many open files.
-.It Bq Er "0x817C00FF"
+.It Er SCE_RANDOM_ERROR_FATAL Pq 0x817c00ff
 The random device did not open for another reason, or the kernel gave no random
 bytes.
 .El
@@ -53,7 +53,7 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceRandom/sceRandomGetRandomNumber.html#evidence-ps5, which
+abi.orbkit.dev/libSceRandom/sceRandomGetRandomNumber.html#evidence-ps5, which
 prospero/libSceRandom.h links.
 .Bl -bullet
 .It

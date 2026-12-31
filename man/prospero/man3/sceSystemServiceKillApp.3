@@ -32,9 +32,9 @@ The return value is 32 bits wide.
 A negative error code on failure.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80940001"
+.It Er SCE_LNC_UTIL_ERROR_NOT_INITIALIZED Pq 0x80940001
 The launch library (LncUtil) of this image is not initialized.
-.It Bq Er "0x80A10009"
+.It Er SCE_SYSTEM_SERVICE_ERROR_NO_APP_INFO Pq 0x80a10009
 sceLncUtilKillApp gave the error 0x80940004: there is no information about the
 application.
 .El
@@ -46,8 +46,8 @@ This page describes firmware 13.60, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libSceSystemService/sceSystemServiceKillApp.html#evidence-ps5, which
-prospero/libSceSystemService.h links.
+abi.orbkit.dev/libSceSystemService/sceSystemServiceKillApp.html#evidence-ps5,
+which prospero/libSceSystemService.h links.
 .Bl -bullet
 .It
 sceSystemServiceKillApp \(em NID N4RkyJh7FtA.

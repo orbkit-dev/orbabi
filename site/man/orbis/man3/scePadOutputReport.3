@@ -37,21 +37,21 @@ When handle is not an open pad, the function returns 0 and sends nothing.
 An error of the pad driver comes back unchanged.
 .Sh ERRORS
 .Bl -tag -width Er
-.It Bq Er "0x80920001"
+.It Er SCE_PAD_ERROR_INVALID_ARG Pq 0x80920001
 data is NULL.
-.It Bq Er "0x80920005"
+.It Er SCE_PAD_ERROR_NOT_INITIALIZED Pq 0x80920005
 The library is not initialized. scePadInit does this.
-.It Bq Er "0x80920007"
+.It Er SCE_PAD_ERROR_DEVICE_NOT_CONNECTED Pq 0x80920007
 No device is connected, the device does not match the filter of the pad, or the
 byte at +0x29 of the device information is 0. The code does not show the meaning
 of this byte.
-.It Bq Er "0x80920101"
+.It Er SCE_PAD_ERROR_NOT_PERMITTED Pq 0x80920101
 The pad was opened without a device filter, or its type is not 0, 2 or 16.
-.It Bq Er "0x80920102"
+.It Er SCE_PAD_ERROR_INVALID_BUFFER_LENGTH Pq 0x80920102
 size is above 0x40.
-.It Bq Er "0x80920104"
+.It Er SCE_PAD_ERROR_INVALID_REPORT_ID Pq 0x80920104
 report_id is not from 0x30 to 0x4f.
-.It Bq Er "0x80920105"
+.It Er SCE_PAD_ERROR_SEND_AGAIN Pq 0x80920105
 The device is busy.
 The function gives this error only when bit 0 of the option byte in the filter
 is 1.
@@ -66,8 +66,8 @@ This page describes firmware 11.00, the image measured.
 How each fact above was learned: the image, the firmware, the method and the
 task.
 The same list is on the function's page of the site,
-orbkit.dev/libScePad/scePadOutputReport.html#evidence, which orbis/libScePad.h
-links.
+abi.orbkit.dev/libScePad/scePadOutputReport.html#evidence, which
+orbis/libScePad.h links.
 .Bl -bullet
 .It
 scePadOutputReport \(em NID DrUu8cPrje8.
