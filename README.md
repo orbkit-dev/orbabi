@@ -1,19 +1,50 @@
-# orbabi
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="orbabi: C headers and manual pages for the system API of the PlayStation 4 and 5, generated from measurements">
+</p>
 
-Declarations for the system API of the PlayStation 4 and the PlayStation 5, generated: C headers for
-each console (`include/orbis/`, `include/prospero/`) and common ones that choose between them
-(`include/orbabi/`), a manual page for every declared function (`man/man3/`), the report of which libc
-functions the system provides (`include/libc-report.md`) and the public site (`site/`), served at
-[abi.orbkit.dev](https://abi.orbkit.dev).
+<p align="center">
+  <img src="https://img.shields.io/badge/consoles-PS4%20%7C%20PS5-3355dd" alt="PS4 and PS5">
+  <img src="https://img.shields.io/badge/for-C%20%7C%20C%2B%2B-3355dd" alt="For C and C++">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Unlicense-3355dd" alt="Licence: Unlicense"></a>
+  <a href="#proudly-vibecoded"><img src="https://img.shields.io/badge/proudly-vibecoded-7844ff" alt="Proudly vibecoded"></a>
+</p>
 
-Every file here is **generated** by [orbatlas](https://github.com/orbkit-dev/orbatlas)'s `atlas-cli`
-from [orbdata](https://github.com/orbkit-dev/orbdata), and **never edited by hand**. Every count,
-width, offset and size in a header comes from a measurement of a binary Sony shipped, recorded in
-orbdata with the image and the firmware it came from; every name comes from a file a person wrote.
-Each header asserts its sizes and offsets with `_Static_assert`, and names where its facts came from.
-A wrong declaration is fixed in orbdata (or in orbatlas) and this tree generated again.
+<p align="center">
+  <a href="#using-the-headers">Using the headers</a> ·
+  <a href="#manual-pages">Manual pages</a> ·
+  <a href="#how-it-is-made">How it is made</a> ·
+  <a href="#generating-it-again">Generating it again</a> ·
+  <a href="#licence">Licence</a>
+</p>
 
-`orbabi.toml` records the orbdata commit and the orbatlas commit the tree was generated from.
+Sony does not publish the headers of its consoles. These are worked out from the consoles' own libraries: more than 1,100 functions of
+the PlayStation 4 and 1,300 of the PlayStation 5, in 45 and 44 headers, each function with a manual page.
+
+```c
+/**
+ * @brief Reads the current state of an open pad.
+ *
+ * When there is no new state and the device is connected, the function gives
+ * the last state again. For a device that is not connected, it gives a
+ * neutral state.
+ *
+ * @param handle Handle of the pad from scePadOpen.
+ * @param data Receives the state of the pad, 0x78 bytes.
+ *
+ * @return 0 on success. A negative error code on failure.
+ */
+int32_t scePadReadState(int32_t handle, ScePadData *data);
+```
+
+**Want to write a program?** Take [orbsdk](https://github.com/orbkit-dev/orbsdk): it has these headers, the compiler and the libraries.
+
+| Here | What it is |
+|---|---|
+| 🎮 `include/orbis/`, `include/prospero/` | the headers of the PlayStation 4 and of the PlayStation 5 |
+| 🔀 `include/orbabi/` | common headers, which choose the console's own |
+| 📄 `man/orbis/`, `man/prospero/` | a manual page for every declared function |
+| 📋 `include/libc-report.md` | which functions of libc the system provides |
+| 🌐 `site/` | the same as a website, which is not online yet |
 
 ## Using the headers
 
@@ -32,6 +63,26 @@ header directly.
 `include/orbabi/libraries.json` lists, for each common header, the library and the module on each
 console, for a script that links: a library's name can differ (`libSceSaveData` on PlayStation 4 is
 `libSceSaveData_native` on PlayStation 5).
+
+## Manual pages
+
+```sh
+man -M "$PWD/man/prospero" scePadReadState   # or man/orbis
+```
+
+## How it is made
+
+Every file in `include/`, `man/` and `site/` is **generated** by [orbatlas](https://github.com/orbkit-dev/orbatlas) from
+[orbdata](https://github.com/orbkit-dev/orbdata), and never edited by hand.
+
+- **Measured:** the sizes, offsets, widths and counts come from a binary that Sony shipped. orbdata records the image and the firmware.
+- **Chosen:** a name, a type or a description that no measurement gives is a choice. orbdata keeps its source.
+- **Checked:** the headers assert sizes and offsets with `_Static_assert`, so your compiler checks them too.
+- **Open about gaps:** a comment above a function says which parts of its declaration no measurement supports.
+
+`orbabi.toml` names the commits of orbdata and orbatlas behind this tree.
+
+**Found a mistake?** It is fixed in [orbdata](https://github.com/orbkit-dev/orbdata), and this tree is generated again.
 
 ## Generating it again
 
@@ -52,6 +103,21 @@ exits 0 when every file is what it would write and nothing else is there, and 1,
 when one is not.
 
 The history up to the first commit of orbabi's own is ps4-abi's, cut to `include/` and `man/`.
+
+## The repositories
+
+| Repository | Holds |
+|---|---|
+| 🧰 [orbsdk](https://github.com/orbkit-dev/orbsdk) | the SDK: write C and C++ for both consoles |
+| 📖 **orbabi** | the generated headers and manual pages |
+| 📏 [orbdata](https://github.com/orbkit-dev/orbdata) | the measurements, and the names chosen for what they cannot show |
+| 🔬 [orbatlas](https://github.com/orbkit-dev/orbatlas) | the tool that measures, names and generates |
+
+## Proudly vibecoded
+
+OrbKit is made by one person and a lot of Claude. Here that means that language models chose most of the names and wrote most of the
+descriptions, by reading the disassembly. orbdata records the model and the instruction behind each one, so you can check
+them. A description can still be wrong, and a correction is welcome.
 
 ## Licence
 
