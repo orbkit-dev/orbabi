@@ -82,7 +82,8 @@ Every file in `include/`, `man/` and `site/` is **generated** by [orbatlas](http
 
 `orbabi.toml` names the commits of orbdata and orbatlas behind this tree.
 
-**Found a mistake?** It is fixed in [orbdata](https://github.com/orbkit-dev/orbdata), and this tree is generated again.
+**Found a mistake?** Open [an issue in the community repository](https://github.com/orbkit-dev/community/issues). It is fixed in
+[orbdata](https://github.com/orbkit-dev/orbdata), and this tree is generated again.
 
 ## Generating it again
 
