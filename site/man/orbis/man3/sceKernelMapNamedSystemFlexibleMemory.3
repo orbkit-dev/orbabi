@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMapNamedSystemFlexibleMemory "void **addr" "size_t len" "int32_t prot" "int32_t flags" "const char *name"
+.Fn sceKernelMapNamedSystemFlexibleMemory "void **addr" "size_t len" "int32_t prot" "SceKernelMapFlags flags" "const char *name"
 .Sh DESCRIPTION
 Maps flexible memory of the system and gives the range a name.
 When only the naming fails, the function returns an error, but the memory stays
@@ -156,9 +156,9 @@ param 2 (prot): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x18438; source of the name: model-reading claude-opus-5-6 libkernel.sprx
 0x18438; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x18438
 .It
-param 3 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x1843a; source of the name: model-reading claude-opus-5-6
+param 3 (flags): source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x1843a; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x1843a; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x1843a
 .It
 param 4 (name): source of the type: model-reading claude-opus-5-6 libkernel.sprx

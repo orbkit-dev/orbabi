@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMapNamedDirectMemory "void **address" "size_t length" "int32_t protection" "int32_t flags" "int64_t offset" "uint64_t alignment" "const char *name"
+.Fn sceKernelMapNamedDirectMemory "void **address" "size_t length" "int32_t protection" "SceKernelMapFlags flags" "int64_t offset" "uint64_t alignment" "const char *name"
 .Sh DESCRIPTION
 Maps length bytes of direct memory that start at offset, and gives the mapped
 range the name name. *address is the wanted address on entry and the address of
@@ -26,6 +26,22 @@ sceKernelAllocateDirectMemory stores it. alignment is 0 or a power of two from
 When *address is null, the function can choose the wanted address itself, and
 the choice depends on the address of its caller.
 When the naming fails, the memory stays mapped and *address is set.
+.Bl -tag -width Ds
+.It Fa "flags"
+Flags of the mapping.
+On one path the function calls mmap: there only the bits of 0x6024d0 are
+allowed, and the function adds MAP_SHARED and the alignment.
+The code does not show what the bits 0x40, 0x80, 0x2000, 0x200000 and 0x400000
+do.
+The bit 0x400 is not MAP_STACK here: it makes the function use this path, and
+the function removes it before the call.
+On this path, MAP_FIXED with a null *address is an error from SDK version 1.70
+on; for an older program the function removes the flag.
+Without the bit 0x400, a program made with SDK version 2.50 or later can get the
+system call of sceKernelMapDirectMemory2 instead.
+There the flags must be below 0x1000000, and the function adds the alignment but
+not MAP_SHARED.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
@@ -144,9 +160,10 @@ param 2 (protection): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x192d8; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x192d8
 .It
-param 3 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x192da; source of the name: model-reading claude-opus-5-6
-libkernel.sprx 0x192da
+param 3 (flags): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x192da; source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x192da; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x186c8
 .It
 param 4 (offset): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x192dd; source of the name: model-reading claude-opus-5-6

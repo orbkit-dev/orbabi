@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdGetMaxPacketSize "void *device" "uint8_t endpoint"
+.Fn sceUsbdGetMaxPacketSize "SceUsbdDevice *device" "uint8_t endpoint"
 .Sh DESCRIPTION
 Returns the maximum packet size of an endpoint.
 The function searches the active configuration of the device.
@@ -93,9 +93,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2442
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x23cb
 .It
-param 0 (device): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x474; source of the name: model-reading claude-opus-5-6
+param 0 (device): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x474; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x474; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x474
 .It
 param 1 (endpoint): source of the type: model-reading claude-opus-5-6

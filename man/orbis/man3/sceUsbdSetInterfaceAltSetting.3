@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdSetInterfaceAltSetting "void *handle" "int32_t interface" "int32_t alt_setting"
+.Fn sceUsbdSetInterfaceAltSetting "SceUsbdDeviceHandle *handle" "int32_t interface" "int32_t alt_setting"
 .Sh DESCRIPTION
 Selects an alternate setting of a claimed interface.
 .Bl -tag -width Ds
@@ -90,9 +90,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x684
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2c0f
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x684; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x684; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x684; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x684
 .It
 param 1 (interface): source of the type: model-reading claude-opus-5-6

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdGetDescriptor "void *handle" "uint8_t type" "uint8_t index" "void *data" "int32_t length"
+.Fn sceUsbdGetDescriptor "SceUsbdDeviceHandle *handle" "uint8_t type" "uint8_t index" "void *data" "int32_t length"
 .Sh DESCRIPTION
 Reads a descriptor from a device with a control transfer: request 6 (get
 descriptor).
@@ -96,9 +96,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x4c4
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x116
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x4c4; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x4c4; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x4c4; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x4c4
 .It
 param 1 (type): source of the type: model-reading claude-opus-5-6

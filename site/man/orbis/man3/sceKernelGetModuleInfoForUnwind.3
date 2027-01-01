@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelGetModuleInfoForUnwind "uint64_t addr" "uint32_t flags" "void *info"
+.Fn sceKernelGetModuleInfoForUnwind "uint64_t addr" "uint32_t flags" "SceKernelModuleInfoForUnwind *info"
 .Sh DESCRIPTION
 Gets the information that a stack unwinder needs about the loaded module that
 contains an address.
@@ -151,9 +151,10 @@ libkernel.sprx 0x2cdcc; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x2cdcc; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x2cd1c
 .It
-param 2 (info): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x2cd86; source of the name: model-reading claude-opus-5-6 libkernel.sprx
-0x2cd86; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x2cd86
+param 2 (info): source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x2cd86; source of the doc: model-reading claude-opus-5-6 libkernel.sprx
+0x2cd86; source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x2cd86
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 3 integer
 argument(s), within the measured floor 3 .. ceiling 3, which do not fix the

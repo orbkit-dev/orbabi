@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdInterruptTransfer "void *handle" "uint8_t endpoint" "void *data" "int32_t length" "int32_t *transferred" "uint32_t timeout"
+.Fn sceUsbdInterruptTransfer "SceUsbdDeviceHandle *handle" "uint8_t endpoint" "void *data" "int32_t length" "int32_t *transferred" "uint32_t timeout"
 .Sh DESCRIPTION
 Does an interrupt transfer and waits for its end.
 Bit 7 of the endpoint address gives the direction: in Free\&BSD, 1 is from the
@@ -106,9 +106,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x614
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x140
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x614; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x614; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x614; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x614
 .It
 param 1 (endpoint): source of the type: model-reading claude-opus-5-6

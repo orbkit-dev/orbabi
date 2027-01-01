@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdClaimInterface "void *handle" "int32_t interface"
+.Fn sceUsbdClaimInterface "SceUsbdDeviceHandle *handle" "int32_t interface"
 .Sh DESCRIPTION
 Claims an interface of a device for this handle.
 When the byte at +0x69 of the handle is 0, the library only marks the interface
@@ -90,9 +90,9 @@ source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2877
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2886
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x2f4; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2f4; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x2f4; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2f4
 .It
 param 1 (interface): source of the type: model-reading claude-opus-5-6

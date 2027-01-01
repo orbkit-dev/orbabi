@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdFreeTransfer "void *transfer"
+.Fn sceUsbdFreeTransfer "SceUsbdTransfer *transfer"
 .Sh DESCRIPTION
 Frees a transfer.
 When bit 1 of the flags at +8 is set, the function also frees the data buffer at
@@ -75,9 +75,9 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x4f0
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2ed9
 .It
-param 0 (transfer): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x2ec5; source of the name: model-reading claude-opus-5-6
+param 0 (transfer): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2ec5; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x2ec5; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2ec5
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceUsbd.yaml gives 1 integer

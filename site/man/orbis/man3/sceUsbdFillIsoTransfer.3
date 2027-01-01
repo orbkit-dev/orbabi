@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdFillIsoTransfer "void *transfer" "void *handle" "uint8_t endpoint" "void *buffer" "int32_t length" "int32_t iso_packets" "void *callback" "void *user_data" "uint32_t timeout"
+.Fn sceUsbdFillIsoTransfer "SceUsbdTransfer *transfer" "SceUsbdDeviceHandle *handle" "uint8_t endpoint" "void *buffer" "int32_t length" "int32_t iso_packets" "void *callback" "void *user_data" "uint32_t timeout"
 .Sh DESCRIPTION
 Fills a transfer for an isochronous transfer (type 1). The function does not set
 the lengths of the packets: use sceUsbdSetIsoPacketLengths.
@@ -101,14 +101,14 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x870
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x5db9
 .It
-param 0 (transfer): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x870; source of the name: model-reading claude-opus-5-6
+param 0 (transfer): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x870; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x870; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x870
 .It
-param 1 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x5db3; source of the name: model-reading claude-opus-5-6
+param 1 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5db3; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x5db3; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5db3
 .It
 param 2 (endpoint): source of the type: model-reading claude-opus-5-6

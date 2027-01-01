@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdFillBulkTransfer "void *transfer" "void *handle" "uint8_t endpoint" "void *buffer" "int32_t length" "void *callback" "void *user_data" "uint32_t timeout"
+.Fn sceUsbdFillBulkTransfer "SceUsbdTransfer *transfer" "SceUsbdDeviceHandle *handle" "uint8_t endpoint" "void *buffer" "int32_t length" "void *callback" "void *user_data" "uint32_t timeout"
 .Sh DESCRIPTION
 Fills a transfer for a bulk transfer (type 2). The function does nothing when
 transfer is NULL.
@@ -96,14 +96,14 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x5a0
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x6444
 .It
-param 0 (transfer): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x5a0; source of the name: model-reading claude-opus-5-6
+param 0 (transfer): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5a0; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x5a0; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5a0
 .It
-param 1 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x643e; source of the name: model-reading claude-opus-5-6
+param 1 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x643e; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x643e; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x643e
 .It
 param 2 (endpoint): source of the type: model-reading claude-opus-5-6

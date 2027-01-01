@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelJitCreateSharedMemory
+.Fn sceKernelJitCreateSharedMemory "const char *name" "uint64_t size" "int32_t protection" "int32_t *fd"
 .Sh DESCRIPTION
 Creates shared memory for code that the process generates.
 The function passes its argument registers to system call 533 unchanged, and
@@ -24,8 +24,20 @@ itself uses only the fourth.
 When the fourth argument is not NULL, the function stores the descriptor of the
 shared memory there, as 32 bits.
 On failure it does not write the descriptor.
-.Pp
-The arguments are not known.
+.Bl -tag -width Ds
+.It Fa "name"
+Name of the shared memory.
+The function passes it on to system call 533.
+.It Fa "size"
+Size of the shared memory.
+The function passes it on to system call 533.
+.It Fa "protection"
+Protection of the shared memory.
+The function passes it on to system call 533.
+.It Fa "fd"
+Receives the descriptor of the shared memory.
+It can be NULL.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
@@ -110,15 +122,46 @@ that may hold a forwarded argument is not evidence against one (decision-7)
 image libkernel.sprx, firmware 11.00, sha256 b3e13917da66.... ABI-1, ABI-31,
 ABI-5, ABI-6.
 .It
-Warning: No parameter is declared, and that is deliberate: this prototype has
-UNSPECIFIED arguments and claims nothing about them.
-It is not (void), which would claim there are none.
+Warning: Every parameter name and type below, and the return type, are choices
+from names/libkernel.yaml.
+Nothing here measures a name or a return type.
 .It
 source of the returns: model-reading claude-opus-5-6 libkernel.sprx 0x17d4e
 .It
 source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x17d3b
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x17d46
+.It
+param 0 (name): source of the type: model-reading claude-opus-5-6
+libSceJitBridge.sprx 0xf19; source of the name: model-reading claude-opus-5-6
+libSceJitBridge.sprx 0xf19; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x17d29
+.It
+param 1 (size): source of the type: model-reading claude-opus-5-6
+libSceJitBridge.sprx 0x1006; source of the name: model-reading claude-opus-5-6
+libSceJitBridge.sprx 0x1006; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x17d29
+.It
+param 2 (protection): source of the type: model-reading claude-opus-5-6
+libmonosgen-2.0.sprx 0x26cf9a; source of the name: model-reading claude-opus-5-6
+libmonosgen-2.0.sprx 0x26cf9a; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x17d29
+.It
+param 3 (fd): source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x17d3b; source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x17d3b; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x17d3b
+.It
+Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 4 integer
+argument(s), within the measured floor 4 .. no ceiling, which do not fix the
+number alone.
+The list below is declared on that choice (decision-39); the bounds above stay
+the measurement.
+.It
+source of the arity: model-reading claude-opus-5-6 libkernel.sprx 0x17d26
+.It
+No float or stack argument: this follows from the parameter list chosen with the
+arity, every parameter an integer or a pointer with a sourced type, not from a
+measurement (orbatlas decision-15).
 .It
 0x80020000 | errno on failure, SCE's conversion of a Free\&BSD error number: the
 conversion read in its code, ABI-130.

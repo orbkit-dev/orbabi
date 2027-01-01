@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetResolverConnectAbort "void *connection" "uint32_t flags"
+.Fn sceNetResolverConnectAbort "SceNetResolverConnection *connection" "uint32_t flags"
 .Sh DESCRIPTION
 Aborts sceNetResolverConnect in another thread.
 .Bl -tag -width Ds
@@ -87,9 +87,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceNet.sprx 0x3e29
 .It
 source of the errors: model-reading claude-opus-5-6 libSceNet.sprx 0x3e29
 .It
-param 0 (connection): source of the type: model-reading claude-opus-5-6
-libSceNet.sprx 0x3e29; source of the name: model-reading claude-opus-5-6
+param 0 (connection): source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x3e29; source of the doc: model-reading claude-opus-5-6
+libSceNet.sprx 0x3e29; source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0x3e29
 .It
 param 1 (flags): source of the type: model-reading claude-opus-5-6

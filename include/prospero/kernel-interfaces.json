@@ -37465,6 +37465,7 @@
         {
           "library": "libkernel",
           "nid": "MR221Mwo0Pc",
+          "name": "sceKernelJitCreateAliasOfSharedMemory",
           "how": [
             "run",
             "stub_call"

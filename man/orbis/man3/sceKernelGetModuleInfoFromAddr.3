@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelGetModuleInfoFromAddr "uint64_t addr" "uint32_t flags" "void *info"
+.Fn sceKernelGetModuleInfoFromAddr "uint64_t addr" "uint32_t flags" "SceKernelModuleInfoFromAddr *info"
 .Sh DESCRIPTION
 Gets the information about the loaded module that contains an address.
 The function searches the list of loaded modules and compares the address with
@@ -125,9 +125,10 @@ libkernel.sprx 0x2cb6c; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x2cb6c; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x2caa7
 .It
-param 2 (info): source of the type: model-reading claude-opus-5-6 libkernel.sprx
-0x2cba4; source of the name: model-reading claude-opus-5-6 libkernel.sprx
-0x2cba4; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x2cba4
+param 2 (info): source of the name: model-reading claude-opus-5-6 libkernel.sprx
+0x2cba4; source of the doc: model-reading claude-opus-5-6 libkernel.sprx
+0x2cba4; source of the type: model-reading claude-opus-5-6 libkernel.sprx
+0x2cba4
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 3 integer
 argument(s), within the measured floor 3 .. no ceiling, which do not fix the

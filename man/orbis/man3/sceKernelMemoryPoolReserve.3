@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMemoryPoolReserve "void *address" "size_t length" "uint64_t alignment" "int32_t flags" "void **result_address"
+.Fn sceKernelMemoryPoolReserve "void *address" "size_t length" "uint64_t alignment" "SceKernelMapFlags flags" "void **result_address"
 .Sh DESCRIPTION
 Reserves a range of addresses for the memory pool with mmap.
 The function converts an error number to an SCE error code.
@@ -29,7 +29,9 @@ Size of the range in bytes.
 Alignment, 0 or a power of two up to 0x40000000.
 .It Fa "flags"
 Flags for mmap.
-Only the bits of 0x90 are allowed; 0x10 is MAP_FIXED in Free\&BSD.
+Only MAP_FIXED and the bit 0x80 are allowed.
+The code does not show what 0x80 does.
+The function adds MAP_SHARED and, when alignment is not 0, the alignment.
 .It Fa "result_address"
 Receives the address of the range.
 .El
@@ -156,10 +158,10 @@ libkernel.sprx 0x19f58; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x19f58; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x19f58
 .It
-param 3 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x19f56; source of the name: model-reading claude-opus-5-6
+param 3 (flags): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x19f56; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x19f56; source of the doc: model-reading claude-opus-5-6
-libkernel.sprx 0x19f56
+libkernel.sprx 0x19f66
 .It
 param 4 (result_address): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x19f52; source of the name: model-reading claude-opus-5-6

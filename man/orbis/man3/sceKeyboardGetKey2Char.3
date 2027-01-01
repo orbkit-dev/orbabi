@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceKeyboard.h
 .Ft "int32_t"
-.Fn sceKeyboardGetKey2Char "int32_t handle" "uint32_t layout" "uint32_t lights" "uint32_t modifiers" "uint16_t key_code" "SceKeyboardCharacter *character"
+.Fn sceKeyboardGetKey2Char "int32_t handle" "uint32_t layout" "SceKeyboardLights lights" "SceKeyboardModifiers modifiers" "uint16_t key_code" "SceKeyboardCharacter *character"
 .Sh DESCRIPTION
 Converts a key code to a character with a key table of the library.
 .Bl -tag -width Ds
@@ -116,14 +116,14 @@ libSceKeyboard.sprx 0xf14; source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xf14; source of the doc: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xf14
 .It
-param 2 (lights): source of the type: model-reading claude-opus-5-6
-libSceKeyboard.sprx 0xf37; source of the name: model-reading claude-opus-5-6
+param 2 (lights): source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xf37; source of the doc: model-reading claude-opus-5-6
+libSceKeyboard.sprx 0xf37; source of the type: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xf37
 .It
-param 3 (modifiers): source of the type: model-reading claude-opus-5-6
-libSceKeyboard.sprx 0xf3a; source of the name: model-reading claude-opus-5-6
+param 3 (modifiers): source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xf3a; source of the doc: model-reading claude-opus-5-6
+libSceKeyboard.sprx 0xf3a; source of the type: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0xf3a
 .It
 param 4 (key_code): source of the type: model-reading claude-opus-5-6

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelGetSystemSwVersion "void *version"
+.Fn sceKernelGetSystemSwVersion "SceKernelSystemSwVersion *version"
 .Sh DESCRIPTION
 Reads the version of the system software, the system value kern.sdk_version.
 The function stores the version as text at +0x8 of the buffer (0x1c bytes, in
@@ -146,10 +146,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x1a8ef
 .It
 source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x1a88c
 .It
-param 0 (version): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x1a8e2; source of the name: model-reading claude-opus-5-6
+param 0 (version): source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x1a8e2; source of the doc: model-reading claude-opus-5-6
-libkernel.sprx 0x1a8e2
+libkernel.sprx 0x1a8e2; source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x1a8a5
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libkernel.yaml gives 1 integer
 argument(s), within the measured floor 1 .. ceiling 1, which do not fix the

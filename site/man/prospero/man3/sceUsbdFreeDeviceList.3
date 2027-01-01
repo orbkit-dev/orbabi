@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdFreeDeviceList "void **list" "int32_t release_devices"
+.Fn sceUsbdFreeDeviceList "SceUsbdDevice **list" "int32_t release_devices"
 .Sh DESCRIPTION
 Frees a list of devices.
 .Bl -tag -width Ds
@@ -80,9 +80,9 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x1f8d
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x1f88
 .It
-param 0 (list): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x1f00; source of the name: model-reading claude-opus-5-6
+param 0 (list): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x1f00; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x1f00; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x1f00
 .It
 param 1 (release_devices): source of the type: model-reading claude-opus-5-6

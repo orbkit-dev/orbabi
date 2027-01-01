@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelReserveVirtualRange "void **address" "size_t length" "int32_t flags" "size_t alignment"
+.Fn sceKernelReserveVirtualRange "void **address" "size_t length" "SceKernelMapFlags flags" "size_t alignment"
 .Sh DESCRIPTION
 Reserves a range of virtual addresses without access rights. *address is the
 wanted address on entry and the address of the range on success.
@@ -24,6 +24,15 @@ The function calls mmap with the protection 0, the descriptor -1 and the offset
 0. It adds 0x101 to flags and puts the base-2 logarithm of the alignment in bits
 24 and up.
 An alignment of 0 means 0x4000.
+.Bl -tag -width Ds
+.It Fa "flags"
+Flags for mmap.
+Only MAP_FIXED and the bits 0x80 and 0x400000 are allowed.
+The code does not show what these two bits do.
+The function adds MAP_SHARED, the bit 0x100 and the alignment.
+MAP_FIXED with a null *address is an error from SDK version 1.70 on; for an
+older program the function removes the flag.
+.El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
 The return value is 32 bits wide.
@@ -108,9 +117,10 @@ param 1 (length): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x18646; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x18646
 .It
-param 2 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x18631; source of the name: model-reading claude-opus-5-6
-libkernel.sprx 0x18631
+param 2 (flags): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x18631; source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x18631; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x18633
 .It
 param 3 (alignment): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x1861e; source of the name: model-reading claude-opus-5-6

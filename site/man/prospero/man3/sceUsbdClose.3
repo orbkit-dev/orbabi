@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdClose "void *handle"
+.Fn sceUsbdClose "SceUsbdDeviceHandle *handle"
 .Sh DESCRIPTION
 Closes a device and releases the reference that the handle holds.
 The function does nothing when handle is NULL.
@@ -77,9 +77,9 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x25ef
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2581
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x255e; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x255e; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x255e; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x255e
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceUsbd.yaml gives 1 integer

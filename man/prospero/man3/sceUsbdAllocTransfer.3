@@ -15,7 +15,7 @@ NID
 .Sy "0ktE1PhzGFU" .
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
-.Ft "void *"
+.Ft "SceUsbdTransfer *"
 .Fn sceUsbdAllocTransfer "int32_t iso_packets"
 .Sh DESCRIPTION
 Allocates a transfer, fills it with zeros and writes iso_packets at +0x38.
@@ -74,11 +74,11 @@ Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libSceUsbd.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2e98
-.It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2e9c
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2e98
+.It
+source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2e98
 .It
 param 0 (iso_packets): source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2e62; source of the name: model-reading claude-opus-5-6

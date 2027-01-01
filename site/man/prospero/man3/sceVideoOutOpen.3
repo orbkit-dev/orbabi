@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceVideoOut.h
 .Ft "int32_t"
-.Fn sceVideoOutOpen "int32_t user_id" "int32_t bus_type" "int32_t index" "const void *param"
+.Fn sceVideoOutOpen "int32_t user_id" "SceVideoOutBusType bus_type" "int32_t index" "const void *param"
 .Sh DESCRIPTION
 Opens a video output port and returns its handle.
 The function jumps to open_port with 0 as the last argument. bus_type selects
@@ -96,8 +96,8 @@ param 0 (user_id): source of the type: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x10943; source of the name: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x10943
 .It
-param 1 (bus_type): source of the type: model-reading claude-opus-5-6
-libSceVideoOut.sprx 0x10943; source of the name: model-reading claude-opus-5-6
+param 1 (bus_type): source of the name: model-reading claude-opus-5-6
+libSceVideoOut.sprx 0x10943; source of the type: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x10943
 .It
 param 2 (index): source of the type: model-reading claude-opus-5-6

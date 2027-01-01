@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdGetConfigDescriptorByValue "void *device" "uint8_t value" "void **config"
+.Fn sceUsbdGetConfigDescriptorByValue "SceUsbdDevice *device" "uint8_t value" "void **config"
 .Sh DESCRIPTION
 Gets the configuration descriptor of a device that has the given configuration
 value.
@@ -96,9 +96,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x704
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x4b00
 .It
-param 0 (device): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x704; source of the name: model-reading claude-opus-5-6
+param 0 (device): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x704; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x704; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x704
 .It
 param 1 (value): source of the type: model-reading claude-opus-5-6

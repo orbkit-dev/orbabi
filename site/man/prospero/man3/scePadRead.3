@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libScePad.h
 .Ft "int32_t"
-.Fn scePadRead "int32_t handle" "void *data" "int32_t count"
+.Fn scePadRead "int32_t handle" "ScePadData *data" "int32_t count"
 .Sh DESCRIPTION
 Reads the input data of a pad.
 .Bl -tag -width Ds
@@ -87,9 +87,9 @@ libScePad.sprx 0x1ec7; source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0x1ec7; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0x1ec7
 .It
-param 1 (data): source of the type: model-reading claude-opus-5-6 libScePad.sprx
-0x1eaa; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1eaa;
-source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0x1eaa
+param 1 (data): source of the name: model-reading claude-opus-5-6 libScePad.sprx
+0x1eaa; source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0x1eaa;
+source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1eaa
 .It
 param 2 (count): source of the type: model-reading claude-opus-5-6
 libScePad.sprx 0x1ea7; source of the name: model-reading claude-opus-5-6

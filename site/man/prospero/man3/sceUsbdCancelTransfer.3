@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdCancelTransfer "void *transfer"
+.Fn sceUsbdCancelTransfer "SceUsbdTransfer *transfer"
 .Sh DESCRIPTION
 Cancels a transfer that is queued or in progress, and sets its status to 3. When
 the transfer has a handle but was not submitted or has ended already, the
@@ -86,9 +86,9 @@ source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x14c
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x341c
 .It
-param 0 (transfer): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x335f; source of the name: model-reading claude-opus-5-6
+param 0 (transfer): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x335f; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x335f; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x335f
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceUsbd.yaml gives 1 integer

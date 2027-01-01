@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetResolverConnectCreate "const char *name" "int32_t type" "void *connection" "int32_t flags"
+.Fn sceNetResolverConnectCreate "const char *name" "int32_t type" "SceNetResolverConnection *connection" "int32_t flags"
 .Sh DESCRIPTION
 Prepares a structure for sceNetResolverConnect.
 The function makes an IPv6 and an IPv4 socket, a memory pool, two resolvers and
@@ -103,10 +103,10 @@ param 1 (type): source of the type: model-reading claude-opus-5-6 libSceNet.sprx
 0x407b; source of the name: model-reading claude-opus-5-6 libSceNet.sprx 0x407b;
 source of the doc: model-reading claude-opus-5-6 libSceNet.sprx 0x407b
 .It
-param 2 (connection): source of the type: model-reading claude-opus-5-6
-libSceNet.sprx 0x407b; source of the name: model-reading claude-opus-5-6
+param 2 (connection): source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x407b; source of the doc: model-reading claude-opus-5-6
-libSceNet.sprx 0x407b
+libSceNet.sprx 0x407b; source of the type: model-reading claude-opus-5-6
+libSceNet.sprx 0xc66a
 .It
 param 3 (flags): source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0x407b; source of the name: model-reading claude-opus-5-6

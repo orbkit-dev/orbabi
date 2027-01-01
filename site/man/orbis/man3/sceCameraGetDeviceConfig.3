@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceCamera.h
 .Ft "int32_t"
-.Fn sceCameraGetDeviceConfig "int32_t handle" "void *config"
+.Fn sceCameraGetDeviceConfig "int32_t handle" "SceCameraConfig *config"
 .Sh DESCRIPTION
 Gets the configuration of the camera device from the memory that the library
 shares with the camera driver.
@@ -101,10 +101,10 @@ libSceCamera.sprx 0x8198; source of the name: model-reading claude-opus-5-6
 libSceCamera.sprx 0x8198; source of the doc: model-reading claude-opus-5-6
 libSceCamera.sprx 0x8198
 .It
-param 1 (config): source of the type: model-reading claude-opus-5-6
-libSceCamera.sprx 0x81a1; source of the name: model-reading claude-opus-5-6
+param 1 (config): source of the name: model-reading claude-opus-5-6
 libSceCamera.sprx 0x81a1; source of the doc: model-reading claude-opus-5-6
-libSceCamera.sprx 0x81a1
+libSceCamera.sprx 0x81a1; source of the type: model-reading claude-opus-5-6
+libSceCamera.sprx 0x81a6
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceCamera.yaml gives 2 integer
 argument(s), within the measured floor 2 .. no ceiling, which do not fix the

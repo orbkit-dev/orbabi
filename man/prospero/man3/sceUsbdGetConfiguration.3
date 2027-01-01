@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdGetConfiguration "void *handle" "int32_t *config"
+.Fn sceUsbdGetConfiguration "SceUsbdDeviceHandle *handle" "int32_t *config"
 .Sh DESCRIPTION
 Reads the value of the active configuration of a device.
 .Bl -tag -width Ds
@@ -87,9 +87,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2b4
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x134
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x2b4; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2b4; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x2b4; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2b4
 .It
 param 1 (config): source of the type: model-reading claude-opus-5-6

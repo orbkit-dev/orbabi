@@ -1329,7 +1329,7 @@ ps5,13.60,532,libkernel,CQ1bzp1ba0k,,run
 ps5,13.60,532,libkernel,i-H8tE6wTqI,,run
 ps5,13.60,532,libkernel,rzEsC81gurc,,run
 ps5,13.60,533,libkernel,avvJ3J0H0EY,sceKernelJitCreateSharedMemory,run;stub_call
-ps5,13.60,534,libkernel,MR221Mwo0Pc,,run;stub_call
+ps5,13.60,534,libkernel,MR221Mwo0Pc,sceKernelJitCreateAliasOfSharedMemory,run;stub_call
 ps5,13.60,535,libkernel,XujojypwYYc,,run;stub
 ps5,13.60,536,libkernel,YbAunrti+54,,run;stub
 ps5,13.60,538,libkernel,BpFoboUJoZU,sceKernelCreateEventFlag,stub_call

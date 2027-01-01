@@ -16,14 +16,14 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceMouse.h
 .Ft "int32_t"
-.Fn sceMouseGetHandle "int32_t user_id" "int32_t type" "int32_t index"
+.Fn sceMouseGetHandle "int32_t user_id" "SceMousePortType type" "int32_t index"
 .Sh DESCRIPTION
 Finds the handle of a mouse that sceMouseOpen opened.
 .Bl -tag -width Ds
 .It Fa "user_id"
 User who owns the mouse.
 .It Fa "type"
-Type of the mouse, 0 for a mouse from sceMouseOpen.
+Type of the mouse: SCE_MOUSE_PORT_TYPE_STANDARD for a mouse from sceMouseOpen.
 .It Fa "index"
 Index of the mouse.
 The function handles each value other than 0 as 1. When there is no mouse with
@@ -94,8 +94,8 @@ libSceMouse.sprx 0x1112; source of the name: model-reading claude-opus-5-6
 libSceMouse.sprx 0x1112; source of the doc: model-reading claude-opus-5-6
 libSceMouse.sprx 0x1112
 .It
-param 1 (type): source of the type: model-reading claude-opus-5-6
-libSceMouse.sprx 0x1112; source of the name: model-reading claude-opus-5-6
+param 1 (type): source of the name: model-reading claude-opus-5-6
+libSceMouse.sprx 0x1112; source of the type: model-reading claude-opus-5-6
 libSceMouse.sprx 0x1112; source of the doc: model-reading claude-opus-5-6
 libSceMouse.sprx 0x1112
 .It

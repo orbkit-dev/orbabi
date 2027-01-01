@@ -15,8 +15,8 @@ NID
 .Sy "rsl9KQ-agyA" .
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
-.Ft "void *"
-.Fn sceUsbdGetDevice "void *handle"
+.Ft "SceUsbdDevice *"
+.Fn sceUsbdGetDevice "SceUsbdDeviceHandle *handle"
 .Sh DESCRIPTION
 Returns the device that a handle belongs to.
 The reference count of the device does not change.
@@ -69,15 +69,15 @@ Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libSceUsbd.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2615
-.It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2615
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2615
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x2a0; source of the name: model-reading claude-opus-5-6
+source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2615
+.It
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2a0; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x2a0; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2a0
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceUsbd.yaml gives 1 integer

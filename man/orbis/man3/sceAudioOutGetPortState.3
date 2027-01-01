@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceAudioOut.h
 .Ft "int32_t"
-.Fn sceAudioOutGetPortState "int32_t handle" "void *state"
+.Fn sceAudioOutGetPortState "int32_t handle" "SceAudioOutPortState *state"
 .Sh DESCRIPTION
 Gets the state of a sound port: where its sound goes and how many channels it
 has.
@@ -148,10 +148,10 @@ libSceAudioOut.sprx 0x2db4; source of the name: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x2db4; source of the doc: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x2db4
 .It
-param 1 (state): source of the type: model-reading claude-opus-5-6
-libSceAudioOut.sprx 0x2de7; source of the name: model-reading claude-opus-5-6
+param 1 (state): source of the name: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x3068; source of the doc: model-reading claude-opus-5-6
-libSceAudioOut.sprx 0x3068
+libSceAudioOut.sprx 0x3068; source of the type: model-reading claude-opus-5-6
+libSceAudioOut.sprx 0x2e58
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceAudioOut.yaml gives 2 integer
 argument(s), within the measured floor 2 .. ceiling 2, which do not fix the

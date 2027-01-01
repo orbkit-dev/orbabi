@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceHttp.h
 .Ft "int32_t"
-.Fn sceHttpUriParse "void *element" "const char *url" "void *pool" "size_t *required_size" "size_t size"
+.Fn sceHttpUriParse "SceHttpUriElement *element" "const char *url" "void *pool" "size_t *required_size" "size_t size"
 .Sh DESCRIPTION
 Splits a URL into its parts.
 The query has its ? and the fragment its #. A part that the URL does not have is
@@ -119,10 +119,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceHttp.sprx 0x21bd0
 .It
 source of the errors: model-reading claude-opus-5-6 libSceHttp.sprx 0x21c9a
 .It
-param 0 (element): source of the type: model-reading claude-opus-5-6
-libSceHttp.sprx 0x21bd0; source of the name: model-reading claude-opus-5-6
+param 0 (element): source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x21bd0; source of the doc: model-reading claude-opus-5-6
-libSceHttp.sprx 0x21bd0
+libSceHttp.sprx 0x21bd0; source of the type: model-reading claude-opus-5-6
+libSceHttp.sprx 0x21cbb
 .It
 param 1 (url): source of the type: model-reading claude-opus-5-6 libSceHttp.sprx
 0x21bd0; source of the name: model-reading claude-opus-5-6 libSceHttp.sprx

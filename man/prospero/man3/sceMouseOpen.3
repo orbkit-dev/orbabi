@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceMouse.h
 .Ft "int32_t"
-.Fn sceMouseOpen "int32_t user_id" "int32_t type" "int32_t index" "const void *param"
+.Fn sceMouseOpen "int32_t user_id" "SceMousePortType type" "int32_t index" "const void *param"
 .Sh DESCRIPTION
 Opens a mouse for a user and returns its handle.
 The function takes a free slot of 8, gets a handle from the driver, and
@@ -27,7 +27,7 @@ Use sceMouseClose to close the mouse.
 User who owns the mouse.
 .It Fa "type"
 Type of the mouse.
-It must be 0.
+It must be SCE_MOUSE_PORT_TYPE_STANDARD.
 .It Fa "index"
 Index of the mouse.
 The function does not check the value.
@@ -107,10 +107,10 @@ libSceMouse.sprx 0x794; source of the name: model-reading claude-opus-5-6
 libSceMouse.sprx 0x794; source of the doc: model-reading claude-opus-5-6
 libSceMouse.sprx 0x794
 .It
-param 1 (type): source of the type: model-reading claude-opus-5-6
-libSceMouse.sprx 0x794; source of the name: model-reading claude-opus-5-6
-libSceMouse.sprx 0x794; source of the doc: model-reading claude-opus-5-6
-libSceMouse.sprx 0x794
+param 1 (type): source of the name: model-reading claude-opus-5-6
+libSceMouse.sprx 0x794; source of the type: model-reading claude-opus-5-6
+libSceMouse.sprx 0x4d1; source of the doc: model-reading claude-opus-5-6
+libSceMouse.sprx 0x4d1
 .It
 param 2 (index): source of the type: model-reading claude-opus-5-6
 libSceMouse.sprx 0x794; source of the name: model-reading claude-opus-5-6

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdFillControlTransfer "void *transfer" "void *handle" "void *buffer" "void *callback" "void *user_data" "uint32_t timeout"
+.Fn sceUsbdFillControlTransfer "SceUsbdTransfer *transfer" "SceUsbdDeviceHandle *handle" "void *buffer" "void *callback" "void *user_data" "uint32_t timeout"
 .Sh DESCRIPTION
 Fills a transfer for a control transfer: type 0 and endpoint 0. The size of the
 transfer is the length field of the setup packet plus 8, or 0 when buffer is
@@ -90,14 +90,14 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x840
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x5d1f
 .It
-param 0 (transfer): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x840; source of the name: model-reading claude-opus-5-6
+param 0 (transfer): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x840; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x840; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x840
 .It
-param 1 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x5d08; source of the name: model-reading claude-opus-5-6
+param 1 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5d08; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x5d08; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5d08
 .It
 param 2 (buffer): source of the type: model-reading claude-opus-5-6

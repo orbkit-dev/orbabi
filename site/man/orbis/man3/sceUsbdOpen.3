@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdOpen "void *device" "void **handle"
+.Fn sceUsbdOpen "SceUsbdDevice *device" "SceUsbdDeviceHandle **handle"
 .Sh DESCRIPTION
 Opens a device.
 The handle holds a reference to the device.
@@ -101,15 +101,15 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x4d4
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2610
 .It
-param 0 (device): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x4d4; source of the name: model-reading claude-opus-5-6
+param 0 (device): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x4d4; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x4d4; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x4d4
 .It
-param 1 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x4d4; source of the name: model-reading claude-opus-5-6
+param 1 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x4d4; source of the doc: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x25e2
+libSceUsbd.sprx 0x25e2; source of the type: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x4d4
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceUsbd.yaml gives 2 integer
 argument(s), within the measured floor 2 .. no ceiling, which do not fix the

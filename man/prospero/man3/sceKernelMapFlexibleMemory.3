@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMapFlexibleMemory "void **address" "size_t length" "int32_t protection" "int32_t flags"
+.Fn sceKernelMapFlexibleMemory "void **address" "size_t length" "int32_t protection" "SceKernelMapFlags flags"
 .Sh DESCRIPTION
 Maps length bytes of anonymous memory. *address is the wanted address on entry
 and the address of the mapping on success. length must be a multiple of 0x4000
@@ -26,6 +26,13 @@ choice depends on the address of its caller.
 A null *address with the flag 0x10 (MAP_FIXED) is an error from SDK version
 0x1700000 on; for older programs the function prints a warning and removes the
 flag.
+.Bl -tag -width Ds
+.It Fa "flags"
+Flags for mmap.
+Only MAP_FIXED and the bits 0x80 and 0x400000 are allowed.
+The code does not show what these two bits do.
+The function adds MAP_ANON.
+.El
 .Sh RETURN VALUES
 The return value is 32 bits wide.
 0 on success.
@@ -109,9 +116,10 @@ param 2 (protection): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x17c05; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x17c05
 .It
-param 3 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x17bf0; source of the name: model-reading claude-opus-5-6
-libkernel.sprx 0x17bf0
+param 3 (flags): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x17bf0; source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x17bf0; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x17c5b
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 4 integer
 argument(s), within the measured floor 4 .. no ceiling, which do not fix the

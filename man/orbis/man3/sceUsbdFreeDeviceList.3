@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdFreeDeviceList "void **list" "int32_t release_devices"
+.Fn sceUsbdFreeDeviceList "SceUsbdDevice **list" "int32_t release_devices"
 .Sh DESCRIPTION
 Frees a list of devices.
 .Bl -tag -width Ds
@@ -82,9 +82,9 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2304
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x22ff
 .It
-param 0 (list): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x2280; source of the name: model-reading claude-opus-5-6
+param 0 (list): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2280; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x2280; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x2280
 .It
 param 1 (release_devices): source of the type: model-reading claude-opus-5-6

@@ -16,14 +16,19 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceIme.h
 .Ft "int32_t"
-.Fn sceImeKeyboardOpen "int32_t user_id" "const void *param"
+.Fn sceImeKeyboardOpen "SceUserServiceUserId user_id" "const void *param"
 .Sh DESCRIPTION
 Opens the keyboards of a user, so that a handler gets their events.
 Call sceImeKeyboardUpdate or sceImeUpdate to receive the events, and
 sceImeKeyboardClose at the end.
 .Bl -tag -width Ds
 .It Fa "user_id"
-User who owns the keyboard.
+User who owns the keyboard: the ID of a registered user, or
+SCE_USER_SERVICE_USER_ID_EVERYONE.
+The values SCE_USER_SERVICE_USER_ID_INVALID and SCE_USER_SERVICE_USER_ID_SYSTEM
+give the error 0x80BC0010.
+In a PS4 program made with an SDK version before 1.50, the function does not
+check the user.
 .It Fa "param"
 Structure of 0x20 bytes: the option bits at +0, the argument for the handler at
 +8, and the address of the handler at +0x10.
@@ -107,10 +112,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceIme.sprx 0x4d39
 .It
 source of the errors: model-reading claude-opus-5-6 libSceIme.sprx 0x4f54
 .It
-param 0 (user_id): source of the type: model-reading claude-opus-5-6
-libSceIme.sprx 0x4d39; source of the name: model-reading claude-opus-5-6
-libSceIme.sprx 0x4d39; source of the doc: model-reading claude-opus-5-6
-libSceIme.sprx 0x4d39
+param 0 (user_id): source of the name: model-reading claude-opus-5-6
+libSceIme.sprx 0x4d39; source of the type: model-reading claude-opus-5-6
+libSceIme.sprx 0x4d34; source of the doc: model-reading claude-opus-5-6
+libSceIme.sprx 0x4e5e
 .It
 param 1 (param): source of the type: model-reading claude-opus-5-6
 libSceIme.sprx 0x4d39; source of the name: model-reading claude-opus-5-6

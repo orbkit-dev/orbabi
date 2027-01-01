@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceSystemService.h
 .Ft "int32_t"
-.Fn sceSystemServiceGetStatus "void *status"
+.Fn sceSystemServiceGetStatus "SceSystemServiceStatus *status"
 .Sh DESCRIPTION
 Gets the state of the program in the system: waiting events, and flags for focus
 and streaming.
@@ -107,10 +107,10 @@ source of the doc: model-reading claude-opus-5-6 libSceSystemService.sprx 0x67f
 source of the returns_doc: model-reading claude-opus-5-6
 libSceSystemService.sprx 0x766
 .It
-param 0 (status): source of the type: model-reading claude-opus-5-6
-libSceSystemService.sprx 0x65e; source of the name: model-reading
-claude-opus-5-6 libSceSystemService.sprx 0x65e; source of the doc: model-reading
-claude-opus-5-6 libSceSystemService.sprx 0x65e
+param 0 (status): source of the name: model-reading claude-opus-5-6
+libSceSystemService.sprx 0x65e; source of the doc: model-reading claude-opus-5-6
+libSceSystemService.sprx 0x65e; source of the type: model-reading
+claude-opus-5-6 libSceSystemService.sprx 0x692
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libSceSystemService.yaml gives 1
 integer argument(s), within the measured floor 1 .. no ceiling, which do not fix

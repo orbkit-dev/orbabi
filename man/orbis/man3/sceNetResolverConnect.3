@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceNet.h
 .Ft "int32_t"
-.Fn sceNetResolverConnect "void *connection" "const char *host_name" "uint16_t port" "const void *options"
+.Fn sceNetResolverConnect "SceNetResolverConnection *connection" "const char *host_name" "uint16_t port" "const void *options"
 .Sh DESCRIPTION
 Finds the addresses of a host and connects a socket to it.
 The function first tries the first IPv6 address for at most 250000 microseconds
@@ -108,9 +108,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceNet.sprx 0x415c
 .It
 source of the errors: model-reading claude-opus-5-6 libSceNet.sprx 0x415c
 .It
-param 0 (connection): source of the type: model-reading claude-opus-5-6
-libSceNet.sprx 0x415c; source of the name: model-reading claude-opus-5-6
+param 0 (connection): source of the name: model-reading claude-opus-5-6
 libSceNet.sprx 0x415c; source of the doc: model-reading claude-opus-5-6
+libSceNet.sprx 0x415c; source of the type: model-reading claude-opus-5-6
 libSceNet.sprx 0x415c
 .It
 param 1 (host_name): source of the type: model-reading claude-opus-5-6

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceVideoOut.h
 .Ft "int32_t"
-.Fn sceVideoOutRegisterBuffers2 "int32_t handle" "int32_t set_index" "int32_t start_index" "const void *buffers" "int32_t buffer_count" "const void *attribute" "int32_t value_6" "void *value_7"
+.Fn sceVideoOutRegisterBuffers2 "int32_t handle" "int32_t set_index" "int32_t start_index" "const void *buffers" "int32_t buffer_count" "const SceVideoOutBufferAttribute2 *attribute" "int32_t value_6" "void *value_7"
 .Sh DESCRIPTION
 Registers display buffers for an open port as the buffer set set_index, from the
 buffer index start_index on.
@@ -158,9 +158,9 @@ libSceVideoOut.sprx 0x1190e; source of the name: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x1190e; source of the doc: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x1190e
 .It
-param 5 (attribute): source of the type: model-reading claude-opus-5-6
-libSceVideoOut.sprx 0x1191f; source of the name: model-reading claude-opus-5-6
+param 5 (attribute): source of the name: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x1191f; source of the doc: model-reading claude-opus-5-6
+libSceVideoOut.sprx 0x1191f; source of the type: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x1191f
 .It
 param 6 (value_6): source of the type: model-reading claude-opus-5-6

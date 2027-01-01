@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelGetSystemSwVersion "void *version"
+.Fn sceKernelGetSystemSwVersion "SceKernelSystemSwVersion *version"
 .Sh DESCRIPTION
 Reads the version of the PS4 system software that the console reports, the
 sysctl value kern.ps4_sdk_version.
@@ -102,9 +102,9 @@ source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x1c593
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libkernel.sprx 0x1c5ce
 .It
-param 0 (version): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x1c5c2; source of the name: model-reading claude-opus-5-6
+param 0 (version): source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x1c5c2; source of the doc: model-reading claude-opus-5-6
+libkernel.sprx 0x1c5c2; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x1c5c2
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libkernel.yaml gives 1 integer

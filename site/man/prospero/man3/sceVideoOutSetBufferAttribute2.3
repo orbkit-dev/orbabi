@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceVideoOut.h
 .Ft "void"
-.Fn sceVideoOutSetBufferAttribute2 "void *attribute" "uint64_t pixel_format" "uint32_t tiling_mode" "uint32_t width" "uint32_t height" "uint64_t value_18" "uint32_t value_30" "uint64_t value_28"
+.Fn sceVideoOutSetBufferAttribute2 "SceVideoOutBufferAttribute2 *attribute" "uint64_t pixel_format" "uint32_t tiling_mode" "uint32_t width" "uint32_t height" "uint64_t value_18" "uint32_t value_30" "uint64_t value_28"
 .Sh DESCRIPTION
 Fills the attribute of display buffers for sceVideoOutRegisterBuffers2.
 The function sets all 0x50 bytes to 0 first and does not check the values.
@@ -119,10 +119,10 @@ source of the returns: model-reading claude-opus-5-6 libSceVideoOut.sprx 0x2c5b
 .It
 source of the doc: model-reading claude-opus-5-6 libSceVideoOut.sprx 0x2c5b
 .It
-param 0 (attribute): source of the type: model-reading claude-opus-5-6
-libSceVideoOut.sprx 0x2c56; source of the name: model-reading claude-opus-5-6
+param 0 (attribute): source of the name: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x2c56; source of the doc: model-reading claude-opus-5-6
-libSceVideoOut.sprx 0x2c56
+libSceVideoOut.sprx 0x2c56; source of the type: model-reading claude-opus-5-6
+libSceVideoOut.sprx 0x2c5f
 .It
 param 1 (pixel_format): source of the type: model-reading claude-opus-5-6
 libSceVideoOut.sprx 0x2c5b; source of the name: model-reading claude-opus-5-6

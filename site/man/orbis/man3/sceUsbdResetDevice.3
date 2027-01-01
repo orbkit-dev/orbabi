@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdResetDevice "void *handle"
+.Fn sceUsbdResetDevice "SceUsbdDeviceHandle *handle"
 .Sh DESCRIPTION
 Resets a device.
 .Bl -tag -width Ds
@@ -83,9 +83,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x5a4
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2d84
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x5a4; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5a4; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x5a4; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5a4
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libSceUsbd.yaml gives 1 integer

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceAudioOut.h
 .Ft "int32_t"
-.Fn sceAudioOutOpen "int32_t user_id" "int32_t port_type" "int32_t index" "uint32_t length" "uint32_t sample_rate" "SceAudioOutFormat format"
+.Fn sceAudioOutOpen "int32_t user_id" "SceAudioOutPortType port_type" "int32_t index" "uint32_t length" "uint32_t sample_rate" "SceAudioOutFormat format"
 .Sh DESCRIPTION
 Opens a sound port.
 The program then gives sound data to the port with sceAudioOutOutput.
@@ -25,8 +25,10 @@ The program then gives sound data to the port with sceAudioOutOutput.
 User for whom the port is.
 The library passes it to the message bus of the system together with the handle.
 .It Fa "port_type"
-Type of the port: 0 to 4, 14, 0x7e or 0x7f.
-For the type 0x7e, the function makes no sound port.
+Type of the port: a value of SceAudioOutPortType, or 14, which has no name here.
+For SCE_AUDIO_OUT_PORT_TYPE_NO_SOUND, the function makes no sound port and only
+gives the message bus of the system a handle.
+The system shows no name for this value, so the name here is not its own.
 The function also accepts 0x80000000 to 0x80000004 and 0x8000007f and keeps only
 the low 7 bits in the handle.
 .It Fa "index"
@@ -159,8 +161,8 @@ libSceAudioOut.sprx 0x435; source of the name: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435; source of the doc: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435
 .It
-param 1 (port_type): source of the type: model-reading claude-opus-5-6
-libSceAudioOut.sprx 0x435; source of the name: model-reading claude-opus-5-6
+param 1 (port_type): source of the name: model-reading claude-opus-5-6
+libSceAudioOut.sprx 0x435; source of the type: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435; source of the doc: model-reading claude-opus-5-6
 libSceAudioOut.sprx 0x435
 .It

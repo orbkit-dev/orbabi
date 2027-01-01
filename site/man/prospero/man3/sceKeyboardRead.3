@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceKeyboard.h
 .Ft "int32_t"
-.Fn sceKeyboardRead "int32_t handle" "void *data" "int32_t count"
+.Fn sceKeyboardRead "int32_t handle" "SceKeyboardData *data" "int32_t count"
 .Sh DESCRIPTION
 Reads the key states that the keyboard reported since the last read.
 When there are more new records than count, the function gives the newest ones.
@@ -94,9 +94,9 @@ libSceKeyboard.sprx 0x9b7; source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0x9b7; source of the doc: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0x9b7
 .It
-param 1 (data): source of the type: model-reading claude-opus-5-6
-libSceKeyboard.sprx 0x9cb; source of the name: model-reading claude-opus-5-6
+param 1 (data): source of the name: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0x9cb; source of the doc: model-reading claude-opus-5-6
+libSceKeyboard.sprx 0x9cb; source of the type: model-reading claude-opus-5-6
 libSceKeyboard.sprx 0x9cb
 .It
 param 2 (count): source of the type: model-reading claude-opus-5-6

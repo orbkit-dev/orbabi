@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMapNamedFlexibleMemory "void **addr" "size_t len" "SceKernelProtection prot" "int32_t flags" "const char *name"
+.Fn sceKernelMapNamedFlexibleMemory "void **addr" "size_t len" "SceKernelProtection prot" "SceKernelMapFlags flags" "const char *name"
 .Sh DESCRIPTION
 Maps flexible memory and gives the range a name.
 When only the naming fails, the function returns an error, but the memory stays
@@ -34,8 +34,12 @@ Only the bits of 0x37 are allowed.
 The bits from 0x10 up have no name in this set, and the library does not show
 what they mean.
 .It Fa "flags"
-Flags.
-Only the bits of 0x400090 are allowed. 0x10 is MAP_FIXED.
+Flags for mmap.
+Only MAP_FIXED and the bits 0x80 and 0x400000 are allowed.
+The code does not show what these two bits do.
+The function adds MAP_ANON.
+MAP_FIXED with a null *address is an error from SDK version 1.70 on; for an
+older program the function removes the flag.
 .It Fa "name"
 Name of the range.
 .El
@@ -161,10 +165,10 @@ param 2 (prot): source of the name: model-reading claude-opus-5-6 libkernel.sprx
 0x182f6; source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x182f6; source of the doc: model-reading claude-opus-5-6 libkernel.sprx 0x182f6
 .It
-param 3 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x182f6; source of the name: model-reading claude-opus-5-6
+param 3 (flags): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x182f6; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x182f6; source of the doc: model-reading claude-opus-5-6
-libkernel.sprx 0x182f6
+libkernel.sprx 0x17379
 .It
 param 4 (name): source of the type: model-reading claude-opus-5-6 libkernel.sprx
 0x18306; source of the name: model-reading claude-opus-5-6 libkernel.sprx

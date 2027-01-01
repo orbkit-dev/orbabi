@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libScePad.h
 .Ft "int32_t"
-.Fn scePadGetExtControllerInformation "int32_t handle" "void *information"
+.Fn scePadGetExtControllerInformation "int32_t handle" "ScePadExtControllerInformation *information"
 .Sh DESCRIPTION
 Reads the information about the device of a pad that was opened with a device
 filter.
@@ -105,10 +105,10 @@ libScePad.sprx 0x438c; source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0x438c; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0x438c
 .It
-param 1 (information): source of the type: model-reading claude-opus-5-6
-libScePad.sprx 0x4389; source of the name: model-reading claude-opus-5-6
+param 1 (information): source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0x4389; source of the doc: model-reading claude-opus-5-6
-libScePad.sprx 0x4389
+libScePad.sprx 0x4389; source of the type: model-reading claude-opus-5-6
+libScePad.sprx 0x43d5
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/libScePad.yaml gives 2 integer
 argument(s), within the measured floor 2 .. no ceiling, which do not fix the

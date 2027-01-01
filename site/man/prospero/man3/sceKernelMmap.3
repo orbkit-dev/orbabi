@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMmap "void *address" "size_t length" "SceKernelProtection protection" "int32_t flags" "int32_t fd" "off_t offset" "void **mapping_out"
+.Fn sceKernelMmap "void *address" "size_t length" "SceKernelProtection protection" "SceKernelMapFlags flags" "int32_t fd" "off_t offset" "void **mapping_out"
 .Sh DESCRIPTION
 Maps a file or memory into the address space of the process.
 The function gives its first six arguments unchanged to mmap and stores the
@@ -29,8 +29,6 @@ Bits other than 1, 2 and 4 have no name in this set, and the library does not
 show what they mean.
 .It Fa "flags"
 Flags for mmap, which gets them unchanged.
-In Free\&BSD, 1 is MAP_SHARED, 2 is MAP_PRIVATE, 0x10 is MAP_FIXED and 0x1000 is
-MAP_ANON.
 .El
 .Sh RETURN VALUES
 On failure it returns 0x80020000 | errno.
@@ -128,8 +126,8 @@ libkernel.sprx 0x16e94; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x16e94; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x16e94
 .It
-param 3 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x16e94; source of the name: model-reading claude-opus-5-6
+param 3 (flags): source of the name: model-reading claude-opus-5-6
+libkernel.sprx 0x16e94; source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x16e94; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x16e94
 .It

@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdFillInterruptTransfer "void *transfer" "void *handle" "uint8_t endpoint" "void *buffer" "int32_t length" "void *callback" "void *user_data" "uint32_t timeout"
+.Fn sceUsbdFillInterruptTransfer "SceUsbdTransfer *transfer" "SceUsbdDeviceHandle *handle" "uint8_t endpoint" "void *buffer" "int32_t length" "void *callback" "void *user_data" "uint32_t timeout"
 .Sh DESCRIPTION
 Fills a transfer for an interrupt transfer (type 3). The function does nothing
 when transfer is NULL.
@@ -98,14 +98,14 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x860
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x5d84
 .It
-param 0 (transfer): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x860; source of the name: model-reading claude-opus-5-6
+param 0 (transfer): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x860; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x860; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x860
 .It
-param 1 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x5d7e; source of the name: model-reading claude-opus-5-6
+param 1 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5d7e; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x5d7e; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x5d7e
 .It
 param 2 (endpoint): source of the type: model-reading claude-opus-5-6

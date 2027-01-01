@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceHttp.h
 .Ft "int32_t"
-.Fn sceHttpUriParse "void *element" "const char *url" "void *pool" "size_t *required_size" "size_t size"
+.Fn sceHttpUriParse "SceHttpUriElement *element" "const char *url" "void *pool" "size_t *required_size" "size_t size"
 .Sh DESCRIPTION
 Splits a URL into its parts.
 The query has its ? and the fragment its #. A part that the URL does not have is
@@ -117,10 +117,10 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceHttp.sprx 0x21e8a
 .It
 source of the errors: model-reading claude-opus-5-6 libSceHttp.sprx 0x21f19
 .It
-param 0 (element): source of the type: model-reading claude-opus-5-6
-libSceHttp.sprx 0x21e8a; source of the name: model-reading claude-opus-5-6
+param 0 (element): source of the name: model-reading claude-opus-5-6
 libSceHttp.sprx 0x21e8a; source of the doc: model-reading claude-opus-5-6
-libSceHttp.sprx 0x21e8a
+libSceHttp.sprx 0x21e8a; source of the type: model-reading claude-opus-5-6
+libSceHttp.sprx 0x21e60
 .It
 param 1 (url): source of the type: model-reading claude-opus-5-6 libSceHttp.sprx
 0x21e8a; source of the name: model-reading claude-opus-5-6 libSceHttp.sprx

@@ -815,7 +815,7 @@ ps4,11.00,532,libkernel,CQ1bzp1ba0k,,run
 ps4,11.00,532,libkernel,i-H8tE6wTqI,,run
 ps4,11.00,532,libkernel,rzEsC81gurc,,run
 ps4,11.00,533,libkernel,avvJ3J0H0EY,sceKernelJitCreateSharedMemory,run;stub_call
-ps4,11.00,534,libkernel,MR221Mwo0Pc,,run;stub_call
+ps4,11.00,534,libkernel,MR221Mwo0Pc,sceKernelJitCreateAliasOfSharedMemory,run;stub_call
 ps4,11.00,535,libkernel,XujojypwYYc,,run
 ps4,11.00,536,libkernel,YbAunrti+54,,run
 ps4,11.00,538,libkernel,BpFoboUJoZU,sceKernelCreateEventFlag,stub_call

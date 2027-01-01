@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libScePad.h
 .Ft "int32_t"
-.Fn scePadReadState "int32_t handle" "void *data"
+.Fn scePadReadState "int32_t handle" "ScePadData *data"
 .Sh DESCRIPTION
 Reads the current state of an open pad.
 When there is no new state and the device is connected, the function gives the
@@ -93,9 +93,9 @@ libScePad.sprx 0x1b19; source of the name: model-reading claude-opus-5-6
 libScePad.sprx 0x1b19; source of the doc: model-reading claude-opus-5-6
 libScePad.sprx 0x1b19
 .It
-param 1 (data): source of the type: model-reading claude-opus-5-6 libScePad.sprx
-0x1b19; source of the name: model-reading claude-opus-5-6 libScePad.sprx 0x1b19;
-source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0x1b19
+param 1 (data): source of the name: model-reading claude-opus-5-6 libScePad.sprx
+0x1b19; source of the doc: model-reading claude-opus-5-6 libScePad.sprx 0x1b19;
+source of the type: model-reading claude-opus-5-6 libScePad.sprx 0x1b19
 .It
 Warning: ARITY CHOSEN BY A PERSON: names/ps5/libScePad.yaml gives 2 integer
 argument(s), within the measured floor 2 .. no ceiling, which do not fix the

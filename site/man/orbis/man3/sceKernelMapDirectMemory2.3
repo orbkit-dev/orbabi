@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libkernel.h
 .Ft "int32_t"
-.Fn sceKernelMapDirectMemory2 "void **address" "size_t length" "int32_t memory_type" "int32_t protection" "int32_t flags" "int64_t offset" "uint64_t alignment"
+.Fn sceKernelMapDirectMemory2 "void **address" "size_t length" "int32_t memory_type" "int32_t protection" "SceKernelMapFlags flags" "int64_t offset" "uint64_t alignment"
 .Sh DESCRIPTION
 Maps direct memory and gives the mapping a memory type.
 The function converts an error number to an SCE error code.
@@ -145,10 +145,10 @@ libkernel.sprx 0x1939c; source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x1939c; source of the doc: model-reading claude-opus-5-6
 libkernel.sprx 0x1939c
 .It
-param 4 (flags): source of the type: model-reading claude-opus-5-6
-libkernel.sprx 0x19399; source of the name: model-reading claude-opus-5-6
+param 4 (flags): source of the name: model-reading claude-opus-5-6
 libkernel.sprx 0x19399; source of the doc: model-reading claude-opus-5-6
-libkernel.sprx 0x193e7
+libkernel.sprx 0x193e7; source of the type: model-reading claude-opus-5-6
+libkernel.sprx 0x19399
 .It
 param 5 (offset): source of the type: model-reading claude-opus-5-6
 libkernel.sprx 0x19395; source of the name: model-reading claude-opus-5-6

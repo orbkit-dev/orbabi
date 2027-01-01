@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdControlTransfer "void *handle" "uint8_t request_type" "uint8_t request" "uint16_t value" "uint16_t index" "void *data" "uint16_t length" "uint32_t timeout"
+.Fn sceUsbdControlTransfer "SceUsbdDeviceHandle *handle" "uint8_t request_type" "uint8_t request" "uint16_t value" "uint16_t index" "void *data" "uint16_t length" "uint32_t timeout"
 .Sh DESCRIPTION
 Does a control transfer and waits for its end.
 .Bl -tag -width Ds
@@ -113,9 +113,9 @@ source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x88f
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x88f
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x88f; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x88f; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x88f; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x88f
 .It
 param 1 (request_type): source of the type: model-reading claude-opus-5-6

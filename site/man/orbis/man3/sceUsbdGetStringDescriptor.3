@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdGetStringDescriptor "void *handle" "uint8_t index" "uint16_t lang_id" "void *data" "int32_t length"
+.Fn sceUsbdGetStringDescriptor "SceUsbdDeviceHandle *handle" "uint8_t index" "uint16_t lang_id" "void *data" "int32_t length"
 .Sh DESCRIPTION
 Reads a string descriptor from a device with a control transfer: request 6 (get
 descriptor), descriptor type 3.
@@ -98,9 +98,9 @@ source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x734
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x734
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x734; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x734; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x734; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x734
 .It
 param 1 (index): source of the type: model-reading claude-opus-5-6

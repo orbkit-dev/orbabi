@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "void"
-.Fn sceUsbdSetIsoPacketLengths "void *transfer" "uint32_t length"
+.Fn sceUsbdSetIsoPacketLengths "SceUsbdTransfer *transfer" "uint32_t length"
 .Sh DESCRIPTION
 Sets the length of each isochronous packet of a transfer to the same value.
 .Bl -tag -width Ds
@@ -75,9 +75,9 @@ source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x800
 .It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x5ca0
 .It
-param 0 (transfer): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x800; source of the name: model-reading claude-opus-5-6
+param 0 (transfer): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x800; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x800; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x800
 .It
 param 1 (length): source of the type: model-reading claude-opus-5-6

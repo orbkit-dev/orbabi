@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdReleaseInterface "void *handle" "int32_t interface"
+.Fn sceUsbdReleaseInterface "SceUsbdDeviceHandle *handle" "int32_t interface"
 .Sh DESCRIPTION
 Releases an interface that sceUsbdClaimInterface claimed.
 The function can release an interface only when the byte at +0x69 of the handle
@@ -91,9 +91,9 @@ source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2939
 .It
 source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2956
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x314; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x314; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x314; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x314
 .It
 param 1 (interface): source of the type: model-reading claude-opus-5-6

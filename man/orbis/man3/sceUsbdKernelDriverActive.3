@@ -16,7 +16,7 @@ NID
 .Sh SYNOPSIS
 .In orbis/libSceUsbd.h
 .Ft "int32_t"
-.Fn sceUsbdKernelDriverActive "void *handle" "int32_t interface"
+.Fn sceUsbdKernelDriverActive "SceUsbdDeviceHandle *handle" "int32_t interface"
 .Sh DESCRIPTION
 Checks if a kernel driver uses an interface of a device.
 .Bl -tag -width Ds
@@ -88,9 +88,9 @@ source of the errors: model-reading claude-opus-5-6 libSceUsbd.sprx 0x624
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x624
 .It
-param 0 (handle): source of the type: model-reading claude-opus-5-6
-libSceUsbd.sprx 0x624; source of the name: model-reading claude-opus-5-6
+param 0 (handle): source of the name: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x624; source of the doc: model-reading claude-opus-5-6
+libSceUsbd.sprx 0x624; source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x624
 .It
 param 1 (interface): source of the type: model-reading claude-opus-5-6

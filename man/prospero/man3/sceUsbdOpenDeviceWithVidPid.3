@@ -15,7 +15,7 @@ NID
 .Sy "vrQXYRo1Gwk" .
 .Sh SYNOPSIS
 .In prospero/libSceUsbd.h
-.Ft "void *"
+.Ft "SceUsbdDeviceHandle *"
 .Fn sceUsbdOpenDeviceWithVidPid "uint16_t vendor_id" "uint16_t product_id"
 .Sh DESCRIPTION
 Opens the first device in the list of devices that has the given vendor and
@@ -68,11 +68,11 @@ Warning: Every parameter name and type below, and the return type, are choices
 from names/ps5/libSceUsbd.yaml.
 Nothing here measures a name or a return type.
 .It
-source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x286
-.It
 source of the doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x24e3
 .It
 source of the returns_doc: model-reading claude-opus-5-6 libSceUsbd.sprx 0x2474
+.It
+source of the returns: model-reading claude-opus-5-6 libSceUsbd.sprx 0x286
 .It
 param 0 (vendor_id): source of the type: model-reading claude-opus-5-6
 libSceUsbd.sprx 0x286; source of the name: model-reading claude-opus-5-6
